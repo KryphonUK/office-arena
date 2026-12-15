@@ -1,0 +1,2444 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DuoGames Arena — Tactical 1v1 Trivia &amp; Recon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #05060b;
+      --surface-low: rgba(14, 16, 28, 0.84);
+      --surface: rgba(20, 23, 39, 0.92);
+      --surface-high: rgba(31, 35, 60, 0.98);
+      --text: #f8f8fc;
+      --muted: #a6a3c0;
+      --border: rgba(88, 96, 154, 0.34);
+      --border-bright: rgba(118, 128, 204, 0.6);
+      --pink: #ff2a78;
+      --cyan: #00f0ff;
+      --yellow: #ffd600;
+      --green: #10e898;
+      --red: #ff4757;
+      --purple: #a855f7;
+      --font-head: 'Sora', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'Space Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+      --radius: 12px;
+      --radius-lg: 18px;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; overflow-x: clip; }
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 10% 8%, rgba(255, 42, 120, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 90% 85%, rgba(0, 240, 255, 0.1) 0%, transparent 42%),
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      background-attachment: fixed;
+      color: var(--text);
+      font-family: var(--font-body);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    :focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+    .hidden { display: none !important; }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes shakeCard {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translateY(0) scale(0.92); }
+      100% { opacity: 0; transform: translateY(-34px) scale(1.08); }
+    }
+    @keyframes pulseDot {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(0, 240, 255, 0.55); }
+      50% { box-shadow: 0 0 0 6px rgba(0, 240, 255, 0); }
+    }
+
+    .shake { animation: shakeCard 0.36s ease; }
+
+    .app-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1.15rem;
+      display: grid;
+      gap: 1rem;
+    }
+
+    /* TOPBAR + RANK HUD */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.9rem;
+      padding: 0.95rem 1.25rem;
+      background: var(--surface-low);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+    .brand { display: flex; align-items: center; gap: 0.9rem; }
+    .brand-badge {
+      width: 48px; height: 48px; border-radius: 12px;
+      background: linear-gradient(135deg, rgba(255,42,120,0.32), rgba(0,240,255,0.24));
+      border: 1px solid rgba(255,42,120,0.6);
+      display: grid; place-items: center;
+      font-family: var(--font-head); font-weight: 800; color: var(--cyan); font-size: 1.15rem;
+      box-shadow: 0 0 18px rgba(0, 240, 255, 0.18);
+    }
+    .brand h1 {
+      font-family: var(--font-head);
+      font-size: clamp(1.3rem, 1.05rem + 1vw, 1.75rem);
+      margin: 0; line-height: 1.15;
+      background: linear-gradient(90deg, #fff, #cbd5e1);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .brand-sub { font-family: var(--font-mono); font-size: 0.72rem; color: var(--cyan); text-transform: uppercase; letter-spacing: 0.08em; }
+
+    .rank-hud {
+      display: flex; align-items: center; gap: 0.75rem;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+    }
+    .rank-bar-wrap { width: 88px; height: 6px; background: rgba(255,255,255,0.1); border-radius: 99px; overflow: hidden; }
+    .rank-bar-fill { height: 100%; background: linear-gradient(90deg, var(--yellow), var(--pink)); transition: width 0.35s var(--ease); }
+
+    .top-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+      min-height: 40px; padding: 0.45rem 0.95rem;
+      background: var(--surface-low); border: 1px solid var(--border-bright);
+      border-radius: 10px; font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.05em; cursor: pointer;
+      transition: transform 0.12s var(--ease), border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+      user-select: none;
+    }
+    .btn:hover:not(:disabled) { background: var(--surface-high); border-color: #fff; transform: translateY(-1px); }
+    .btn:active:not(:disabled) { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.36; cursor: not-allowed; }
+    .btn-sm { min-height: 33px; padding: 0.25rem 0.7rem; font-size: 0.7rem; border-radius: 8px; }
+    .btn-lg { min-height: 50px; padding: 0.7rem 1.4rem; font-size: 0.88rem; border-radius: 12px; }
+
+    .btn-pink {
+      background: linear-gradient(135deg, var(--pink), #c81052);
+      border-color: #ff639b; color: #fff;
+      box-shadow: 0 4px 18px rgba(255, 42, 120, 0.35), inset 0 1px 0 rgba(255,255,255,0.25);
+    }
+    .btn-pink:hover:not(:disabled) {
+      background: linear-gradient(135deg, #ff4588, #e0155e);
+      box-shadow: 0 6px 24px rgba(255, 42, 120, 0.55);
+    }
+    .btn-cyan { background: rgba(0, 240, 255, 0.11); border-color: rgba(0, 240, 255, 0.48); color: var(--cyan); }
+    .btn-cyan:hover:not(:disabled) { background: rgba(0, 240, 255, 0.22); border-color: var(--cyan); color: #fff; box-shadow: 0 0 16px rgba(0,240,255,0.25); }
+    .btn-yellow { background: rgba(255, 214, 0, 0.12); border-color: rgba(255, 214, 0, 0.48); color: var(--yellow); }
+    .btn-yellow:hover:not(:disabled) { background: rgba(255, 214, 0, 0.22); border-color: var(--yellow); color: #fff; }
+    .btn-green { background: rgba(16, 232, 152, 0.12); border-color: rgba(16, 232, 152, 0.48); color: var(--green); }
+    .btn-green:hover:not(:disabled) { background: rgba(16, 232, 152, 0.22); border-color: var(--green); color: #fff; }
+
+    /* QUICK PRESETS BAR */
+    .preset-strip {
+      display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;
+      padding: 0.65rem 1rem;
+      background: linear-gradient(90deg, rgba(255,42,120,0.1), rgba(0,240,255,0.08));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .preset-chip {
+      padding: 0.35rem 0.8rem; border-radius: 999px;
+      background: rgba(0,0,0,0.42); border: 1px solid var(--border-bright);
+      font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700;
+      cursor: pointer; transition: all 0.15s ease; color: #fff;
+    }
+    .preset-chip:hover { border-color: var(--cyan); background: rgba(0,240,255,0.16); transform: translateY(-1px); }
+
+    /* PANELS */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.2rem;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255,255,255,0.05);
+      animation: fadeSlide 0.25s var(--ease);
+    }
+    .panel-pink { border-color: rgba(255, 42, 120, 0.45); }
+    .panel-cyan { border-color: rgba(0, 240, 255, 0.42); }
+    .panel-yellow { border-color: rgba(255, 214, 0, 0.45); }
+
+    .section-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.85rem; }
+    .section-head h2 { font-family: var(--font-head); font-size: 1.12rem; margin: 0; }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.06em;
+      padding: 3px 10px; border-radius: 999px;
+      border: 1px solid var(--border-bright); background: rgba(0, 0, 0, 0.38);
+    }
+    .pill-cyan { color: var(--cyan); border-color: rgba(0,240,255,0.45); }
+    .pill-pink { color: var(--pink); border-color: rgba(255,42,120,0.45); }
+    .pill-yellow { color: var(--yellow); border-color: rgba(255,214,0,0.45); }
+    .pill-green { color: var(--green); border-color: rgba(16,232,152,0.45); }
+
+    /* PLAY STYLE TABS */
+    .mode-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 0.7rem; }
+    .mode-tab {
+      display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
+      padding: 0.95rem 1.05rem; background: var(--surface-low);
+      border: 2px solid var(--border); border-radius: var(--radius);
+      cursor: pointer; text-align: left; transition: all 0.16s var(--ease);
+    }
+    .mode-tab:hover { border-color: var(--border-bright); background: var(--surface-high); transform: translateY(-1px); }
+    .mode-tab.is-active {
+      border-color: var(--cyan);
+      background: linear-gradient(180deg, rgba(0,240,255,0.12), rgba(0,240,255,0.04));
+      box-shadow: 0 0 22px rgba(0, 240, 255, 0.15);
+    }
+    .mode-tab-title { font-family: var(--font-head); font-weight: 700; font-size: 0.98rem; color: #fff; }
+    .mode-tab-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.38; }
+
+    /* INPUTS & SETTINGS */
+    .setup-bar {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 0.7rem; align-items: end; margin-top: 0.95rem; padding-top: 0.95rem; border-top: 1px solid var(--border);
+    }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label { font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); font-weight: 700; }
+    .input, .select, .textarea {
+      min-height: 40px; padding: 0.45rem 0.8rem;
+      background: rgba(0, 0, 0, 0.42); border: 1px solid var(--border-bright);
+      border-radius: 9px; color: #fff; font-family: var(--font-mono); font-size: 0.84rem;
+    }
+    .input.code-box { text-transform: uppercase; letter-spacing: 0.24em; font-weight: 700; font-size: 1.05rem; text-align: center; color: var(--yellow); }
+
+    /* RULESET & CATEGORY CARDS */
+    .ruleset-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.65rem; }
+    .rule-card {
+      padding: 0.8rem 0.95rem; border-radius: 11px; background: var(--surface-low);
+      border: 1px solid var(--border); text-align: left; cursor: pointer;
+      display: flex; flex-direction: column; gap: 4px; transition: all 0.15s ease;
+    }
+    .rule-card:hover:not(:disabled) { border-color: var(--yellow); background: var(--surface-high); }
+    .rule-card.is-selected { border-color: var(--yellow); background: rgba(255, 214, 0, 0.11); box-shadow: 0 0 18px rgba(255, 214, 0, 0.14); }
+    .rule-card:disabled { opacity: 0.32; cursor: not-allowed; }
+    .rule-name { font-family: var(--font-head); font-weight: 700; font-size: 0.88rem; color: var(--yellow); }
+    .rule-desc { font-size: 0.76rem; color: var(--muted); line-height: 1.35; }
+
+    .cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.7rem; }
+    .cat-card {
+      padding: 0.85rem 0.95rem; border-radius: 12px; background: var(--surface-low);
+      border: 1px solid var(--border); text-align: left; cursor: pointer;
+      display: flex; flex-direction: column; gap: 6px; transition: all 0.15s var(--ease);
+    }
+    .cat-card:hover { border-color: var(--cyan); background: var(--surface-high); transform: translateY(-2px); }
+    .cat-card.is-selected { border-color: var(--pink); background: linear-gradient(180deg, rgba(255,42,120,0.16), rgba(255,42,120,0.06)); box-shadow: 0 0 20px rgba(255, 42, 120, 0.22); }
+    .cat-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; width: 100%; }
+    .cat-name { font-family: var(--font-head); font-weight: 700; font-size: 0.9rem; color: #fff; }
+    .cat-desc { font-size: 0.76rem; color: var(--muted); line-height: 1.35; }
+    .prog-track { width: 100%; height: 5px; background: rgba(0,0,0,0.55); border-radius: 4px; overflow: hidden; margin-top: auto; }
+    .prog-fill { height: 100%; background: linear-gradient(90deg, var(--cyan), var(--pink)); transition: width 0.3s ease; }
+
+    /* STICKY LAUNCH BAR */
+    .launch-bar {
+      position: sticky; bottom: 0.7rem; z-index: 20;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.9rem;
+      padding: 0.9rem 1.25rem; background: rgba(14, 16, 30, 0.96);
+      border: 1px solid rgba(255, 42, 120, 0.6); border-radius: var(--radius-lg);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.72); backdrop-filter: blur(14px);
+    }
+
+    .online-split { display: grid; grid-template-columns: repeat(auto-fit, minmax(275px, 1fr)); gap: 0.9rem; margin-top: 0.9rem; }
+    .sub-box { background: rgba(0, 0, 0, 0.3); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.95rem; display: flex; flex-direction: column; gap: 0.6rem; }
+    .big-code { font-family: var(--font-mono); font-size: 1.75rem; font-weight: 700; letter-spacing: 0.24em; color: var(--pink); background: rgba(0,0,0,0.5); border: 1px solid rgba(255,42,120,0.5); border-radius: 10px; padding: 0.3rem 0.85rem; user-select: all; }
+
+    /* ARENA */
+    .arena-wrap { max-width: 920px; margin: 0 auto; width: 100%; display: grid; gap: 0.9rem; }
+    .scoreboard { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.75rem; position: relative; }
+    .score-card {
+      position: relative; background: var(--surface-low); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 0.85rem 1.1rem;
+      display: flex; justify-content: space-between; align-items: center; overflow: hidden;
+    }
+    .score-card.p1 { border-left: 4px solid var(--pink); }
+    .score-card.p2 { border-left: 4px solid var(--cyan); }
+    .score-pts { font-family: var(--font-head); font-size: 1.8rem; font-weight: 800; line-height: 1; }
+    .score-card.p1 .score-pts { color: var(--pink); }
+    .score-card.p2 .score-pts { color: var(--cyan); }
+
+    .float-pts {
+      position: absolute; right: 14px; top: 10px;
+      font-family: var(--font-mono); font-weight: 800; font-size: 0.88rem;
+      color: var(--green); pointer-events: none;
+      animation: floatUp 0.95s var(--ease) forwards;
+    }
+
+    /* 1v1 TUG OF WAR MOMENTUM BAR */
+    .tug-bar {
+      height: 10px; width: 100%; background: rgba(0, 240, 255, 0.25);
+      border-radius: 99px; overflow: hidden; display: flex;
+      border: 1px solid var(--border); position: relative;
+    }
+    .tug-p1 { height: 100%; background: linear-gradient(90deg, var(--pink), #ff6b9d); transition: width 0.4s var(--ease); }
+    .tug-mid { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: #fff; opacity: 0.7; }
+
+    /* ROUND PROGRESS PIPS */
+    .pip-row { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 0.65rem; }
+    .pip {
+      flex: 1 1 14px; height: 6px; border-radius: 99px;
+      background: rgba(255, 255, 255, 0.12); transition: all 0.2s ease;
+    }
+    .pip.current { background: var(--cyan); animation: pulseDot 1.5s infinite; }
+    .pip.hit { background: var(--green); }
+    .pip.miss { background: var(--red); }
+
+    /* LIFELINES BAR */
+    .lifeline-bar {
+      display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center;
+      padding: 0.55rem 0.8rem; background: rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--border); border-radius: 10px; margin-top: 0.6rem;
+    }
+    .life-btn {
+      padding: 0.3rem 0.7rem; border-radius: 8px;
+      background: rgba(168, 85, 247, 0.14); border: 1px solid rgba(168, 85, 247, 0.5);
+      color: #e9d5ff; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700;
+      cursor: pointer; transition: all 0.14s ease;
+    }
+    .life-btn:hover:not(:disabled) { background: rgba(168, 85, 247, 0.3); border-color: #fff; transform: translateY(-1px); }
+    .life-btn:disabled { opacity: 0.28; cursor: not-allowed; text-decoration: line-through; }
+    .life-btn.is-armed { background: rgba(255, 214, 0, 0.24); border-color: var(--yellow); color: var(--yellow); }
+
+    .timer-bar { width: 100%; height: 8px; background: rgba(0,0,0,0.55); border-radius: 99px; overflow: hidden; margin: 0.7rem 0; }
+    .timer-fill { height: 100%; width: 100%; background: linear-gradient(90deg, var(--cyan), var(--green)); transition: width 0.08s linear; }
+    .timer-fill.warn { background: var(--yellow); }
+    .timer-fill.crit { background: var(--red); }
+    .timer-fill.frozen { background: #a855f7; }
+
+    .q-text { font-family: var(--font-head); font-size: clamp(1.15rem, 1.02rem + 0.65vw, 1.48rem); line-height: 1.42; margin: 0.8rem 0; transition: filter 0.2s ease; }
+    .is-paused .q-text, .is-paused .options-grid, .is-paused .visual-box { filter: blur(10px); pointer-events: none; user-select: none; }
+
+    .visual-box { background: rgba(0,0,0,0.38); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.95rem; margin: 0.7rem 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+
+    .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-top: 0.9rem; }
+    .opt-btn {
+      display: flex; align-items: center; gap: 0.85rem; min-height: 60px; padding: 0.8rem 1rem;
+      background: var(--surface-low); border: 1px solid var(--border-bright);
+      border-radius: 12px; text-align: left; font-size: 0.95rem; cursor: pointer;
+      transition: all 0.13s var(--ease);
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--pink); background: var(--surface-high); transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,0.3); }
+    .opt-btn:disabled { cursor: default; }
+    .opt-btn.is-eliminated { opacity: 0.22; filter: grayscale(1); pointer-events: none; }
+    .opt-btn.is-locked { border-color: var(--yellow); background: rgba(255, 214, 0, 0.14); }
+    .opt-btn.is-correct { border-color: var(--green); background: rgba(16, 232, 152, 0.18); box-shadow: 0 0 20px rgba(16, 232, 152, 0.25); }
+    .opt-btn.is-wrong { border-color: var(--red); background: rgba(255, 71, 87, 0.18); }
+
+    .opt-key {
+      width: 30px; height: 30px; border-radius: 7px;
+      background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.22);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-family: var(--font-mono); font-weight: 700; font-size: 0.8rem; flex-shrink: 0;
+    }
+
+    .wager-strip { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; padding: 0.6rem 0.85rem; background: rgba(0,0,0,0.32); border: 1px solid rgba(255,214,0,0.35); border-radius: 10px; margin-bottom: 0.5rem; }
+    .wager-btn.active { background: rgba(255,214,0,0.24); border-color: var(--yellow); color: var(--yellow); }
+
+    .dual-pad { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-top: 0.9rem; }
+    .pad-box { background: rgba(0,0,0,0.32); border: 1px solid var(--border); border-radius: 12px; padding: 0.85rem; }
+    .pad-box.p1 { border-top: 3px solid var(--pink); }
+    .pad-box.p2 { border-top: 3px solid var(--cyan); }
+    .pad-keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; }
+
+    .reveal-box { margin-top: 0.95rem; padding: 1rem 1.2rem; border-radius: 12px; background: var(--surface-high); border-left: 4px solid var(--cyan); animation: fadeSlide 0.2s var(--ease); }
+    .kbd-hint { font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); text-align: center; opacity: 0.8; }
+
+    .aar-list { max-height: 270px; overflow-y: auto; display: grid; gap: 6px; margin: 0.85rem 0; font-size: 0.84rem; }
+    .aar-row { padding: 0.55rem 0.8rem; background: rgba(0,0,0,0.35); border-radius: 8px; border-left: 3px solid var(--green); }
+    .aar-row.miss { border-left-color: var(--red); }
+
+    #screen-flash { position: fixed; inset: 0; pointer-events: none; z-index: 9998; opacity: 0; transition: opacity 0.25s ease; }
+    #screen-flash.is-miss { background: radial-gradient(circle, rgba(0,240,255,0.22) 0%, transparent 80%); opacity: 1; }
+    #screen-flash.is-hit { background: radial-gradient(circle, rgba(255,42,120,0.5) 0%, rgba(150,0,20,0.7) 100%); opacity: 1; }
+
+    #confetti-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 9997; }
+
+    #rc-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.88); backdrop-filter: blur(8px); z-index: 9999; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+    #rc-overlay.show { opacity: 1; pointer-events: auto; }
+    .rc-modal { background: var(--surface-high); border: 2px solid var(--yellow); border-radius: 16px; padding: 2rem; text-align: center; max-width: 520px; margin: 1rem; box-shadow: 0 0 40px rgba(255,214,0,0.3); }
+
+    details.debug-drawer { font-family: var(--font-mono); font-size: 0.74rem; color: var(--muted); background: rgba(0,0,0,0.3); border: 1px solid var(--border); border-radius: 10px; padding: 0.55rem 0.9rem; }
+    details.debug-drawer summary { cursor: pointer; user-select: none; }
+    .log-list { max-height: 120px; overflow-y: auto; margin-top: 0.5rem; display: grid; gap: 3px; }
+
+    @media (max-width: 680px) {
+      .options-grid, .dual-pad { grid-template-columns: 1fr; }
+      .launch-bar { position: static; }
+      .rank-hud { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="screen-flash" aria-hidden="true"></div>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">DG</div>
+        <div>
+          <div id="header-kicker" class="brand-sub">Tactical 1v1 Trivia &amp; Visual Recon</div>
+          <h1>DuoGames Arena</h1>
+        </div>
+      </div>
+
+      <div class="rank-hud" title="Earn XP from every correct answer to rank up!">
+        <span id="rank-icon" style="font-size:1.1rem;">🎖️</span>
+        <div>
+          <div id="rank-title" style="font-family:var(--font-head); font-size:0.76rem; font-weight:700; color:var(--yellow); line-height:1.1;">Trooper</div>
+          <div id="rank-xp" style="font-family:var(--font-mono); font-size:0.64rem; color:var(--muted);">0 XP</div>
+        </div>
+        <div class="rank-bar-wrap"><div id="rank-bar-fill" class="rank-bar-fill" style="width:10%;"></div></div>
+      </div>
+
+      <div class="top-actions">
+        <button type="button" id="btn-merger-open" class="btn btn-yellow btn-sm" onclick="toggleMerger()">⚡ Import Full Bank</button>
+        <button type="button" class="btn btn-cyan btn-sm" onclick="toggleStudio()">+ Custom Qs</button>
+        <button type="button" id="btn-auto-next" class="btn btn-sm" onclick="toggleAutoNext()" title="Automatically advance 3s after reveal">Auto-Next: OFF</button>
+        <button type="button" id="btn-pause" class="btn btn-sm hidden" onclick="togglePause()" title="Shortcut: P">⏸ Pause</button>
+        <button type="button" id="btn-mute" class="btn btn-sm" onclick="toggleMute()" title="Shortcut: M">🔊 Audio</button>
+        <button type="button" id="btn-leave" class="btn btn-pink btn-sm hidden" onclick="returnToMenu(this)">← Menu</button>
+      </div>
+    </header>
+
+    <!-- 1-CLICK BANK MERGER -->
+    <section id="view-merger" class="panel panel-yellow hidden">
+      <div class="section-head">
+        <div>
+          <span class="pill pill-yellow">1-Click Upgrader &amp; Sanitizer</span>
+          <h2 style="margin-top:5px;">Embed Your Full 1,100+ Question Bank</h2>
+        </div>
+        <button type="button" class="btn btn-sm" onclick="toggleMerger()">Close</button>
+      </div>
+      <p style="margin:0 0 0.75rem 0; font-size:0.88rem; color:var(--muted);">
+        Select or paste your previous <code>index.html</code> below. All 10 question arrays are extracted, sanitized, saved to your browser immediately, and exported as a standalone <code>index.html</code>.
+      </p>
+      <div style="display:flex; flex-wrap:wrap; gap:0.65rem; align-items:center; margin-bottom:0.65rem;">
+        <label class="btn btn-yellow btn-sm" style="cursor:pointer;">
+          📂 Select Old index.html
+          <input type="file" accept=".html,.htm,.txt" style="display:none;" onchange="handleMergerFile(this)">
+        </label>
+        <span style="font-size:0.78rem; color:var(--muted);">or paste full source code below:</span>
+      </div>
+      <textarea id="merger-paste" class="textarea" style="width:100%; min-height:85px;" placeholder="Paste your old index.html code here..."></textarea>
+      <div style="display:flex; flex-wrap:wrap; gap:0.6rem; align-items:center; margin-top:0.65rem;">
+        <button type="button" class="btn btn-pink btn-sm" onclick="runBankMergerFromTextarea(true)">⚡ Merge &amp; Download HTML</button>
+        <button type="button" class="btn btn-cyan btn-sm" onclick="runBankMergerFromTextarea(false)">📋 Merge &amp; Copy HTML</button>
+        <span id="merger-status" style="font-family:var(--font-mono); font-size:0.78rem; color:var(--green);"></span>
+      </div>
+    </section>
+
+    <!-- CUSTOM QUESTION STUDIO -->
+    <section id="view-studio" class="panel panel-cyan hidden">
+      <div class="section-head">
+        <h2>Custom Question Studio &amp; JSON Packs</h2>
+        <button type="button" class="btn btn-sm" onclick="toggleStudio()">Close</button>
+      </div>
+      <div class="online-split" style="margin-top:0;">
+        <div class="sub-box">
+          <strong>Add Bespoke Question</strong>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.5rem;">
+            <div class="field">
+              <label for="cust-cat">Category</label>
+              <select id="cust-cat" class="select">
+                <option value="custom">Custom Deck</option>
+                <option value="lidl">LIDL RDC 360 Wednesbury</option>
+                <option value="army">ARMY RC CHALLENGE</option>
+                <option value="ghosts">Ghosts (US) Season 1</option>
+                <option value="bone">Guess the Bone</option>
+                <option value="celeb">Celebrity Deaths</option>
+                <option value="british">British Trivia &amp; Laws</option>
+                <option value="weapon">Weapons &amp; Tactics</option>
+                <option value="flags">World Flags</option>
+                <option value="tech">Tech, Science &amp; Space</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="cust-sub">Subtag</label>
+              <input id="cust-sub" class="input" type="text" placeholder="e.g. Shift Lore" maxlength="32">
+            </div>
+          </div>
+          <input id="cust-q" class="input" type="text" placeholder="Question prompt...">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.5rem;">
+            <input id="cust-a" class="input" type="text" placeholder="✓ Correct Answer">
+            <input id="cust-d1" class="input" type="text" placeholder="✗ Wrong Option 1">
+            <input id="cust-d2" class="input" type="text" placeholder="✗ Wrong Option 2">
+            <input id="cust-d3" class="input" type="text" placeholder="✗ Wrong Option 3">
+          </div>
+          <input id="cust-f" class="input" type="text" placeholder="Post-reveal fact / explanation...">
+          <div style="display:flex; gap:0.5rem; align-items:center;">
+            <button type="button" class="btn btn-pink btn-sm" onclick="addCustomQuestion()">Save Question</button>
+            <span id="studio-msg" style="font-size:0.78rem; color:var(--cyan);"></span>
+          </div>
+        </div>
+        <div class="sub-box">
+          <strong>Import / Export JSON</strong>
+          <div style="display:flex; flex-wrap:wrap; gap:0.45rem;">
+            <button type="button" class="btn btn-cyan btn-sm" onclick="exportBankJson(false)">Export Custom</button>
+            <button type="button" class="btn btn-yellow btn-sm" onclick="exportBankJson(true)">Export All</button>
+            <button type="button" class="btn btn-sm" onclick="clearCustomQuestions()">Clear Custom</button>
+          </div>
+          <textarea id="json-import-box" class="textarea" style="min-height:105px;" placeholder='[{"s":"Topic","q":"Question?","a":"Right","d":["Wrong 1","Wrong 2","Wrong 3"],"f":"Fact"}]'></textarea>
+          <button type="button" class="btn btn-pink btn-sm" onclick="importBankJson()">Import JSON Array</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN MENU -->
+    <main id="view-menu" style="display:grid; gap:1rem;">
+      <!-- 1-CLICK QUICK LAUNCH PRESETS -->
+      <div class="preset-strip">
+        <span style="font-family:var(--font-mono); font-size:0.72rem; font-weight:700; color:var(--yellow); text-transform:uppercase;">⚡ Instant Launch:</span>
+        <button type="button" class="preset-chip" onclick="quickPreset('solo','standard','mixed',5,15)">⚡ 5-Q Blitz (15s)</button>
+        <button type="button" class="preset-chip" onclick="quickPreset('solo','standard','lidl',10,25)">🏭 RDC 360 Shift Run</button>
+        <button type="button" class="preset-chip" onclick="quickPreset('solo','standard','army',10,25)">🎖️ Army RC 10-Q</button>
+        <button type="button" class="preset-chip" onclick="quickPreset('solo','sniper','mixed',25,20)">🎯 Dodge the Sniper</button>
+        <button type="button" class="preset-chip" onclick="quickPreset('local','buzzer','mixed',10,20)">🔔 Desk 1v1 Buzzer</button>
+      </div>
+
+      <!-- STEP 1: PLAY MODE -->
+      <section class="panel">
+        <div class="section-head">
+          <div>
+            <span class="pill pill-cyan">Step 1</span>
+            <h2 style="display:inline; margin-left:8px;">Choose Play Mode</h2>
+          </div>
+          <span id="career-pill" class="pill pill-green">Solo Best: 0 · Wins: 0</span>
+        </div>
+
+        <div class="mode-tabs" role="tablist">
+          <button type="button" id="tab-solo" class="mode-tab is-active" onclick="selectPlayStyle('solo')">
+            <span class="mode-tab-title">👤 Solo Recon</span>
+            <span class="mode-tab-desc">Instant single-player run with tactical lifelines, streaks, or Sniper Survival.</span>
+          </button>
+          <button type="button" id="tab-local" class="mode-tab" onclick="selectPlayStyle('local')">
+            <span class="mode-tab-title">⌨️ Same-Keyboard 1v1</span>
+            <span class="mode-tab-desc">Two players at one screen! Blind lock-in using Q/W/E/R vs U/I/O/P + Tug-of-War bar.</span>
+          </button>
+          <button type="button" id="tab-seed" class="mode-tab" onclick="selectPlayStyle('seed')">
+            <span class="mode-tab-title">🛡️ Office Sync Code 1v1</span>
+            <span class="mode-tab-desc">100% Firewall/Zscaler-proof! Enter the same 4-letter seed on two laptops for identical decks.</span>
+          </button>
+          <button type="button" id="tab-online" class="mode-tab" onclick="selectPlayStyle('online')">
+            <span class="mode-tab-title">🌐 Live WebRTC 1v1</span>
+            <span class="mode-tab-desc">Real-time peer-to-peer room code across two devices (home/mobile Wi-Fi).</span>
+          </button>
+        </div>
+
+        <div id="panel-seed-setup" class="sub-box hidden" style="margin-top:0.9rem; border-color:rgba(16,232,152,0.45);">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.6rem;">
+            <div>
+              <strong style="color:var(--green);">🛡️ Firewall-Proof Seeded 1v1 (Zero Network Traffic)</strong>
+              <div style="font-size:0.81rem; color:var(--muted);">Both players pick the same Topic &amp; Rounds and enter this 4-letter Seed. Both screens deal the exact same questions &amp; options!</div>
+            </div>
+            <div style="display:flex; gap:0.45rem; align-items:center;">
+              <input id="input-seed-code" class="input code-box" type="text" maxlength="6" value="RDC1" style="width:115px;" oninput="this.value=this.value.toUpperCase(); onSettingsChange();">
+              <button type="button" class="btn btn-sm btn-cyan" onclick="rollNewSeed()">🎲 Roll</button>
+              <button type="button" class="btn btn-sm btn-yellow" onclick="copySeedLink()">🔗 Share Link</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="panel-online-setup" class="online-split hidden">
+          <div class="sub-box">
+            <strong>1. Host a Live Room</strong>
+            <span style="font-size:0.8rem; color:var(--muted);">Create a 4-letter WebRTC code and wait for your challenger.</span>
+            <div style="display:flex; gap:0.55rem; align-items:center; flex-wrap:wrap;">
+              <button type="button" class="btn btn-pink btn-sm" onclick="startHostLobby()">Create Code</button>
+              <span id="host-code-badge" class="big-code hidden">----</span>
+              <button type="button" id="btn-copy-room" class="btn btn-cyan btn-sm hidden" onclick="copyRoomCode()">Copy</button>
+            </div>
+            <span id="host-status-text" style="font-family:var(--font-mono); font-size:0.76rem; color:var(--cyan);"></span>
+          </div>
+          <div class="sub-box">
+            <strong>2. Join a Friend's Room</strong>
+            <span style="font-size:0.8rem; color:var(--muted);">Enter the 4-letter code shown on the Host's screen.</span>
+            <div style="display:flex; gap:0.5rem; align-items:center;">
+              <input id="input-join-code" class="input code-box" type="text" maxlength="4" placeholder="ABCD" style="width:115px;" oninput="this.value=this.value.toUpperCase()">
+              <button type="button" class="btn btn-cyan btn-sm" onclick="joinOnlineLobby()">Join Room</button>
+            </div>
+            <span id="join-status-text" style="font-family:var(--font-mono); font-size:0.76rem; color:var(--yellow);"></span>
+          </div>
+        </div>
+
+        <div class="setup-bar">
+          <div class="field">
+            <label for="sel-rounds">Rounds</label>
+            <select id="sel-rounds" class="select" onchange="onSettingsChange()">
+              <option value="5">5 Rounds (Quick)</option>
+              <option value="10" selected>10 Rounds (Standard)</option>
+              <option value="15">15 Rounds (Extended)</option>
+              <option value="25">25 Rounds (Marathon)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="sel-timer">Shot Clock</label>
+            <select id="sel-timer" class="select" onchange="onSettingsChange()">
+              <option value="0">Untimed</option>
+              <option value="25" selected>25 Seconds</option>
+              <option value="15">15 Seconds (Blitz)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="sel-lifelines">Tactical Lifelines</label>
+            <select id="sel-lifelines" class="select" onchange="onSettingsChange()">
+              <option value="1" selected>Enabled (50/50 · +15s · 2x)</option>
+              <option value="0">Pure Trivia (Disabled)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="inp-name">Your Callsign</label>
+            <input id="inp-name" class="input" type="text" maxlength="16" value="Agent Alpha" onchange="onSettingsChange()">
+          </div>
+          <div class="field" id="field-p2-name" style="display:none;">
+            <label for="inp-p2-name">Player 2 Callsign</label>
+            <input id="inp-p2-name" class="input" type="text" maxlength="16" value="Boss" onchange="onSettingsChange()">
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 2: RULESET -->
+      <section class="panel">
+        <div class="section-head">
+          <div>
+            <span class="pill pill-yellow">Step 2</span>
+            <h2 style="display:inline; margin-left:8px;">Game Ruleset</h2>
+          </div>
+        </div>
+        <div id="ruleset-grid" class="ruleset-row"></div>
+      </section>
+
+      <!-- STEP 3: TOPIC -->
+      <section class="panel">
+        <div class="section-head">
+          <div>
+            <span class="pill pill-pink">Step 3</span>
+            <h2 id="cat-heading" style="display:inline; margin-left:8px;">Choose Topic</h2>
+          </div>
+          <div style="display:flex; gap:0.45rem; align-items:center; flex-wrap:wrap;">
+            <input type="search" class="input" style="min-height:34px; padding:4px 12px; width:185px;" placeholder="Filter topics..." oninput="filterCategories(this.value)">
+            <button type="button" class="btn btn-sm" onclick="resetSeenPool()" title="Mark all seen questions as fresh">Reset Seen</button>
+          </div>
+        </div>
+        <div id="category-grid" class="cat-grid"></div>
+      </section>
+
+      <!-- STICKY LAUNCH BAR -->
+      <div class="launch-bar">
+        <div>
+          <div id="launch-summary" style="font-family:var(--font-head); font-weight:700; font-size:0.98rem;">Solo Recon · Standard Recon · LIDL RDC 360 Wednesbury</div>
+          <div id="launch-sub" style="font-size:0.78rem; color:var(--muted);">10 Rounds · 25s Shot Clock · Lifelines Enabled</div>
+        </div>
+        <div style="display:flex; gap:0.55rem; flex-wrap:wrap;">
+          <button type="button" id="btn-drill" class="btn btn-yellow" onclick="startWeakSpotDrill()" disabled>🎯 Drill Saved/Missed (0)</button>
+          <button type="button" id="btn-main-launch" class="btn btn-pink btn-lg" onclick="launchSelectedMode()">▶ Start Match</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- ARENA VIEW -->
+    <section id="view-arena" class="arena-wrap hidden">
+      <div class="scoreboard">
+        <div id="p1-card" class="score-card p1">
+          <div>
+            <div id="p1-name-disp" style="font-family:var(--font-mono); font-size:0.73rem; color:var(--muted);">Player 1</div>
+            <div id="p1-state-disp" style="font-weight:700; font-size:0.88rem;">Ready</div>
+          </div>
+          <div style="text-align:right;">
+            <div id="p1-score-disp" class="score-pts">0</div>
+            <div id="p1-sub-disp" style="font-family:var(--font-mono); font-size:0.7rem; color:var(--muted);">0 hits · 0x</div>
+          </div>
+        </div>
+
+        <div id="p2-card" class="score-card p2 hidden">
+          <div>
+            <div id="p2-name-disp" style="font-family:var(--font-mono); font-size:0.73rem; color:var(--muted);">Player 2</div>
+            <div id="p2-state-disp" style="font-weight:700; font-size:0.88rem;">Ready</div>
+          </div>
+          <div style="text-align:right;">
+            <div id="p2-score-disp" class="score-pts">0</div>
+            <div id="p2-sub-disp" style="font-family:var(--font-mono); font-size:0.7rem; color:var(--muted);">0 hits · 0x</div>
+          </div>
+        </div>
+
+        <div class="score-card">
+          <div>
+            <div style="font-family:var(--font-mono); font-size:0.7rem; color:var(--muted);">Round</div>
+            <div id="round-disp" style="font-family:var(--font-head); font-weight:800; font-size:1.18rem; color:var(--yellow);">1 / 10</div>
+          </div>
+          <div style="text-align:right;">
+            <span id="arena-cat-pill" class="pill pill-cyan">Topic</span>
+            <div id="timer-disp" style="font-family:var(--font-mono); font-size:0.75rem; color:var(--muted); margin-top:4px;">25s</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1v1 TUG OF WAR BAR -->
+      <div id="tug-wrap" class="tug-bar hidden" title="Live 1v1 Score Momentum">
+        <div id="tug-p1-fill" class="tug-p1" style="width:50%;"></div>
+        <div class="tug-mid"></div>
+      </div>
+
+      <!-- QUESTION CARD -->
+      <article id="question-card" class="panel panel-pink" style="padding:1.5rem;">
+        <div id="pip-row" class="pip-row"></div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+          <span id="q-sub-pill" class="pill pill-pink">Topic</span>
+          <div style="display:flex; gap:0.4rem; align-items:center;">
+            <span id="arena-rule-pill" class="pill pill-yellow">Standard</span>
+            <span id="arena-status-pill" class="pill pill-cyan">Choose Answer</span>
+          </div>
+        </div>
+
+        <div id="timer-bar" class="timer-bar hidden"><div id="timer-fill" class="timer-fill"></div></div>
+
+        <!-- TACTICAL LIFELINES -->
+        <div id="lifeline-bar" class="lifeline-bar hidden">
+          <span style="font-family:var(--font-mono); font-size:0.7rem; color:var(--muted); text-transform:uppercase; font-weight:700;">Lifelines:</span>
+          <button type="button" id="ll-5050" class="life-btn" onclick="useLifeline('5050')" title="Eliminate 2 wrong answers (Shortcut: F)">✂️ 50/50 (F)</button>
+          <button type="button" id="ll-time" class="life-btn" onclick="useLifeline('time')" title="Add +15s &amp; freeze clock briefly (Shortcut: T)">❄️ +15s Clock (T)</button>
+          <button type="button" id="ll-2x" class="life-btn" onclick="useLifeline('2x')" title="Double points on this question! (Shortcut: X)">⚡ 2x Points (X)</button>
+        </div>
+
+        <!-- WAGER CONTROLS -->
+        <div id="wager-p1-strip" class="wager-strip hidden">
+          <span id="wager-p1-label" style="font-family:var(--font-mono); font-size:0.74rem; color:var(--yellow); font-weight:700;">Your Wager:</span>
+          <button type="button" class="btn btn-sm wager-btn" data-p="1" data-w="50" onclick="setPlayerWager(1, 50)">Safe (50)</button>
+          <button type="button" class="btn btn-sm wager-btn active" data-p="1" data-w="100" onclick="setPlayerWager(1, 100)">Standard (100)</button>
+          <button type="button" class="btn btn-sm wager-btn" data-p="1" data-w="250" onclick="setPlayerWager(1, 250)">All-In (250)</button>
+        </div>
+        <div id="wager-p2-strip" class="wager-strip hidden">
+          <span id="wager-p2-label" style="font-family:var(--font-mono); font-size:0.74rem; color:var(--cyan); font-weight:700;">P2 Wager:</span>
+          <button type="button" class="btn btn-sm wager-btn" data-p="2" data-w="50" onclick="setPlayerWager(2, 50)">Safe (50)</button>
+          <button type="button" class="btn btn-sm wager-btn active" data-p="2" data-w="100" onclick="setPlayerWager(2, 100)">Standard (100)</button>
+          <button type="button" class="btn btn-sm wager-btn" data-p="2" data-w="250" onclick="setPlayerWager(2, 250)">All-In (250)</button>
+        </div>
+
+        <h2 id="q-prompt" class="q-text">Loading question...</h2>
+        <div id="visual-stage" class="visual-box hidden"></div>
+
+        <!-- BUZZER PAD -->
+        <div id="buzzer-box" class="sub-box hidden" style="text-align:center; border-color:rgba(255,214,0,0.5); margin-top:0.7rem;">
+          <div style="font-size:0.86rem; color:var(--yellow); font-weight:700;">⚡ First to Buzz claims the floor (+150 pts)! Wrong buzz (-75) hands opponent a free steal!</div>
+          <div style="display:flex; justify-content:center; gap:0.75rem; flex-wrap:wrap; margin-top:0.35rem;">
+            <button type="button" id="btn-buzz-1" class="btn btn-pink btn-lg" onclick="requestBuzz(1)">🔔 BUZZ IN (Space / Q)</button>
+            <button type="button" id="btn-buzz-2" class="btn btn-cyan btn-lg hidden" onclick="requestBuzz(2)">🔔 P2 BUZZ IN (Enter / P)</button>
+          </div>
+        </div>
+
+        <div id="options-grid" class="options-grid"></div>
+
+        <div id="dual-pad" class="dual-pad hidden">
+          <div class="pad-box p1">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong id="pad-p1-title" style="color:var(--pink); font-size:0.84rem;">Player 1 (Q · W · E · R)</strong>
+              <span id="pad-p1-tag" class="pill">Open</span>
+            </div>
+            <div id="pad-p1-btns" class="pad-keys"></div>
+          </div>
+          <div class="pad-box p2">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong id="pad-p2-title" style="color:var(--cyan); font-size:0.84rem;">Player 2 (U · I · O · P)</strong>
+              <span id="pad-p2-tag" class="pill">Open</span>
+            </div>
+            <div id="pad-p2-btns" class="pad-keys"></div>
+          </div>
+        </div>
+
+        <div id="reveal-box" class="reveal-box hidden">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.5rem; flex-wrap:wrap;">
+            <div id="reveal-verdict" style="font-family:var(--font-head); font-weight:800; font-size:1.08rem; margin-bottom:4px;"></div>
+            <button type="button" id="btn-bookmark" class="btn btn-sm" onclick="toggleBookmarkCurrent()" title="Save/remove question in your Drill pool">☆ Save to Drill</button>
+          </div>
+          <div id="reveal-fact" style="font-size:0.9rem; color:var(--muted);"></div>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.7rem; margin-top:0.9rem;">
+            <button type="button" id="btn-next" class="btn btn-pink btn-lg" onclick="advanceRound()">Next Question (Enter / Space) →</button>
+            <button type="button" id="btn-resync" class="btn btn-cyan btn-sm hidden" onclick="hostResyncState()">Re-Sync Peer</button>
+          </div>
+        </div>
+      </article>
+
+      <div id="arena-kbd-hint" class="kbd-hint">Shortcuts: [1–4 / A–D] Answer · [F] 50/50 · [T] +15s · [X] 2x Pts · [P] Pause · [M] Mute · [Space/Enter] Next</div>
+
+      <!-- MATCH OVER PANEL -->
+      <section id="match-over-panel" class="panel panel-cyan hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+          <span class="pill pill-cyan">After-Action Report</span>
+          <span id="xp-earned-pill" class="pill pill-yellow">+0 XP Earned</span>
+        </div>
+        <h2 id="final-title" style="font-size:1.5rem; margin:0.45rem 0;">Victory!</h2>
+        <p id="final-sub" style="margin:0; color:var(--muted);"></p>
+        <div id="seed-verify-stamp" class="sub-box hidden" style="margin-top:0.8rem; border-color:rgba(16,232,152,0.45); font-family:var(--font-mono); font-size:0.8rem;"></div>
+        <div id="aar-list" class="aar-list"></div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.6rem; margin-top:0.9rem;">
+          <button type="button" id="btn-overtime" class="btn btn-yellow btn-lg hidden" onclick="triggerSuddenDeath()">⚡ Sudden-Death Tiebreaker</button>
+          <button type="button" id="btn-rematch" class="btn btn-pink btn-lg" onclick="requestRematch()">▶ Play Again</button>
+          <button type="button" class="btn btn-cyan" onclick="copyMatchSummary()">📋 Copy Results</button>
+          <button type="button" class="btn" onclick="returnToMenu()">Main Menu</button>
+        </div>
+      </section>
+    </section>
+
+    <details class="debug-drawer">
+      <summary>Network &amp; Diagnostics (<span id="diag-short">Ready</span>)</summary>
+      <div id="log-list" class="log-list"></div>
+    </details>
+  </div>
+
+  <div id="rc-overlay">
+    <div class="rc-modal">
+      <div style="font-family:var(--font-head); font-size:2rem; font-weight:800; color:var(--yellow); margin-bottom:0.5rem;">🎖️ YOU ARE RICHARD COOPER</div>
+      <p id="rc-modal-sub" style="color:#fff; margin:0 0 1.5rem 0;">Flawless 100% score achieved on the ARMY RC CHALLENGE!</p>
+      <button type="button" class="btn btn-yellow btn-lg" onclick="document.getElementById('rc-overlay').classList.remove('show')">Dismiss</button>
+    </div>
+  </div>
+
+  <script id="duogames-bank-data">
+/*__BANK_START__*/
+window.DUOGAMES_MERGED = false;
+window.DUOGAMES_BANKS = {
+  lidl: [
+    {"s":"Governance · Doc Control","q":"What is the official Document Reference code for the RDC 360 Wednesbury Comprehensive Operational Knowledge Bank?","a":"QB-RDC360-WED-2026-V1","d":["SOP-RDC360-WED-2026-A2","QA-WED360-LOG-2025-V4","OPS-RDC360-WM-2026-R1"],"f":"Controlled under Document Control & Governance as QB-RDC360-WED-2026-V1 for RDC 360 Wednesbury."},
+    {"s":"Module 2 · SOP 07.11","q":"Define the clear distance (buffer zone) required between stored palletized goods and perimeter walls under SOP 07.11.","a":"Minimum 500mm (0.5m) clear white-painted inspection line buffer zone","d":["Minimum 1,000mm (1.0m) clear yellow-hatched MHE pedestrian walkway","Minimum 300mm (0.3m) clear red-painted fire-exit access border","Minimum 750mm (0.75m) clear blue-lined chilled airflow perimeter"],"f":"Ref: SOP 07.11 Sec 3.2 — A 500mm (0.5m) white-painted inspection buffer line must remain clear along all perimeter walls."},
+    {"s":"Module 3 · SOP 12.61","q":"What cleaning validation method and pass threshold are mandated by SOP 12.61 following a scheduled chilled chamber sanitation?","a":"ATP Bioluminescence swabbing with a threshold requirement of < 30 RLU","d":["ATP Bioluminescence swabbing with a threshold requirement of < 100 RLU","Total Viable Count (TVC) agar contact plates with a threshold of < 50 CFU","Chlorine residual strip verification with a threshold of > 200 ppm"],"f":"Ref: SOP 12.61 Sec 9.1 — Post-sanitation validation requires ATP bioluminescence swabbing below 30 RLU."},
+    {"s":"Module 4 · Module 9 Snow Load","q":"Under Module 9 Snow Load Procedure, what specific depth of snow accumulation on the RDC roof triggers Stage 1 Alert Status?","a":"75mm of wet snow accumulation or 120mm of dry powdered snow","d":["50mm of wet snow accumulation or 100mm of dry powdered snow","100mm of wet snow accumulation or 150mm of dry powdered snow","120mm of wet snow accumulation or 200mm of dry powdered snow"],"f":"Ref: Module 9 Sec 3.1 — Stage 1 Alert triggers at 75mm of wet snow or 120mm of dry powdered snow."},
+    {"s":"Maint Log · Classic Blunders","q":"On 21 July, why did the TKT machine appear to have a mysterious 'signal issue' that the night shift couldn't reset?","a":"The night cleaners had left a brush wedged directly inside the emergency stop cables","d":["A stray pallet of hot chocolate tins had crushed the main optical sensor mirror","The external phone line from Goods In had been plugged into the conveyor control box","A mouse had chewed through the Lane 2 power cable behind the recycling cage"],"f":"Ref: Maintenance Chat (21 Jul) — Night cleaners had wedged a brush directly inside the e-stop cables!"},
+    {"s":"Maint Log · Classic Blunders","q":"On 7 July, why had the main Freezer rapid rise door been 'stuck open' for three mornings in a row?","a":"Someone had simply pressed the emergency stop button while the door was in the open position","d":["Ice buildup had frozen the overhead roller chain solid inside the blast freezer void","A pallet of Nutella had been parked across the photoeye beam on the chiller side","The winter/summer timer had switched the door motor to manual override at 05:00 AM"],"f":"Ref: Maintenance Chat (7 Jul) — Contractors arrived only to find the e-stop button pressed while open."},
+    {"s":"PO Tracker · Contractors","q":"Which specialist contractor is called out to attend to burst hydraulic mast hoses on site?","a":"Pertek","d":["Drain Doctor","Vergo","Olleco"],"f":"Pertek provides specialized hydraulic hose replacement and emergency mobile crimping."},
+    {"s":"PO Tracker · Contractors","q":"When warehouse racking uprights, bracings, and pallet beams are damaged, which contractor carries out the repairs?","a":"SDE","d":["Nurture","Mentor","Alliance"],"f":"SDE specializes in pallet racking inspections, upright replacements, and load beam fixes."},
+    {"s":"PO Tracker · COCAT Codes","q":"What is the fundamental accounting difference between COCAT 4252 and COCAT 4257?","a":"4252 is Planned Preventative Maintenance (PPM); 4257 is Reactive Repairs","d":["4252 is internal spend; 4257 is external contractor spend","4252 is for MHE trucks; 4257 is for office stationery","4252 is capital expenditure; 4257 is payroll"],"f":"4252 is reserved for planned servicing contracts; 4257 handles reactive break-fix orders."},
+    {"s":"RDC 360 · Warehouse Lore","q":"What is statistically the most likely place to find a scanner reported 'missing' at the end of a shift?","a":"Inside a picker's high-vis pocket who is halfway home on the M6","d":["Left neatly on a wrapping machine ledge in the dispatch bay","Sitting on a warm bonnet of a forklift in the charging bay","Tucked inside an empty banana box in Aisle 14"],"f":"Scanners have a magical habit of taking short trips in high-vis pockets during shift changes!"}
+  ],
+  army: [
+    {"s":"Armoured Recce","q":"What is the primary armament of the CVR(T) Scimitar platform deployed on Op HERRICK?","a":"30mm RARDEN Cannon","d":["120mm L11A5 Rifled Gun","40mm CTAS Automatic Cannon","105mm L7 Rifled Gun"],"f":"The CVR(T) Scimitar features the 30mm RARDEN cannon fed by 3-round clips."},
+    {"s":"BATLS & First Aid","q":"What is the updated primary casualty assessment sequence in modern BATLS tactical combat casualty care?","a":"<C>ABCDE (Catastrophic Haemorrhage control before Airway)","d":["ABCDE (Airway first)","DEFCON (Disability, Exposure, Fluid)","Standard civilian CPR sequence"],"f":"BATLS prioritizes catastrophic external haemorrhage (<C>) ahead of airway management."},
+    {"s":"Counter-IED","q":"In British Army C-IED doctrine, what do the '5 Cs' stand for when encountering a suspect device?","a":"Confirm, Clear, Call, Control, Check","d":["Charge, Capture, Cut, Cover, Clear","Caution, Calculate, Collect, Cancel, Close","Command, Control, Communicate, Coordinate, Consolidate"],"f":"The 5 Cs structure immediate tactical action upon locating a suspect IED."},
+    {"s":"Armoured Recce & Slang","q":"What was the slang nickname for the built-in water heater inside British armoured vehicles?","a":"The BV (Boiling Vessel)","d":["The Kettle","The Hexi Box","The Brew Urn"],"f":"The Boiling Vessel (BV) heats water for brews and boil-in-the-bag rations on the move."},
+    {"s":"DSAT & JSP 822","q":"Why is the verb 'Understand' banned when writing DSAT Training Objectives?","a":"You cannot directly observe or objectively test 'understanding'—you must use measurable verbs like 'State', 'Calculate', or 'Diagnose'","d":["It is reserved exclusively for senior officer courses","It duplicates the meaning of 'Appreciate'","It is too brief to meet JSP 822 formatting rules"],"f":"DSAT requires observable, criterion-testable action verbs."},
+    {"s":"RAF & Typhoon","q":"Which two RAF stations became the UK Main Operating Bases (MOBs) for the Eurofighter Typhoon by 2014–2015?","a":"RAF Coningsby and RAF Lossiemouth","d":["RAF Marham and RAF Brize Norton","RAF Waddington and RAF Valley","RAF Cranwell and RAF Benson"],"f":"RAF Coningsby (Lincolnshire) and RAF Lossiemouth (Moray) are the twin UK Typhoon hubs."}
+  ],
+  ghosts: [
+    {"s":"Ghosts US S1 · Premise","q":"What is the name of the Hudson Valley country estate that Samantha and Jay inherit in Ghosts (US)?","a":"Woodstone Mansion","d":["Button House","Bly Manor","Thornfield Hall"],"f":"Sam inherits Woodstone Mansion from her great-aunt Sophie Woodstone."},
+    {"s":"Ghosts US S1 · Ep 8","q":"In 'D&D' (Episode 8), why does Sam recruit Pete, Thorfinn, Flower, and Alberta to play Dungeons & Dragons with Jay?","a":"Jay's city friends kick him out of their campaign after Sam's ghost distractions ruin their video sessions","d":["A blizzard knocks out Woodstone's power for three days","Hetty demands to learn a modern board game to win a bet with Isaac","Trevor accidentally deletes Jay's fantasy football league"],"f":"Sam acts as translator so the ghosts can form Jay's new party at Woodstone."},
+    {"s":"Ghosts US S1 · Trevor","q":"Why is 1990s Wall Street bro ghost Trevor Lefkowitz permanently wearing no pants?","a":"He gave his pants to a hazed junior colleague ('Pinkus') right before dying at a party","d":["He went swimming in the Woodstone lake in winter","He lost them in a high-stakes poker game","His trousers caught fire by the parlor hearth"],"f":"Trevor died standing up for bullied rookie banker Ari Pinkus."},
+    {"s":"Ghosts US S1 · Thorfinn","q":"What supernatural ghost power does Thorfinn the Viking possess?","a":"He can make overhead lights and electrical appliances flicker","d":["He can enter living people's dreams","Living people can hear him humming","He drops room temperatures below freezing"],"f":"Thorfinn uses light flashes to communicate yes/no answers to Jay."},
+    {"s":"Ghosts US S1 · Pete","q":"How did 1980s scout leader Pete Martino die on the Woodstone grounds?","a":"A young scout accidentally shot him through the neck with an arrow","d":["He tried to hug a grizzly bear","He choked on a donut hole","He died of dysentery"],"f":"Pete still wears his Pine Cone Trooper uniform with the arrow through his neck."}
+  ],
+  bone: [
+    {"s":"Human","q":"Which is the longest and strongest bone in the human body?","a":"Femur","d":["Tibia","Humerus","Fibula"],"f":"The human femur runs from hip to knee and supports full bipedal weight."},
+    {"s":"Human","q":"What is the smallest bone in the human body, located in the middle ear?","a":"Stapes (stirrup bone)","d":["Malleus (hammer)","Incus (anvil)","Hyoid"],"f":"The stapes transmits vibrations to the oval window of the inner ear."},
+    {"s":"Bird","q":"What is the avian wishbone anatomically called?","a":"Furcula","d":["Pygostyle","Synsacrum","Coracoid"],"f":"The furcula consists of fused clavicles flexing like a spring during wingbeats."},
+    {"s":"Horse","q":"Which single digit does a modern horse walk and gallop upon?","a":"The third digit","d":["The first digit","Fused third and fourth digits","The fifth digit"],"f":"Horses evolved to run on an enlarged central third digit encased in a hoof."},
+    {"s":"Cat","q":"Why can a cat squeeze through almost any opening its head fits through?","a":"Its clavicles are free-floating and unattached to the sternum","d":["Its ribs are made purely of soft cartilage","It lacks shoulder blades","Its spine telescopes inward"],"f":"Floating clavicles prevent the feline shoulder girdle from locking rigidly to the ribcage."}
+  ],
+  celeb: [
+    {"s":"1900 · Literature","q":"Which writer, dying in shabby Paris lodgings, reportedly quipped: 'My wallpaper and I are fighting a duel to the death'?","a":"Oscar Wilde","d":["Lord Byron","Charles Dickens","Edgar Allan Poe"],"f":"Wilde joked in Paris that either he or the terrible wallpaper would have to go."},
+    {"s":"1687 · Baroque Music","q":"How did Louis XIV's court composer Jean-Baptiste Lully fatally injure himself while conducting?","a":"He struck his own toe with a heavy iron-shod conducting staff, leading to fatal gangrene","d":["He fell into the orchestra pit at Versailles","He inhaled toxic stage smoke","He duelled a rival violinist"],"f":"Lully refused toe amputation, allowing gangrene to spread."},
+    {"s":"1926 · Magic","q":"What caused illusionist Harry Houdini's death on Halloween 1926?","a":"Peritonitis from a ruptured appendix days after taking unexpected stomach punches","d":["Drowning in the Chinese Water Torture Cell","Hypothermia after an icy river jump","A snapped straitjacket crane cable"],"f":"Houdini hadn't braced his abdominal muscles before a student struck him in Montreal."},
+    {"s":"1812 · British Politics","q":"Who remains the ONLY British Prime Minister to have been assassinated?","a":"Spencer Perceval","d":["Robert Walpole","William Pitt","Lord Palmerston"],"f":"Perceval was shot in the House of Commons lobby in May 1812 by John Bellingham."},
+    {"s":"1984 · British Comedy","q":"Why did the audience initially laugh when comedian Tommy Cooper collapsed on live television in 1984?","a":"They assumed his slump to the floor was part of his slapstick magic routine","d":["His fez hat popped off on a spring","A stagehand walked out in costume","The band played a punchline chord"],"f":"Cooper suffered a fatal heart attack live on stage at Her Majesty's Theatre."}
+  ],
+  british: [
+    {"s":"Salmon Act 1986","q":"Section 32 of the UK Salmon Act 1986 famously makes it an offence to handle salmon under what condition?","a":"In suspicious circumstances","d":["On a Sunday morning","Inside a London black cab","Without a rod licence in Westminster"],"f":"Originally drafted to target fish poaching, its wording became iconic."},
+    {"s":"Road Traffic Act","q":"Under UK mobile phone laws, what penalty applies if you tap a phone payment at a drive-through while your engine is running?","a":"A £200 fine and 6 penalty points","d":["A £60 fine and 0 points","A £100 fine and 3 points","A verbal warning only"],"f":"Switch the engine off and apply the handbrake before touching a handheld phone."},
+    {"s":"Parliament","q":"Because MPs cannot legally resign directly, which archaic Crown office do they apply for to vacate their seat?","a":"Crown Steward and Bailiff of the Chiltern Hundreds","d":["Lord Warden of the Cinque Ports","Keeper of the Privy Purse","Master of the Royal Mews"],"f":"Holding an office of profit under the Crown disqualifies a member from sitting in the Commons."},
+    {"s":"London Underground","q":"Who designed the iconic 1933 schematic London Underground map inspired by electrical circuit diagrams?","a":"Harry Beck","d":["Frank Pick","Isambard Kingdom Brunel","Giles Gilbert Scott"],"f":"Beck prioritized station order and clean 45/90-degree lines over strict geography."},
+    {"s":"UK Geography","q":"What is the highest mountain peak in the United Kingdom at 1,345 metres?","a":"Ben Nevis","d":["Yr Wyddfa (Snowdon)","Scafell Pike","Slieve Donard"],"f":"Ben Nevis stands near Fort William in the Scottish Highlands."}
+  ],
+  weapon: [
+    {"s":"1415 · Agincourt","q":"From which wood were the finest medieval English war longbows traditionally stave-cut?","a":"Yew","d":["Birch","Pine","Balsa"],"f":"Yew heartwood resists compression while outer sapwood handles tension."},
+    {"s":"WWI Naval Deception","q":"What was the true optical purpose of high-contrast 'Dazzle' camouflage painted on WWI Allied ships?","a":"To confuse U-boat rangefinders about the ship's course, speed, and heading","d":["To hide ships seamlessly in fog","To reflect searchlights at night","To signal aircraft overhead"],"f":"Norman Wilkinson's geometric stripes disrupted optical coincidence rangefinders."},
+    {"s":"WWII Radar","q":"Which British invention perfected at the University of Birmingham in 1940 enabled compact airborne microwave radar?","a":"Cavity magnetron","d":["Vacuum triode","Transistor","Cathode-ray tube"],"f":"The cavity magnetron transformed Allied anti-submarine and night-fighter radar."},
+    {"s":"Armoured Tactics","q":"What does placing a tank in a 'hull-down' position achieve?","a":"Terrain hides the thinner hull armour while leaving only the heavily armoured turret exposed","d":["Submerges the hull for river fording","Lowers suspension for rail transport","Angles the glacis downward"],"f":"Hull-down positions maximize protection during defensive armoured engagements."},
+    {"s":"Aviation","q":"Around which 30mm seven-barrel rotary cannon was the A-10 Thunderbolt II ('Warthog') engineered?","a":"GAU-8/A Avenger","d":["M61 Vulcan","Bofors 40mm","Mauser BK-27"],"f":"The GAU-8/A fires heavy 30mm armour-piercing rounds for close air support."}
+  ],
+  camo: [
+    {"id":"cadpat_tw","name":"CADPAT Temperate Woodland","a":"CADPAT Temperate Woodland","origin":"Canadian Armed Forces","palette":["#2c3b23","#4d6b34","#789448","#1a1f16"],"style":"pixel","q":"Identify this pioneering pixelated digital woodland pattern adopted by Canada:","d":["US Desert Tri-Colour","Swiss Alpenflage","WWI Naval Dazzle"],"f":"Canada's CADPAT pioneered computer-generated digital military camouflage."},
+    {"id":"german_flecktarn","name":"German Flecktarn","a":"German Flecktarn","origin":"German Bundeswehr","palette":["#3d4f2b","#66783c","#5e3c24","#1b1e17"],"style":"flecktarn","q":"Built from five stippled dot colours creating optical dithering in temperate forests, identify this pattern:","d":["Swedish M90 Splinter","USMC MARPAT Desert","PLA Type 07 Oceanic"],"f":"Flecktarn ('spot camouflage') has served the German Bundeswehr since 1990."},
+    {"id":"swedish_m90","name":"Swedish M90","a":"Swedish M90","origin":"Swedish Armed Forces","palette":["#2f4b2c","#638542","#1b241c","#8a7c52"],"style":"splinter","q":"Identify this sharp-edged Nordic geometric splinter pattern built from interlocking polygons:","d":["British DPM","US M81 Woodland","Australian Auscam"],"f":"Hard geometric triangles break up outlines against Scandinavian conifer forests."},
+    {"id":"vietnam_tigerstripe","name":"Vietnam Tigerstripe","a":"Vietnam Tigerstripe","origin":"Close-Quarters Jungle Recon","palette":["#4d5c32","#1a1e16","#6e6842","#2d3b20"],"style":"tiger","q":"Featuring narrow interlocking black and green horizontal brush stripes for dense jungle, identify this pattern:","d":["Winter Snow Overwhite","US Army UCP Grey","CADPAT Arid"],"f":"Tigerstripe evolved from 1950s French Lizard camouflage in Southeast Asia."},
+    {"id":"wwi_razzle_dazzle","name":"WWI Naval Razzle-Dazzle","a":"Confuse U-boat periscope rangefinders about ship speed, range, and heading","origin":"Royal Navy & US Navy","palette":["#1c2838","#e2e7ec","#4d6b8a","#7f9bb8"],"style":"dazzle","q":"What was this high-contrast WWI ship camouflage designed to achieve at sea?","d":["Blend ships into blue ocean water","Reflect radar waves back at aircraft","Signal Morse code between destroyers"],"f":"Over 4,000 ships wore Norman Wilkinson's dazzle schemes in WWI."}
+  ],
+  flags: [
+    {"s":"Europe","flag":"union_jack","q":"Identify this sovereign flag combining the crosses of St George, St Andrew, and St Patrick:","a":"United Kingdom","d":["Australia","Iceland","New Zealand"],"f":"Adopted in 1801 following the Act of Union with Ireland."},
+    {"s":"Europe · Nordic","flag":"denmark","q":"Known as the 'Dannebrog', which nation flies the world's oldest continuously used state flag?","a":"Denmark","d":["Sweden","Norway","Switzerland"],"f":"Denmark's white Nordic cross on red dates back to the 13th century."},
+    {"s":"Caribbean","flag":"jamaica","q":"Unique among current national flags for containing zero red, white, or blue, identify this gold-saltire banner:","a":"Jamaica","d":["South Africa","Kenya","Brazil"],"f":"Adopted on 6 August 1962 in black, gold, and green."},
+    {"s":"East Asia","flag":"south_korea","q":"Known as 'Taegeukgi', which flag pairs a red-and-blue yin-yang circle with four black trigrams?","a":"South Korea","d":["Japan","Vietnam","Singapore"],"f":"The four trigrams represent heaven, earth, water, and fire."},
+    {"s":"Europe · Alpine","flag":"switzerland","q":"Alongside Vatican City, which country flies one of the world's only two square national flags?","a":"Switzerland","d":["Austria","Poland","Denmark"],"f":"The Red Cross emblem inverted Switzerland's white cross on red."}
+  ],
+  tech: [
+    {"s":"Physics · Relativity","q":"Why must GPS satellites adjust their onboard atomic clocks for Special and General Relativity?","a":"Orbital speed slows clocks slightly while weaker gravity speeds them up, causing a ~38 microsecond daily net drift","d":["Solar wind accelerates quartz crystals","Atmospheric drag delays radio waves","Equatorial gravity stops atomic transitions"],"f":"Without relativistic corrections, GPS positions would drift by over 10 km per day."},
+    {"s":"Spaceflight · Apollo 13","q":"What famous improvisation kept the Apollo 13 crew alive when CO2 rose inside the Lunar Module?","a":"Adapting square Command Module lithium-hydroxide canisters to round hoses using cardboard, plastic, and duct tape","d":["Venting cabin air every two hours","Burning emergency oxygen candles","Cycling the docking hatch manually"],"f":"Engineers built and tested the 'mailbox' adapter in Houston before reading steps up to the crew."},
+    {"s":"Computing","q":"Who wrote the first published algorithm intended for Charles Babbage's Analytical Engine in 1843?","a":"Ada Lovelace","d":["Grace Hopper","Hedy Lamarr","Alan Turing"],"f":"Lovelace foresaw general symbolic and musical computing beyond arithmetic."},
+    {"s":"Deep Space","q":"Why are the James Webb Space Telescope's 6.5-metre mirror segments coated in gold?","a":"Gold reflects infrared wavelengths with exceptional efficiency","d":["Gold generates solar electricity","Gold magnifies ultraviolet light","Gold blocks gravitational waves"],"f":"Beryllium mirrors stay rigid at -223°C while microscopically thin gold reflects infrared light."},
+    {"s":"Chemistry","q":"Which two elements on the periodic table are liquid at standard room temperature (25°C)?","a":"Mercury and Bromine","d":["Gallium and Caesium","Sodium and Argon","Iodine and Chlorine"],"f":"Mercury is a liquid metal and bromine is a reddish-brown liquid halogen."}
+  ]
+};
+/*__BANK_END__*/
+  </script>
+
+  <script id="duogames-engine">
+    let INITIAL_HTML_SNAPSHOT = '';
+
+    const GAME_MODES = [
+      { id: 'standard', name: 'Standard Recon', desc: 'Blind lock-in with speed & streak bonuses', soloOnly: false },
+      { id: 'buzzer', name: 'Rapid Buzzer Race', desc: 'Buzz first (+150); wrong buzz (-75) gives opponent a free steal', soloOnly: false },
+      { id: 'survival', name: 'Survival (3 Lives)', desc: '3 ♥ shields each—lose a life on every miss or timeout', soloOnly: false },
+      { id: 'wager', name: 'High-Stakes Wager', desc: 'Bet 50, 100, or 250 pts before locking in each round', soloOnly: false },
+      { id: 'sniper', name: 'Dodge the Sniper', desc: 'Solo sudden-death! 20s clock—one miss or timeout and you are hit', soloOnly: true }
+    ];
+
+    const CATEGORIES = [
+      { id: 'lidl', icon: '🏭', name: 'LIDL RDC 360 Wednesbury', desc: 'SOPs, Snow Load, PO Tracker & Maint Log' },
+      { id: 'army', icon: '🎖️', name: 'ARMY RC CHALLENGE', desc: 'Armoured Recce, HERRICK, BATLS, DSAT & Typhoon' },
+      { id: 'ghosts', icon: '👻', name: 'Ghosts (US) — Season 1', desc: 'Woodstone spirits, powers, cast & Ep 1–18 lore' },
+      { id: 'bone', icon: '🦴', name: 'Guess the Bone', desc: 'Comparative osteology across mammals & birds' },
+      { id: 'celeb', icon: '🕯️', name: 'Celebrity & Historical Deaths', desc: 'Unusual demises, medical sleuths & history' },
+      { id: 'british', icon: '🇬🇧', name: 'British Trivia & Weird Laws', desc: 'UK statutes, Highway Code, TV & heritage' },
+      { id: 'weapon', icon: '🛡️', name: 'Weapons & Tactics', desc: 'Historical battles, armour, naval & air doctrine' },
+      { id: 'camo', icon: '🪖', name: 'Military Camo Spotter', desc: 'Live procedural SVG camouflage swatches' },
+      { id: 'flags', icon: '🚩', name: 'World Flags & Heraldry', desc: 'Vector sovereign flags & maritime signals' },
+      { id: 'tech', icon: '🚀', name: 'Tech, Science & Space', desc: 'Spaceflight, physics, computing & nature' },
+      { id: 'mixed', icon: '⚡', name: 'All-Topics Blitz', desc: 'Shuffled rotation across every loaded topic' }
+    ];
+
+    const CAREER_RANKS = [
+      { xp: 0,     title: 'Recruit',           icon: '🪖' },
+      { xp: 500,   title: 'Trooper',           icon: '🛡️' },
+      { xp: 1500,  title: 'Lance Jack',        icon: '⚡' },
+      { xp: 3200,  title: 'Full Screw',        icon: '🎯' },
+      { xp: 6000,  title: 'Corporal of Horse', icon: '🦅' },
+      { xp: 10000, title: 'Squadron Sgt Maj',  icon: '⭐' },
+      { xp: 16000, title: 'RSM',               icon: '👑' },
+      { xp: 25000, title: 'Richard Cooper',    icon: '🎖️' }
+    ];
+
+    const TACTICAL_LEVELS = [
+      { min: 0, name: 'Dismounted Patrol', icon: '🚶' },
+      { min: 10, name: 'Jackal Mobility', icon: '🚙' },
+      { min: 25, name: 'Mastiff Convoy', icon: '🚐' },
+      { min: 50, name: 'CVR(T) Scimitar', icon: '🚜' },
+      { min: 80, name: 'Apache Overwatch', icon: '🚁' },
+      { min: 120, name: 'Typhoon CAS', icon: '🛩️' },
+      { min: 200, name: 'Brigade Recce Force', icon: '🛡️' },
+      { min: 350, name: 'Richard Cooper', icon: '🎖️' }
+    ];
+
+    const STORAGE_KEY = 'duogames_arena_v16_prefs';
+    const LEGACY_PREFS_KEY = 'duogames_arena_v15_clean';
+    const MERGED_BANK_STORAGE_KEY = 'duogames_arena_v15_merged_banks';
+
+    const state = {
+      playStyle: 'solo',
+      mode: 'menu',
+      ruleset: 'standard',
+      category: 'lidl',
+      totalRounds: 10,
+      roundSeconds: 25,
+      lifelinesEnabled: true,
+      callsign: 'Agent Alpha',
+      p2Callsign: 'Boss',
+      seedCode: 'RDC1',
+      autoNext: false,
+      soloBest: 0,
+      totalWins: 0,
+      totalXp: 0,
+      seenIds: [],
+      missedIds: [],
+      customQuestions: [],
+
+      deck: [],
+      roundIdx: 0,
+      p1Score: 0, p2Score: 0,
+      p1Hits: 0, p2Hits: 0,
+      p1Streak: 0, p2Streak: 0,
+      p1Lives: 3, p2Lives: 3,
+      p1Wager: 100, p2Wager: 100,
+      p1Choice: null, p2Choice: null,
+      p1LockMs: null, p2LockMs: null,
+      buzzerHolder: null,
+      buzzerSteal: false,
+      revealed: false,
+      isSuddenDeath: false,
+      isPaused: false,
+      pausedRemainMs: 0,
+      roundLimitMs: 25000,
+      roundEndTs: 0,
+      timerId: null,
+      autoNextId: null,
+      llUsed: { '5050': false, 'time': false, '2x': false },
+      doubleArmed: false,
+      matchXpEarned: 0,
+      history: [],
+      opponentName: 'Challenger'
+    };
+
+    function esc(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function seedToUint32(seedStr) {
+      let h = 2166136261 >>> 0;
+      const s = String(seedStr || 'DUO1').toUpperCase();
+      for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+      return h >>> 0;
+    }
+
+    function makeSeededRng(seedStr) {
+      let a = seedToUint32(seedStr) || 123456789;
+      return function() {
+        a |= 0; a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function shuffleArray(arr, rngFn) {
+      const rand = rngFn || Math.random, copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(rand() * (i + 1));
+        const tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function hashQ(qText) { return 'q_' + seedToUint32(qText).toString(36); }
+
+    /* AUDIO & CONFETTI */
+    let audioCtx = null, isMuted = false;
+    function getAudio() {
+      if (isMuted) return null;
+      if (!audioCtx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) audioCtx = new AC(); }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(function(){});
+      return audioCtx;
+    }
+    function playTone(freq, dur, type, vol) {
+      const ctx = getAudio();
+      if (!ctx) return;
+      try {
+        const osc = ctx.createOscillator(), g = ctx.createGain();
+        osc.type = type || 'sine';
+        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+        g.gain.setValueAtTime(vol || 0.07, ctx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+        osc.connect(g); g.connect(ctx.destination);
+        osc.start(); osc.stop(ctx.currentTime + dur);
+      } catch (e) {}
+    }
+    function playSfx(kind) {
+      if (isMuted) return;
+      if (kind === 'click') playTone(540, 0.045, 'triangle', 0.05);
+      else if (kind === 'lock') { playTone(440, 0.06, 'sine', 0.06); setTimeout(function(){ playTone(660, 0.08, 'sine', 0.06); }, 50); }
+      else if (kind === 'buzz') { playTone(740, 0.08, 'square', 0.07); setTimeout(function(){ playTone(988, 0.12, 'square', 0.07); }, 65); }
+      else if (kind === 'power') { playTone(587, 0.07, 'sine', 0.07); setTimeout(function(){ playTone(880, 0.11, 'triangle', 0.08); }, 60); }
+      else if (kind === 'win') { playTone(523, 0.08, 'triangle', 0.08); setTimeout(function(){ playTone(659, 0.08, 'triangle', 0.08); }, 80); setTimeout(function(){ playTone(784, 0.16, 'triangle', 0.08); }, 160); }
+      else if (kind === 'wrong') { playTone(220, 0.12, 'sawtooth', 0.05); setTimeout(function(){ playTone(165, 0.16, 'sawtooth', 0.05); }, 95); }
+      else if (kind === 'tick') playTone(880, 0.025, 'sine', 0.025);
+    }
+
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#ff2a78', '#00f0ff', '#ffd600', '#10e898', '#a855f7'];
+      const parts = [];
+      for (let i = 0; i < 75; i++) {
+        parts.push({
+          x: canvas.width * 0.5 + (Math.random() - 0.5) * 260,
+          y: canvas.height * 0.35,
+          vx: (Math.random() - 0.5) * 11,
+          vy: -Math.random() * 10 - 3,
+          size: 5 + Math.random() * 6,
+          color: colors[i % colors.length],
+          rot: Math.random() * 6.28,
+          vr: (Math.random() - 0.5) * 0.25
+        });
+      }
+      let frame = 0;
+      function step() {
+        frame++;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        parts.forEach(function(p) {
+          p.x += p.vx; p.y += p.vy; p.vy += 0.26; p.rot += p.vr;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.globalAlpha = Math.max(0, 1 - frame / 95);
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+          ctx.restore();
+        });
+        if (frame < 95) requestAnimationFrame(step);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      requestAnimationFrame(step);
+    }
+
+    function spawnScoreFloat(cardId, text, color) {
+      const card = document.getElementById(cardId);
+      if (!card) return;
+      const el = document.createElement('div');
+      el.className = 'float-pts';
+      el.style.color = color || 'var(--green)';
+      el.textContent = text;
+      card.appendChild(el);
+      setTimeout(function() { if (el.parentNode) el.parentNode.removeChild(el); }, 960);
+    }
+
+    function toggleMute() {
+      isMuted = !isMuted;
+      document.getElementById('btn-mute').textContent = isMuted ? '🔇 Muted' : '🔊 Audio';
+      savePrefs();
+    }
+    function toggleAutoNext() {
+      state.autoNext = !state.autoNext;
+      document.getElementById('btn-auto-next').textContent = state.autoNext ? 'Auto-Next: 3s' : 'Auto-Next: OFF';
+      playSfx('click');
+      savePrefs();
+    }
+
+    function togglePause() {
+      if (state.mode === 'menu' || state.revealed || state.mode === 'online-host' || state.mode === 'online-client') return;
+      const qCard = document.getElementById('question-card');
+      const pBtn = document.getElementById('btn-pause');
+      if (!state.isPaused) {
+        state.isPaused = true;
+        state.pausedRemainMs = Math.max(1000, state.roundEndTs - Date.now());
+        clearInterval(state.timerId);
+        state.timerId = null;
+        qCard.classList.add('is-paused');
+        pBtn.textContent = '▶ Resume';
+        document.getElementById('arena-status-pill').textContent = 'Paused';
+      } else {
+        state.isPaused = false;
+        qCard.classList.remove('is-paused');
+        pBtn.textContent = '⏸ Pause';
+        document.getElementById('arena-status-pill').textContent = 'Choose Answer';
+        resumeClockFromMs(state.pausedRemainMs);
+      }
+    }
+
+    /* BANK SANITIZER & MERGER */
+    function sanitizeQuestionBank(catKey, arr) {
+      if (!Array.isArray(arr)) return [];
+      const cleaned = [], seenPrompts = new Set();
+      arr.forEach(function(raw) {
+        if (!raw || typeof raw.q !== 'string') return;
+        const item = Object.assign({}, raw);
+        item.q = item.q.trim();
+
+        if (catKey === 'ghosts' && (item.q.indexOf('dies/ascends') !== -1 || (item.a && item.a.indexOf("actually it's the cholera") !== -1))) {
+          item.s = 'Ghosts US S1 · Ep 8';
+          item.q = "In 'D&D' (Episode 8), why does Sam recruit Pete, Thorfinn, Flower, and Alberta to play Dungeons & Dragons with Jay?";
+          item.a = "Jay's city friends kick him out of their campaign after Sam's ghost distractions ruin their video sessions";
+          item.d = ["A blizzard knocks out Woodstone's power for three days", "Hetty demands to learn a modern board game to win a bet with Isaac", "Trevor accidentally deletes Jay's fantasy football league"];
+          item.f = "After Jay's NYC friends drop him from their D&D group, Sam translates so the Woodstone ghosts can form Jay's new party.";
+        }
+        if (catKey === 'camo') {
+          if (item.id === 'alpine_snow' && !item.a) item.a = 'Snow-covered boreal & alpine forest';
+          else if (item.id === 'urban_night' && !item.a) item.a = 'Low-light urban concrete, asphalt & steel structures';
+          else if (item.id === 'portuguese_lizard') { item.a = 'Portuguese M63 Vertical Lizard'; item.d = ['Greek Horizontal Lizard', 'U.S. Chocolate Chip', 'CADPAT Temperate']; }
+          else if (item.id === 'us_erdl_brown') { item.a = "ERDL 'Highland' (Brown-Dominant) Variant"; item.d = ['British 1968 Temperate DPM', 'WWI Razzle-Dazzle', 'PLA Type 07 Oceanic']; }
+          else if (!item.a && item.name) item.a = item.name;
+        }
+        if (typeof item.a === 'string') item.a = item.a.replace(/`<C>ABCDE`/g, '<C>ABCDE').trim();
+        if (typeof item.f === 'string') {
+          const leakIdx = item.f.indexOf('---');
+          if (leakIdx !== -1 && item.f.indexOf('Section 4') !== -1) item.f = item.f.slice(0, leakIdx).trim();
+          item.f = item.f.replace(/\s+\./g, '.').trim();
+        }
+        const ans = (item.a || item.name || '').trim();
+        if (!ans || !Array.isArray(item.d) || item.d.length < 3) return;
+
+        const normAns = ans.toLowerCase();
+        const fallbacks = ['None of the above specifications', 'Unclassified reserve standard', 'Legacy Phase 1 baseline', 'Restricted NATO annex'];
+        const cleanD = [];
+        item.d.forEach(function(dVal, idx) {
+          let txt = String(dVal || '').trim();
+          if (!txt || txt.toLowerCase() === normAns || cleanD.some(function(x){ return x.toLowerCase() === txt.toLowerCase(); })) txt = fallbacks[idx % fallbacks.length];
+          cleanD.push(txt);
+        });
+        item.a = ans; item.d = cleanD.slice(0, 3);
+        const pKey = item.q.toLowerCase();
+        if (!seenPrompts.has(pKey)) { seenPrompts.add(pKey); cleaned.push(item); }
+      });
+      return cleaned;
+    }
+
+    function extractJsonArrayByVarName(srcText, varName) {
+      const markerIdx = srcText.indexOf('const ' + varName);
+      if (markerIdx === -1) return null;
+      const startBracket = srcText.indexOf('[', markerIdx);
+      if (startBracket === -1) return null;
+      let depth = 0, inStr = false, quoteChar = '', escaped = false;
+      for (let i = startBracket; i < srcText.length; i++) {
+        const ch = srcText[i];
+        if (inStr) {
+          if (escaped) escaped = false;
+          else if (ch === '\\') escaped = true;
+          else if (ch === quoteChar) inStr = false;
+        } else {
+          if (ch === '"' || ch === "'" || ch === '`') { inStr = true; quoteChar = ch; }
+          else if (ch === '[') depth++;
+          else if (ch === ']') {
+            depth--;
+            if (depth === 0) { try { return JSON.parse(srcText.slice(startBracket, i + 1)); } catch (e) { return null; } }
+          }
+        }
+      }
+      return null;
+    }
+
+    function toggleMerger() { playSfx('click'); document.getElementById('view-merger').classList.toggle('hidden'); }
+    function handleMergerFile(input) {
+      const file = input && input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) { processOldHtmlMerge(String(ev.target.result || ''), true); };
+      reader.readAsText(file);
+    }
+    function runBankMergerFromTextarea(doDownload) { processOldHtmlMerge(document.getElementById('merger-paste').value || '', doDownload); }
+
+    function processOldHtmlMerge(srcText, doDownload) {
+      const statusEl = document.getElementById('merger-status');
+      if (!srcText || srcText.length < 200) { statusEl.style.color = 'var(--red)'; statusEl.textContent = 'Paste or select your old index.html first.'; return; }
+      const mapVars = { army: 'ARMY_QUESTIONS', lidl: 'LIDL_RDC_QUESTIONS', ghosts: 'GHOSTS_US_S1_QUESTIONS', bone: 'BONE_QUESTIONS', celeb: 'CELEB_QUESTIONS', british: 'BRITISH_QUESTIONS', weapon: 'WEAPON_QUESTIONS', camo: 'CAMO_PATTERNS', flags: 'FLAGS_QUESTIONS', tech: 'TECH_QUESTIONS' };
+      const extracted = {};
+      let foundCount = 0, totalQs = 0;
+      Object.keys(mapVars).forEach(function(catKey) {
+        const arr = extractJsonArrayByVarName(srcText, mapVars[catKey]);
+        if (arr && arr.length > 0) { extracted[catKey] = sanitizeQuestionBank(catKey, arr); foundCount++; }
+        else extracted[catKey] = window.DUOGAMES_BANKS[catKey] || [];
+        totalQs += extracted[catKey].length;
+      });
+      if (foundCount === 0) { statusEl.style.color = 'var(--red)'; statusEl.textContent = 'No question arrays found—check your pasted code.'; return; }
+
+      window.DUOGAMES_BANKS = extracted;
+      window.DUOGAMES_MERGED = true;
+      try { localStorage.setItem(MERGED_BANK_STORAGE_KEY, JSON.stringify(extracted)); } catch (e) {}
+      renderAllMenu(); playSfx('win');
+
+      const safeJson = JSON.stringify(extracted).replace(/<\/script/gi, '<\\/script');
+      const replacementBlock = '\nwindow.DUOGAMES_MERGED = true;\nwindow.DUOGAMES_BANKS = ' + safeJson + ';\n';
+      const baseHtml = INITIAL_HTML_SNAPSHOT || ('<!DOCTYPE html>\n<html lang="en-GB">\n' + document.documentElement.innerHTML + '\n</html>');
+      const startTag = '/*__BANK_START__*/', endTag = '/*__BANK_END__*/';
+      const sIdx = baseHtml.indexOf(startTag), eIdx = baseHtml.indexOf(endTag);
+
+      if (sIdx !== -1 && eIdx !== -1 && eIdx > sIdx) {
+        const finalHtml = baseHtml.slice(0, sIdx + startTag.length) + replacementBlock + baseHtml.slice(eIdx);
+        if (doDownload) {
+          const blob = new Blob([finalHtml], { type: 'text/html;charset=utf-8' });
+          const url = URL.createObjectURL(blob), a = document.createElement('a');
+          a.href = url; a.download = 'index.html';
+          document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+          statusEl.style.color = 'var(--green)';
+          statusEl.textContent = '✓ Merged ' + totalQs.toLocaleString() + ' Qs & downloaded index.html!';
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(finalHtml).then(function() {
+            statusEl.style.color = 'var(--green)';
+            statusEl.textContent = '✓ Merged ' + totalQs.toLocaleString() + ' Qs & copied HTML to clipboard!';
+          });
+        }
+      }
+    }
+
+    function getBank(catId) {
+      const banks = window.DUOGAMES_BANKS || {};
+      const customForCat = state.customQuestions.filter(function(q) { return (q.cat || 'custom') === catId; });
+      if (catId === 'custom') return customForCat;
+      if (catId === 'mixed') {
+        let all = [];
+        ['army','lidl','ghosts','bone','celeb','british','weapon','camo','flags','tech'].forEach(function(k) {
+          if (Array.isArray(banks[k])) all = all.concat(banks[k]);
+        });
+        return all.concat(state.customQuestions);
+      }
+      return (banks[catId] || []).concat(customForCat);
+    }
+    function getTotalQuestionCount() { return getBank('mixed').length; }
+
+    function updateRankHud() {
+      let cur = CAREER_RANKS[0], next = null;
+      for (let i = 0; i < CAREER_RANKS.length; i++) {
+        if (state.totalXp >= CAREER_RANKS[i].xp) { cur = CAREER_RANKS[i]; next = CAREER_RANKS[i + 1] || null; }
+      }
+      document.getElementById('rank-icon').textContent = cur.icon;
+      document.getElementById('rank-title').textContent = cur.title;
+      document.getElementById('rank-xp').textContent = state.totalXp.toLocaleString() + ' XP';
+      const pct = next ? Math.min(100, Math.round(((state.totalXp - cur.xp) / (next.xp - cur.xp)) * 100)) : 100;
+      document.getElementById('rank-bar-fill').style.width = pct + '%';
+    }
+
+    function savePrefs() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          isMuted: isMuted, autoNext: state.autoNext, playStyle: state.playStyle, ruleset: state.ruleset,
+          category: state.category, totalRounds: state.totalRounds, roundSeconds: state.roundSeconds,
+          lifelinesEnabled: state.lifelinesEnabled, callsign: state.callsign, p2Callsign: state.p2Callsign,
+          seedCode: state.seedCode, soloBest: state.soloBest, totalWins: state.totalWins, totalXp: state.totalXp,
+          seenIds: state.seenIds.slice(-2500), missedIds: state.missedIds.slice(-600),
+          customQuestions: state.customQuestions.slice(-500)
+        }));
+      } catch (e) {}
+    }
+
+    function loadPrefs() {
+      try {
+        const cachedBanks = localStorage.getItem(MERGED_BANK_STORAGE_KEY);
+        if (cachedBanks && !window.DUOGAMES_MERGED) {
+          const parsedB = JSON.parse(cachedBanks);
+          if (parsedB && typeof parsedB === 'object') { window.DUOGAMES_BANKS = parsedB; window.DUOGAMES_MERGED = true; }
+        }
+      } catch (e) {}
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_PREFS_KEY);
+        if (raw) {
+          const d = JSON.parse(raw);
+          if (typeof d.isMuted === 'boolean') isMuted = d.isMuted;
+          if (typeof d.autoNext === 'boolean') state.autoNext = d.autoNext;
+          if (d.playStyle) state.playStyle = d.playStyle;
+          if (d.ruleset) state.ruleset = d.ruleset;
+          if (d.category) state.category = d.category;
+          if (d.totalRounds) state.totalRounds = Number(d.totalRounds) || 10;
+          if (typeof d.roundSeconds === 'number') state.roundSeconds = d.roundSeconds;
+          if (typeof d.lifelinesEnabled === 'boolean') state.lifelinesEnabled = d.lifelinesEnabled;
+          if (d.callsign) state.callsign = String(d.callsign).slice(0, 16);
+          if (d.p2Callsign) state.p2Callsign = String(d.p2Callsign).slice(0, 16);
+          if (d.seedCode) state.seedCode = String(d.seedCode).slice(0, 6);
+          if (typeof d.soloBest === 'number') state.soloBest = d.soloBest;
+          if (typeof d.totalWins === 'number') state.totalWins = d.totalWins;
+          if (typeof d.totalXp === 'number') state.totalXp = d.totalXp;
+          if (Array.isArray(d.seenIds)) state.seenIds = d.seenIds;
+          if (Array.isArray(d.missedIds)) state.missedIds = d.missedIds;
+          if (Array.isArray(d.customQuestions)) state.customQuestions = d.customQuestions;
+        }
+      } catch (e) {}
+      try {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('seed')) {
+          state.playStyle = 'seed';
+          state.seedCode = params.get('seed').toUpperCase().slice(0, 6);
+          if (params.get('cat')) state.category = params.get('cat');
+          if (params.get('rounds')) state.totalRounds = Number(params.get('rounds')) || 10;
+          if (params.get('rule') && params.get('rule') !== 'sniper') state.ruleset = params.get('rule');
+        }
+      } catch (e) {}
+      document.getElementById('btn-mute').textContent = isMuted ? '🔇 Muted' : '🔊 Audio';
+      document.getElementById('btn-auto-next').textContent = state.autoNext ? 'Auto-Next: 3s' : 'Auto-Next: OFF';
+      document.getElementById('sel-rounds').value = String(state.totalRounds);
+      document.getElementById('sel-timer').value = String(state.roundSeconds);
+      document.getElementById('sel-lifelines').value = state.lifelinesEnabled ? '1' : '0';
+      document.getElementById('inp-name').value = state.callsign;
+      document.getElementById('inp-p2-name').value = state.p2Callsign;
+      document.getElementById('input-seed-code').value = state.seedCode;
+      updateRankHud();
+    }
+
+    function quickPreset(style, rule, cat, rounds, secs) {
+      state.playStyle = style;
+      state.ruleset = rule;
+      state.category = cat;
+      state.totalRounds = rounds;
+      state.roundSeconds = secs;
+      document.getElementById('sel-rounds').value = String(rounds);
+      document.getElementById('sel-timer').value = String(secs === 20 ? 25 : secs);
+      savePrefs();
+      launchSelectedMode();
+    }
+
+    let catSearchQuery = '';
+    function selectPlayStyle(style) {
+      playSfx('click'); state.playStyle = style;
+      if (style !== 'solo' && state.ruleset === 'sniper') state.ruleset = 'standard';
+      savePrefs(); renderAllMenu();
+    }
+    function onSettingsChange() {
+      state.totalRounds = Number(document.getElementById('sel-rounds').value) || 10;
+      state.roundSeconds = Number(document.getElementById('sel-timer').value);
+      state.lifelinesEnabled = document.getElementById('sel-lifelines').value === '1';
+      state.callsign = (document.getElementById('inp-name').value || 'Agent Alpha').trim();
+      state.p2Callsign = (document.getElementById('inp-p2-name').value || 'Boss').trim();
+      state.seedCode = (document.getElementById('input-seed-code').value || 'RDC1').trim().toUpperCase();
+      savePrefs(); updateLaunchSummary();
+    }
+    function rollNewSeed() {
+      playSfx('click');
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let s = '';
+      for (let i = 0; i < 4; i++) s += chars.charAt(Math.floor(Math.random() * chars.length));
+      state.seedCode = s;
+      document.getElementById('input-seed-code').value = s;
+      savePrefs(); updateLaunchSummary();
+    }
+    function copySeedLink() {
+      onSettingsChange();
+      const url = window.location.href.split('?')[0] + '?seed=' + encodeURIComponent(state.seedCode) + '&cat=' + encodeURIComponent(state.category) + '&rounds=' + state.totalRounds + '&rule=' + encodeURIComponent(state.ruleset);
+      if (navigator.clipboard) navigator.clipboard.writeText(url).then(function() { alert('Duel Link copied for Seed ' + state.seedCode + '!'); });
+    }
+    function filterCategories(q) { catSearchQuery = String(q || '').toLowerCase().trim(); renderCategoryGrid(); }
+    function resetSeenPool() { playSfx('click'); state.seenIds = []; state.missedIds = []; savePrefs(); renderAllMenu(); }
+
+    function renderAllMenu() {
+      const totalQs = getTotalQuestionCount();
+      document.title = 'DuoGames Arena — Tactical 1v1 Trivia (' + totalQs.toLocaleString() + ' Qs)';
+      document.getElementById('header-kicker').textContent = 'Tactical 1v1 Trivia & Visual Recon · ' + totalQs.toLocaleString() + ' Questions';
+      document.getElementById('cat-heading').textContent = 'Choose Topic (' + totalQs.toLocaleString() + ' Qs)';
+      document.getElementById('career-pill').textContent = 'Solo Best: ' + state.soloBest + ' · Wins: ' + state.totalWins;
+      document.getElementById('btn-merger-open').textContent = window.DUOGAMES_MERGED ? ('✓ ' + totalQs.toLocaleString() + ' Qs') : '⚡ Import Full Bank';
+      updateRankHud();
+
+      ['solo', 'local', 'seed', 'online'].forEach(function(id) { document.getElementById('tab-' + id).classList.toggle('is-active', state.playStyle === id); });
+      document.getElementById('panel-seed-setup').classList.toggle('hidden', state.playStyle !== 'seed');
+      document.getElementById('panel-online-setup').classList.toggle('hidden', state.playStyle !== 'online');
+      document.getElementById('field-p2-name').style.display = (state.playStyle === 'local') ? 'flex' : 'none';
+
+      const rGrid = document.getElementById('ruleset-grid');
+      rGrid.innerHTML = '';
+      GAME_MODES.forEach(function(gm) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'rule-card' + (state.ruleset === gm.id ? ' is-selected' : '');
+        btn.disabled = gm.soloOnly && state.playStyle !== 'solo';
+        btn.onclick = function() { playSfx('click'); state.ruleset = gm.id; savePrefs(); renderAllMenu(); };
+        btn.innerHTML = '<span class="rule-name">' + esc(gm.name) + '</span><span class="rule-desc">' + esc(gm.desc) + '</span>';
+        rGrid.appendChild(btn);
+      });
+
+      renderCategoryGrid();
+      updateLaunchSummary();
+      const drillBtn = document.getElementById('btn-drill');
+      drillBtn.textContent = '🎯 Drill Saved/Missed (' + state.missedIds.length + ')';
+      drillBtn.disabled = state.missedIds.length === 0;
+    }
+
+    function renderCategoryGrid() {
+      const cGrid = document.getElementById('category-grid');
+      cGrid.innerHTML = '';
+      const cats = CATEGORIES.slice();
+      if (state.customQuestions.length > 0) cats.push({ id: 'custom', icon: '✨', name: 'Custom Questions', desc: 'Your added & imported team questions' });
+      const seenSet = new Set(state.seenIds);
+
+      cats.forEach(function(cat) {
+        if (catSearchQuery && cat.name.toLowerCase().indexOf(catSearchQuery) === -1 && cat.desc.toLowerCase().indexOf(catSearchQuery) === -1) return;
+        const bank = getBank(cat.id), total = bank.length;
+        let seen = 0;
+        bank.forEach(function(item) { if (seenSet.has(hashQ(item.q))) seen++; });
+        const pct = total > 0 ? Math.min(100, Math.round((seen / total) * 100)) : 0;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cat-card' + (state.category === cat.id ? ' is-selected' : '');
+        btn.onclick = function() { playSfx('click'); state.category = cat.id; savePrefs(); renderCategoryGrid(); updateLaunchSummary(); };
+        btn.innerHTML = '<div class="cat-top"><span class="cat-name">' + cat.icon + ' ' + esc(cat.name) + '</span><span class="pill pill-cyan">' + total + '</span></div><span class="cat-desc">' + esc(cat.desc) + '</span><div class="prog-track"><div class="prog-fill" style="width:' + pct + '%"></div></div>';
+        cGrid.appendChild(btn);
+      });
+    }
+
+    function updateLaunchSummary() {
+      const styleNames = { solo: 'Solo Recon', local: 'Same-Keyboard 1v1', seed: 'Office Sync (' + state.seedCode + ')', online: 'Live WebRTC 1v1' };
+      const gm = GAME_MODES.find(function(g){ return g.id === state.ruleset; }) || GAME_MODES[0];
+      const cat = CATEGORIES.find(function(c){ return c.id === state.category; }) || { name: 'Custom Questions' };
+      document.getElementById('launch-summary').textContent = styleNames[state.playStyle] + ' · ' + gm.name + ' · ' + cat.name;
+      const clockTxt = state.ruleset === 'sniper' ? '20s Sniper Clock' : (state.roundSeconds > 0 ? (state.roundSeconds + 's Clock') : 'Untimed');
+      const llTxt = (state.lifelinesEnabled && state.playStyle === 'solo') ? ' · Lifelines ON' : '';
+      document.getElementById('launch-sub').textContent = state.totalRounds + ' Rounds · ' + clockTxt + llTxt;
+
+      const mainBtn = document.getElementById('btn-main-launch');
+      if (state.playStyle === 'online') {
+        if (net.role === 'host' && net.peerConnected) { mainBtn.disabled = false; mainBtn.textContent = '▶ Start Online Match'; }
+        else { mainBtn.disabled = true; mainBtn.textContent = net.role === 'host' ? 'Waiting for Challenger...' : 'Create or Join Room Above'; }
+      } else {
+        mainBtn.disabled = false; mainBtn.textContent = '▶ Start Match';
+      }
+    }
+
+    /* CUSTOM STUDIO */
+    function toggleStudio() { playSfx('click'); document.getElementById('view-studio').classList.toggle('hidden'); }
+    function addCustomQuestion() {
+      const cat = document.getElementById('cust-cat').value || 'custom';
+      const s = (document.getElementById('cust-sub').value || 'Custom').trim();
+      const q = (document.getElementById('cust-q').value || '').trim();
+      const a = (document.getElementById('cust-a').value || '').trim();
+      const d1 = (document.getElementById('cust-d1').value || '').trim();
+      const d2 = (document.getElementById('cust-d2').value || '').trim();
+      const d3 = (document.getElementById('cust-d3').value || '').trim();
+      const f = (document.getElementById('cust-f').value || 'Custom briefing entry.').trim();
+      const msg = document.getElementById('studio-msg');
+      if (!q || !a || !d1 || !d2 || !d3) { msg.style.color = 'var(--red)'; msg.textContent = 'Fill question, answer & 3 wrong options.'; return; }
+      state.customQuestions.push({ cat: cat, s: s, q: q, a: a, d: [d1, d2, d3], f: f });
+      savePrefs(); renderAllMenu(); playSfx('win');
+      ['cust-q','cust-a','cust-d1','cust-d2','cust-d3','cust-f'].forEach(function(id){ document.getElementById(id).value = ''; });
+      msg.style.color = 'var(--green)'; msg.textContent = 'Saved! Bank total: ' + getTotalQuestionCount();
+    }
+    function exportBankJson(full) {
+      const data = full ? getBank('mixed') : state.customQuestions;
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob), a = document.createElement('a');
+      a.href = url; a.download = full ? 'duogames_full_bank.json' : 'duogames_custom_pack.json';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+    }
+    function importBankJson() {
+      const raw = (document.getElementById('json-import-box').value || '').trim(), msg = document.getElementById('studio-msg');
+      if (!raw) return;
+      try {
+        const arr = JSON.parse(raw);
+        if (!Array.isArray(arr)) throw new Error('Expected JSON array [...]');
+        const clean = sanitizeQuestionBank('custom', arr);
+        clean.forEach(function(item) { item.cat = item.cat || 'custom'; state.customQuestions.push(item); });
+        state.category = 'custom'; savePrefs(); renderAllMenu(); playSfx('win');
+        msg.style.color = 'var(--green)'; msg.textContent = 'Imported ' + clean.length + ' questions!';
+      } catch (e) { msg.style.color = 'var(--red)'; msg.textContent = 'Invalid JSON: ' + e.message; }
+    }
+    function clearCustomQuestions() { state.customQuestions = []; if (state.category === 'custom') state.category = 'lidl'; savePrefs(); renderAllMenu(); }
+
+    /* WEBRTC LIVE 1v1 */
+    const STUN_CFG = { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }] };
+    const ROOM_NS = 'duogames-v16-';
+    const net = { ws: null, pc: null, dc: null, bc: null, role: null, code: '', localId: '', remoteId: '', connId: '', hb: null, peerConnected: false };
+
+    function logDiag(txt) {
+      document.getElementById('diag-short').textContent = txt;
+      const list = document.getElementById('log-list');
+      if (list) { const row = document.createElement('div'); row.textContent = '[' + new Date().toLocaleTimeString() + '] ' + txt; list.prepend(row); }
+    }
+    function teardownNet() {
+      clearInterval(net.hb);
+      ['dc','pc','ws','bc'].forEach(function(k) { if (net[k]) { try { net[k].close(); } catch(e){} net[k] = null; } });
+      net.peerConnected = false; net.role = null; net.code = '';
+    }
+    function sendNet(msg) {
+      if (net.dc && net.dc.readyState === 'open') { net.dc.send(JSON.stringify(msg)); return true; }
+      if (net.bc && net.peerConnected) { net.bc.postMessage({ type: 'GAME_MSG', payload: msg, sender: net.localId }); return true; }
+      return false;
+    }
+    function startHostLobby() {
+      playSfx('click'); onSettingsChange();
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+      let code = '';
+      for (let i = 0; i < 4; i++) code += chars.charAt(Math.floor(Math.random() * chars.length));
+      document.getElementById('host-code-badge').textContent = code;
+      document.getElementById('host-code-badge').classList.remove('hidden');
+      document.getElementById('btn-copy-room').classList.remove('hidden');
+      document.getElementById('host-status-text').textContent = 'Connecting signaling...';
+      connectWebRtc('host', code);
+    }
+    function copyRoomCode() { if (net.code && navigator.clipboard) navigator.clipboard.writeText(net.code); }
+    function joinOnlineLobby() {
+      playSfx('click'); onSettingsChange();
+      const code = (document.getElementById('input-join-code').value || '').trim().toUpperCase();
+      if (!/^[A-Z]{4}$/.test(code)) { document.getElementById('join-status-text').textContent = 'Enter a 4-letter code.'; return; }
+      document.getElementById('join-status-text').textContent = 'Dialing Room ' + code + '...';
+      connectWebRtc('client', code);
+    }
+    function connectWebRtc(role, code) {
+      teardownNet(); net.role = role; net.code = code;
+      const rand = Math.random().toString(36).slice(2, 9);
+      net.localId = role === 'host' ? (ROOM_NS + code) : (ROOM_NS + code + '-c-' + rand);
+
+      try {
+        if (typeof BroadcastChannel !== 'undefined') {
+          net.bc = new BroadcastChannel(ROOM_NS + code);
+          net.bc.onmessage = function(ev) {
+            const m = ev.data;
+            if (!m || m.sender === net.localId) return;
+            if (m.type === 'HELLO_BC' && net.role === 'host' && !net.peerConnected) {
+              net.peerConnected = true; state.opponentName = m.name || 'Challenger';
+              net.bc.postMessage({ type: 'WELCOME_BC', name: state.callsign, sender: net.localId });
+              onPeerReady('Same-PC Bridge');
+            } else if (m.type === 'WELCOME_BC' && net.role === 'client' && !net.peerConnected) {
+              net.peerConnected = true; state.opponentName = m.name || 'Host';
+              onPeerReady('Same-PC Bridge');
+            } else if (m.type === 'GAME_MSG') onNetMessage(m.payload);
+          };
+          if (role === 'client') setTimeout(function() { if (!net.peerConnected && net.bc) net.bc.postMessage({ type: 'HELLO_BC', name: state.callsign, sender: net.localId }); }, 180);
+        }
+      } catch (e) {}
+
+      let ws;
+      try { ws = new WebSocket('wss://0.peerjs.com/peerjs?key=peerjs&id=' + encodeURIComponent(net.localId) + '&token=' + rand + '&version=1.5.4'); }
+      catch (e) { onWebRtcBlocked(); return; }
+      net.ws = ws;
+      ws.onopen = function() { net.hb = setInterval(function() { if (ws.readyState === 1) ws.send(JSON.stringify({ type: 'HEARTBEAT' })); }, 20000); };
+      ws.onerror = function() { if (!net.peerConnected) onWebRtcBlocked(); };
+      ws.onmessage = async function(ev) {
+        let msg; try { msg = JSON.parse(ev.data); } catch (e) { return; }
+        if (msg.type === 'OPEN') {
+          logDiag('Signaling open (' + code + ')');
+          if (role === 'host') { document.getElementById('host-status-text').textContent = 'Room ' + code + ' ready! Waiting for opponent...'; updateLaunchSummary(); }
+          else {
+            const pc = initPeerConn(ROOM_NS + code, 'dc_' + rand);
+            if (!pc) return;
+            bindDc(pc.createDataChannel('dc_' + rand, { ordered: true }));
+            const offer = await pc.createOffer(); await pc.setLocalDescription(offer);
+            ws.send(JSON.stringify({ type: 'OFFER', dst: ROOM_NS + code, payload: { sdp: pc.localDescription, type: 'data', connectionId: 'dc_' + rand, reliable: true, serialization: 'json' } }));
+          }
+        } else if (msg.type === 'OFFER' && msg.payload && msg.payload.sdp) {
+          const pc = initPeerConn(msg.src, msg.payload.connectionId);
+          if (!pc) return;
+          await pc.setRemoteDescription(new RTCSessionDescription(msg.payload.sdp));
+          const ans = await pc.createAnswer(); await pc.setLocalDescription(ans);
+          ws.send(JSON.stringify({ type: 'ANSWER', dst: msg.src, payload: { sdp: pc.localDescription, type: 'data', connectionId: msg.payload.connectionId } }));
+        } else if (msg.type === 'ANSWER' && msg.payload && msg.payload.sdp && net.pc) {
+          await net.pc.setRemoteDescription(new RTCSessionDescription(msg.payload.sdp));
+        } else if (msg.type === 'CANDIDATE' && msg.payload && msg.payload.candidate && net.pc) {
+          try { await net.pc.addIceCandidate(new RTCIceCandidate(msg.payload.candidate)); } catch (e) {}
+        } else if (msg.type === 'PEER-UNAVAILABLE' || msg.type === 'ERROR') {
+          document.getElementById('join-status-text').textContent = 'Room ' + code + ' not found.';
+        }
+      };
+    }
+    function initPeerConn(remoteId, connId) {
+      const Peer = window.RTCPeerConnection || window.webkitRTCPeerConnection;
+      if (!Peer) { onWebRtcBlocked(); return null; }
+      const pc = new Peer(STUN_CFG);
+      net.pc = pc; net.remoteId = remoteId; net.connId = connId;
+      pc.onicecandidate = function(ev) { if (ev.candidate && net.ws && net.ws.readyState === 1) net.ws.send(JSON.stringify({ type: 'CANDIDATE', dst: remoteId, payload: { candidate: ev.candidate, type: 'data', connectionId: connId } })); };
+      pc.ondatachannel = function(ev) { bindDc(ev.channel); };
+      pc.oniceconnectionstatechange = function() { if ((pc.iceConnectionState === 'failed' || pc.iceConnectionState === 'disconnected') && !net.peerConnected) onWebRtcBlocked(); };
+      return pc;
+    }
+    function bindDc(dc) {
+      net.dc = dc;
+      dc.onopen = function() { net.peerConnected = true; sendNet({ type: 'HELLO', name: state.callsign }); onPeerReady('WebRTC P2P'); };
+      dc.onmessage = function(ev) { try { onNetMessage(JSON.parse(ev.data)); } catch (e) {} };
+      dc.onclose = function() { net.peerConnected = false; logDiag('Opponent disconnected'); updateLaunchSummary(); };
+    }
+    function onPeerReady(via) {
+      playSfx('win'); logDiag('Connected via ' + via);
+      if (net.role === 'host') document.getElementById('host-status-text').textContent = '✓ Linked with ' + state.opponentName + '! Click Start Match below.';
+      else document.getElementById('join-status-text').textContent = '✓ Linked with Host! Waiting for launch...';
+      updateLaunchSummary();
+    }
+    function onWebRtcBlocked() {
+      const msg = 'Corporate firewall blocked WebRTC. Use "🛡️ Office Sync Code 1v1" tab—works 100% offline!';
+      document.getElementById('host-status-text').textContent = msg;
+      document.getElementById('join-status-text').textContent = msg;
+      logDiag('WebRTC blocked by firewall');
+    }
+
+    /* DECK & PROCEDURAL SVG */
+    function formatQ(item, rngFn) {
+      const ans = item.a || item.name;
+      const choices = shuffleArray([ans].concat(item.d.slice(0, 3)), rngFn);
+      return { qid: hashQ(item.q), s: item.s || item.origin || 'Recon', q: item.q, choices: choices, correctIdx: choices.indexOf(ans), f: item.f || '', camo: item.style ? { palette: item.palette, style: item.style, id: item.id } : null, flag: item.flag || null };
+    }
+    function buildDeck(catId, count, opts) {
+      opts = opts || {};
+      if (opts.seeded) {
+        const rng = makeSeededRng(state.seedCode + ':' + catId + ':' + count);
+        const pool = getBank(catId).slice().sort(function(a, b) { return a.q.localeCompare(b.q); });
+        return shuffleArray(pool, rng).slice(0, Math.min(count, pool.length)).map(function(it) { return formatQ(it, rng); });
+      }
+      let raw = opts.weakSpot ? getBank('mixed').filter(function(it) { return state.missedIds.indexOf(hashQ(it.q)) !== -1; }) : getBank(catId);
+      if (!raw.length) raw = getBank(catId);
+      const seenSet = new Set(state.seenIds), missedSet = new Set(state.missedIds);
+      const unseen = [], missed = [], rest = [];
+      raw.forEach(function(it) {
+        const id = hashQ(it.q);
+        if (!seenSet.has(id)) unseen.push(it);
+        else if (missedSet.has(id)) missed.push(it);
+        else rest.push(it);
+      });
+      return shuffleArray(unseen).concat(shuffleArray(missed), shuffleArray(rest)).slice(0, Math.min(count, raw.length)).map(function(it) { return formatQ(it); });
+    }
+
+    function renderCamoSvg(camo) {
+      const p = camo.palette || ['#3a4d2c','#5c7040','#20261b','#807a54'];
+      let shapes = '<rect width="320" height="150" fill="' + esc(p[0]) + '"/>';
+      const rng = makeSeededRng(camo.id || 'camo');
+      if (camo.style === 'pixel') {
+        for (let y = 0; y < 150; y += 10) for (let x = 0; x < 320; x += 10) { const c = p[Math.floor(rng() * p.length)]; if (c !== p[0]) shapes += '<rect x="' + x + '" y="' + y + '" width="10" height="10" fill="' + esc(c) + '"/>'; }
+      } else if (camo.style === 'splinter') {
+        for (let i = 0; i < 24; i++) { const x1 = Math.floor(rng() * 320), y1 = Math.floor(rng() * 150); shapes += '<polygon points="' + x1 + ',' + y1 + ' ' + (x1 + Math.floor(rng() * 90 - 45)) + ',' + (y1 + Math.floor(rng() * 70 - 35)) + ' ' + (x1 + Math.floor(rng() * 90 - 45)) + ',' + (y1 + Math.floor(rng() * 70 - 35)) + '" fill="' + esc(p[1 + (i % (p.length - 1))]) + '" opacity="0.92"/>'; }
+      } else if (camo.style === 'flecktarn') {
+        for (let i = 0; i < 160; i++) shapes += '<circle cx="' + Math.floor(rng() * 320) + '" cy="' + Math.floor(rng() * 150) + '" r="' + (3 + Math.floor(rng() * 6)) + '" fill="' + esc(p[1 + (i % (p.length - 1))]) + '" opacity="0.9"/>';
+      } else if (camo.style === 'tiger') {
+        for (let i = 0; i < 30; i++) shapes += '<rect x="' + (Math.floor(rng() * 300) - 20) + '" y="' + Math.floor(rng() * 150) + '" width="' + (50 + Math.floor(rng() * 90)) + '" height="' + (5 + Math.floor(rng() * 8)) + '" rx="3" fill="' + esc(p[1 + (i % (p.length - 1))]) + '"/>';
+      } else if (camo.style === 'dazzle') {
+        for (let i = 0; i < 16; i++) { const x = i * 22 - 10, sk = (i % 2 === 0) ? 26 : -26; shapes += '<polygon points="' + x + ',0 ' + (x + 18) + ',0 ' + (x + 18 + sk) + ',150 ' + (x + sk) + ',150" fill="' + esc(p[i % p.length]) + '"/>'; }
+      } else {
+        for (let i = 0; i < 24; i++) { const cx = Math.floor(rng() * 320), cy = Math.floor(rng() * 150); shapes += '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + (20 + Math.floor(rng() * 40)) + '" ry="' + (10 + Math.floor(rng() * 22)) + '" transform="rotate(' + Math.floor(rng() * 180) + ' ' + cx + ' ' + cy + ')" fill="' + esc(p[1 + (i % (p.length - 1))]) + '" opacity="0.88"/>'; }
+      }
+      return '<svg viewBox="0 0 320 150" width="320" height="150" style="border-radius:8px; border:1px solid var(--border-bright); max-width:100%; height:auto;">' + shapes + '</svg>';
+    }
+
+    function renderFlagSvg(code) {
+      let w = 240, h = 150, s = '';
+      const v3 = function(a,b,c){ return '<rect width="80" height="150" fill="'+a+'"/><rect x="80" width="80" height="150" fill="'+b+'"/><rect x="160" width="80" height="150" fill="'+c+'"/>'; };
+      const h3 = function(a,b,c){ return '<rect width="240" height="50" fill="'+a+'"/><rect y="50" width="240" height="50" fill="'+b+'"/><rect y="100" width="240" height="50" fill="'+c+'"/>'; };
+      const nord = function(bg,f,cr){ let r = '<rect width="240" height="150" fill="'+bg+'"/>'; if (f) r += '<rect x="66" width="32" height="150" fill="'+f+'"/><rect y="59" width="240" height="32" fill="'+f+'"/>'; return r + '<rect x="72" width="20" height="150" fill="'+cr+'"/><rect y="65" width="240" height="20" fill="'+cr+'"/>'; };
+      const uj = function(cw,ch){ return '<rect width="'+cw+'" height="'+ch+'" fill="#012169"/><path d="M0,0 L'+cw+','+ch+' M'+cw+',0 L0,'+ch+'" stroke="#fff" stroke-width="'+(ch*0.18)+'"/><path d="M0,0 L'+cw+','+ch+' M'+cw+',0 L0,'+ch+'" stroke="#C8102E" stroke-width="'+(ch*0.09)+'"/><rect x="'+(cw*0.4)+'" width="'+(cw*0.2)+'" height="'+ch+'" fill="#fff"/><rect y="'+(ch*0.36)+'" width="'+cw+'" height="'+(ch*0.28)+'" fill="#fff"/><rect x="'+(cw*0.44)+'" width="'+(cw*0.12)+'" height="'+ch+'" fill="#C8102E"/><rect y="'+(ch*0.42)+'" width="'+cw+'" height="'+(ch*0.16)+'" fill="#C8102E"/>'; };
+
+      if (code === 'union_jack') s = uj(240,150);
+      else if (code === 'france') s = v3('#002654','#fff','#ED2939');
+      else if (code === 'italy') s = v3('#009246','#fff','#CE2B37');
+      else if (code === 'ireland') s = v3('#169B62','#fff','#FF883E');
+      else if (code === 'germany') s = h3('#000','#DD0000','#FFCE00');
+      else if (code === 'belgium') s = v3('#000','#FDDA24','#EF3340');
+      else if (code === 'netherlands') s = h3('#AE1C28','#fff','#21468B');
+      else if (code === 'denmark') s = nord('#C8102E',null,'#fff');
+      else if (code === 'sweden') s = nord('#006AA7',null,'#FECC02');
+      else if (code === 'norway') s = nord('#BA0C2F','#fff','#00205B');
+      else if (code === 'finland') s = nord('#fff',null,'#002F6C');
+      else if (code === 'iceland') s = nord('#02529C','#fff','#DC1E35');
+      else if (code === 'switzerland') { w = 150; s = '<rect width="150" height="150" fill="#DA291C"/><rect x="60" y="30" width="30" height="90" fill="#fff"/><rect x="30" y="60" width="90" height="30" fill="#fff"/>'; }
+      else if (code === 'austria') s = h3('#ED2939','#fff','#ED2939');
+      else if (code === 'poland') s = '<rect width="240" height="75" fill="#fff"/><rect y="75" width="240" height="75" fill="#DC143C"/>';
+      else if (code === 'ukraine') s = '<rect width="240" height="75" fill="#0057B7"/><rect y="75" width="240" height="75" fill="#FFD700"/>';
+      else if (code === 'japan') s = '<rect width="240" height="150" fill="#fff"/><circle cx="120" cy="75" r="42" fill="#BC002D"/>';
+      else if (code === 'south_korea') s = '<rect width="240" height="150" fill="#fff"/><path d="M120,39 A36,36 0 0,1 120,111 A18,18 0 0,1 120,75 A18,18 0 0,0 120,39 Z" fill="#CD2E3A"/><path d="M120,111 A36,36 0 0,1 120,39 A18,18 0 0,1 120,75 A18,18 0 0,0 120,111 Z" fill="#0047A0"/>';
+      else if (code === 'jamaica') s = '<rect width="240" height="150" fill="#009B3A"/><polygon points="0,0 120,75 0,150" fill="#000"/><polygon points="240,0 120,75 240,150" fill="#000"/><path d="M0,0 L240,150 M240,0 L0,150" stroke="#FED100" stroke-width="22"/>';
+      else if (code === 'bangladesh') s = '<rect width="240" height="150" fill="#006A4E"/><circle cx="108" cy="75" r="44" fill="#F42A41"/>';
+      else if (code === 'palau') s = '<rect width="240" height="150" fill="#0085CA"/><circle cx="105" cy="75" r="42" fill="#FFD100"/>';
+      else if (code === 'nigeria') s = v3('#008751','#fff','#008751');
+      else if (code === 'estonia') s = h3('#0072CE','#000','#fff');
+      else if (code === 'lithuania') s = h3('#FDB913','#006A44','#C1272D');
+      else if (code === 'latvia') s = '<rect width="240" height="60" fill="#9E3039"/><rect y="60" width="240" height="30" fill="#fff"/><rect y="90" width="240" height="60" fill="#9E3039"/>';
+      else if (code === 'czechia') s = '<rect width="240" height="75" fill="#fff"/><rect y="75" width="240" height="75" fill="#D7141A"/><polygon points="0,0 120,75 0,150" fill="#11457E"/>';
+      else if (code === 'uae') s = '<rect x="60" width="180" height="50" fill="#00732F"/><rect x="60" y="50" width="180" height="50" fill="#fff"/><rect x="60" y="100" width="180" height="50" fill="#000"/><rect width="60" height="150" fill="#FF0000"/>';
+      else return '';
+      return '<svg viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" height="' + h + '" style="border-radius:8px; border:1px solid var(--border-bright); max-width:100%; height:auto;">' + s + '</svg>';
+    }
+
+    /* MATCH LIFECYCLE & LIFELINES */
+    function resetMatch(deck) {
+      state.deck = deck; state.roundIdx = 0;
+      state.p1Score = 0; state.p2Score = 0; state.p1Hits = 0; state.p2Hits = 0;
+      state.p1Streak = 0; state.p2Streak = 0; state.p1Lives = 3; state.p2Lives = 3;
+      state.p1Wager = 100; state.p2Wager = 100; state.isSuddenDeath = false;
+      state.llUsed = { '5050': false, 'time': false, '2x': false };
+      state.doubleArmed = false; state.matchXpEarned = 0; state.history = [];
+    }
+
+    function launchSelectedMode() {
+      onSettingsChange(); playSfx('click');
+      if (state.playStyle === 'solo') {
+        state.mode = 'solo';
+        if (state.ruleset === 'sniper') { state.roundSeconds = 20; resetMatch(buildDeck(state.category, Math.max(10, getBank(state.category).length), {})); }
+        else resetMatch(buildDeck(state.category, state.totalRounds, {}));
+        openArena();
+      } else if (state.playStyle === 'local') {
+        teardownNet(); state.mode = 'local'; state.opponentName = state.p2Callsign || 'Boss';
+        resetMatch(buildDeck(state.category, state.totalRounds, {})); openArena();
+      } else if (state.playStyle === 'seed') {
+        teardownNet(); state.mode = 'seed';
+        resetMatch(buildDeck(state.category, state.totalRounds, { seeded: true })); openArena();
+      } else if (state.playStyle === 'online' && net.role === 'host' && net.peerConnected) {
+        state.mode = 'online-host';
+        const deck = buildDeck(state.category, state.totalRounds, {});
+        resetMatch(deck);
+        sendNet({ type: 'SYNC_START', ruleset: state.ruleset, category: state.category, roundSeconds: state.roundSeconds, hostName: state.callsign, deck: deck });
+        openArena();
+      }
+    }
+
+    function startWeakSpotDrill() {
+      if (!state.missedIds.length) return;
+      onSettingsChange(); playSfx('click');
+      state.mode = 'drill';
+      if (state.ruleset === 'sniper') state.ruleset = 'standard';
+      resetMatch(buildDeck(state.category, Math.min(state.totalRounds, state.missedIds.length), { weakSpot: true }));
+      openArena();
+    }
+
+    function openArena() {
+      document.getElementById('view-menu').classList.add('hidden');
+      document.getElementById('view-merger').classList.add('hidden');
+      document.getElementById('view-studio').classList.add('hidden');
+      document.getElementById('view-arena').classList.remove('hidden');
+      document.getElementById('btn-leave').classList.remove('hidden');
+      document.getElementById('match-over-panel').classList.add('hidden');
+      document.getElementById('question-card').classList.remove('hidden');
+
+      const is2P = (state.mode === 'local' || state.mode === 'online-host' || state.mode === 'online-client');
+      const canPause = (state.mode === 'solo' || state.mode === 'drill' || state.mode === 'local');
+      document.getElementById('btn-pause').classList.toggle('hidden', !canPause);
+      document.getElementById('p2-card').classList.toggle('hidden', !is2P);
+      document.getElementById('tug-wrap').classList.toggle('hidden', !is2P);
+      document.getElementById('btn-resync').classList.toggle('hidden', state.mode !== 'online-host');
+
+      if (state.mode === 'online-client') {
+        document.getElementById('p1-name-disp').textContent = state.opponentName + ' (Host)';
+        document.getElementById('p2-name-disp').textContent = state.callsign + ' (You)';
+      } else {
+        document.getElementById('p1-name-disp').textContent = state.callsign;
+        document.getElementById('p2-name-disp').textContent = state.mode === 'local' ? state.p2Callsign : state.opponentName;
+      }
+      renderRound();
+    }
+
+    function clearTimers() { clearInterval(state.timerId); clearTimeout(state.autoNextId); state.timerId = null; state.autoNextId = null; }
+
+    function resumeClockFromMs(remainMs) {
+      clearInterval(state.timerId);
+      const bar = document.getElementById('timer-bar'), fill = document.getElementById('timer-fill'), disp = document.getElementById('timer-disp');
+      state.roundEndTs = Date.now() + remainMs;
+      let lastWhole = Math.ceil(remainMs / 1000);
+
+      state.timerId = setInterval(function() {
+        if (state.revealed || state.isPaused) return;
+        const rem = Math.max(0, state.roundEndTs - Date.now());
+        const pct = Math.min(100, (rem / state.roundLimitMs) * 100);
+        const whole = Math.ceil(rem / 1000);
+        fill.style.width = pct + '%';
+        fill.className = 'timer-fill' + (pct <= 25 ? ' crit' : (pct <= 50 ? ' warn' : ''));
+        disp.textContent = state.ruleset === 'sniper' ? ((rem / 1000).toFixed(1) + 's') : (whole + 's');
+        if (whole !== lastWhole && whole <= 5 && whole > 0) playSfx('tick');
+        lastWhole = whole;
+        if (rem <= 0) { clearTimers(); onClockExpired(); }
+      }, 60);
+      bar.classList.remove('hidden');
+    }
+
+    function startShotClock() {
+      clearTimers();
+      state.isPaused = false;
+      document.getElementById('question-card').classList.remove('is-paused');
+      document.getElementById('btn-pause').textContent = '⏸ Pause';
+      state.roundStartTs = Date.now();
+
+      const secs = state.ruleset === 'sniper' ? 20 : state.roundSeconds;
+      if (!secs || secs <= 0) {
+        document.getElementById('timer-bar').classList.add('hidden');
+        document.getElementById('timer-disp').textContent = 'Untimed';
+        return;
+      }
+      state.roundLimitMs = secs * 1000;
+      resumeClockFromMs(state.roundLimitMs);
+    }
+
+    function useLifeline(kind) {
+      if (state.revealed || state.isPaused || (state.mode !== 'solo' && state.mode !== 'drill') || !state.lifelinesEnabled) return;
+      if (state.llUsed[kind]) return;
+      const qObj = state.deck[state.roundIdx];
+      if (!qObj) return;
+
+      if (kind === '5050') {
+        state.llUsed['5050'] = true;
+        playSfx('power');
+        const wrongIdxs = [0, 1, 2, 3].filter(function(i) { return i !== qObj.correctIdx; });
+        const toHide = shuffleArray(wrongIdxs).slice(0, 2);
+        const btns = document.querySelectorAll('#options-grid .opt-btn');
+        toHide.forEach(function(i) { if (btns[i]) { btns[i].classList.add('is-eliminated'); btns[i].disabled = true; } });
+      } else if (kind === 'time') {
+        if (!state.roundSeconds && state.ruleset !== 'sniper') return;
+        state.llUsed['time'] = true;
+        playSfx('power');
+        const rem = Math.max(0, state.roundEndTs - Date.now()) + 15000;
+        state.roundLimitMs = Math.max(state.roundLimitMs, rem);
+        resumeClockFromMs(rem);
+        document.getElementById('timer-fill').classList.add('frozen');
+      } else if (kind === '2x') {
+        state.llUsed['2x'] = true;
+        state.doubleArmed = true;
+        playSfx('power');
+      }
+      renderLifelineButtons();
+    }
+
+    function renderLifelineButtons() {
+      const showLL = state.lifelinesEnabled && (state.mode === 'solo' || state.mode === 'drill');
+      const bar = document.getElementById('lifeline-bar');
+      bar.classList.toggle('hidden', !showLL);
+      if (!showLL) return;
+
+      document.getElementById('ll-5050').disabled = state.llUsed['5050'] || state.revealed;
+      const hasClock = (state.ruleset === 'sniper' || state.roundSeconds > 0);
+      document.getElementById('ll-time').disabled = state.llUsed['time'] || state.revealed || !hasClock;
+      const b2x = document.getElementById('ll-2x');
+      b2x.disabled = state.llUsed['2x'] || state.revealed;
+      b2x.classList.toggle('is-armed', state.doubleArmed);
+      b2x.textContent = state.doubleArmed ? '⚡ 2x ARMED!' : '⚡ 2x Points (X)';
+    }
+
+    function renderPips() {
+      const row = document.getElementById('pip-row');
+      row.innerHTML = '';
+      const maxPips = Math.min(state.deck.length, 30);
+      for (let i = 0; i < maxPips; i++) {
+        const d = document.createElement('div');
+        let cls = 'pip';
+        if (i < state.history.length) cls += state.history[i].hit ? ' hit' : ' miss';
+        else if (i === state.roundIdx) cls += ' current';
+        d.className = cls;
+        row.appendChild(d);
+      }
+    }
+
+    function onClockExpired() {
+      if (state.revealed) return;
+      if (state.ruleset === 'buzzer') {
+        if (state.buzzerHolder !== null) handleBuzzerAnswer(state.buzzerHolder, -1);
+        else revealRound(true);
+        return;
+      }
+      if (state.mode === 'online-client') {
+        if (state.p2Choice === null) { state.p2Choice = -1; state.p2LockMs = state.roundSeconds * 1000; sendNet({ type: 'LOCK_IN', roundIdx: state.roundIdx, choice: -1, elapsedMs: state.p2LockMs, wager: state.p2Wager }); }
+        return;
+      }
+      if (state.p1Choice === null) state.p1Choice = -1;
+      if (state.p2Choice === null) state.p2Choice = -1;
+      if (state.mode === 'online-host') sendNet({ type: 'ROUND_REVEAL', roundIdx: state.roundIdx, p1Choice: state.p1Choice, p2Choice: state.p2Choice, p1LockMs: state.p1LockMs, p2LockMs: state.p2LockMs, p1Wager: state.p1Wager, p2Wager: state.p2Wager });
+      revealRound(false);
+    }
+
+    function setPlayerWager(pNum, amount) {
+      if (state.revealed) return;
+      if (pNum === 1 && state.p1Choice !== null && state.mode !== 'online-client') return;
+      if (pNum === 2 && state.p2Choice !== null) return;
+      playSfx('click');
+      if (state.mode === 'online-client') { state.p2Wager = amount; pNum = 1; }
+      else if (pNum === 1) state.p1Wager = amount;
+      else state.p2Wager = amount;
+      document.querySelectorAll('.wager-btn[data-p="' + pNum + '"]').forEach(function(b) { b.classList.toggle('active', Number(b.dataset.w) === amount); });
+    }
+
+    function renderRound() {
+      const qObj = state.deck[state.roundIdx];
+      if (!qObj) return;
+      state.p1Choice = null; state.p2Choice = null; state.p1LockMs = null; state.p2LockMs = null;
+      state.buzzerHolder = null; state.buzzerSteal = false; state.p1Wager = 100; state.p2Wager = 100;
+      state.doubleArmed = false; state.revealed = false;
+
+      renderPips();
+      renderLifelineButtons();
+
+      const gm = GAME_MODES.find(function(g){ return g.id === state.ruleset; }) || GAME_MODES[0];
+      const cat = CATEGORIES.find(function(c){ return c.id === state.category; }) || { name: 'Custom' };
+      document.getElementById('arena-cat-pill').textContent = state.mode === 'seed' ? ('Seed: ' + state.seedCode) : cat.name;
+      document.getElementById('arena-rule-pill').textContent = gm.name;
+      document.getElementById('round-disp').textContent = state.isSuddenDeath ? 'OVERTIME' : ((state.roundIdx + 1) + ' / ' + state.deck.length);
+
+      if (state.ruleset === 'sniper') {
+        let lvl = TACTICAL_LEVELS[0];
+        TACTICAL_LEVELS.forEach(function(l) { if (state.p1Hits >= l.min) lvl = l; });
+        document.getElementById('q-sub-pill').textContent = lvl.icon + ' ' + lvl.name + ' · ' + qObj.s;
+      } else document.getElementById('q-sub-pill').textContent = qObj.s;
+
+      document.getElementById('q-prompt').textContent = qObj.q;
+      document.getElementById('reveal-box').classList.add('hidden');
+      document.getElementById('arena-status-pill').textContent = state.ruleset === 'buzzer' ? 'Buzz In First!' : 'Choose Answer';
+
+      document.getElementById('wager-p1-strip').classList.toggle('hidden', state.ruleset !== 'wager');
+      document.getElementById('wager-p2-strip').classList.toggle('hidden', !(state.ruleset === 'wager' && state.mode === 'local'));
+      document.getElementById('wager-p1-label').textContent = state.mode === 'local' ? (state.callsign + ' Wager:') : 'Your Wager:';
+      document.getElementById('wager-p2-label').textContent = state.p2Callsign + ' Wager:';
+      document.querySelectorAll('.wager-btn').forEach(function(b) { b.disabled = false; b.classList.toggle('active', Number(b.dataset.w) === 100); });
+
+      const vStage = document.getElementById('visual-stage');
+      if (qObj.camo) { vStage.classList.remove('hidden'); vStage.innerHTML = renderCamoSvg(qObj.camo); }
+      else if (qObj.flag) { const svg = renderFlagSvg(qObj.flag); if (svg) { vStage.classList.remove('hidden'); vStage.innerHTML = svg; } else { vStage.classList.add('hidden'); vStage.innerHTML = ''; } }
+      else { vStage.classList.add('hidden'); vStage.innerHTML = ''; }
+
+      const grid = document.getElementById('options-grid');
+      grid.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+      qObj.choices.forEach(function(cText, i) {
+        const btn = document.createElement('button');
+        btn.type = 'button'; btn.className = 'opt-btn';
+        const kSpan = document.createElement('span'); kSpan.className = 'opt-key'; kSpan.textContent = letters[i];
+        const tSpan = document.createElement('span'); tSpan.textContent = cText;
+        btn.appendChild(kSpan); btn.appendChild(tSpan);
+        if (state.mode === 'local' && state.ruleset !== 'buzzer') btn.disabled = true;
+        else if (state.ruleset === 'buzzer') { btn.disabled = true; btn.onclick = function() { submitBuzzerChoice(i); }; }
+        else btn.onclick = function() { submitStandardChoice(i); };
+        grid.appendChild(btn);
+      });
+
+      document.getElementById('buzzer-box').classList.toggle('hidden', state.ruleset !== 'buzzer');
+      document.getElementById('btn-buzz-2').classList.toggle('hidden', state.mode !== 'local');
+
+      const dPad = document.getElementById('dual-pad');
+      if (state.mode === 'local' && state.ruleset !== 'buzzer') { dPad.classList.remove('hidden'); renderDualPad(); }
+      else dPad.classList.add('hidden');
+
+      updateScoreboard();
+      startShotClock();
+    }
+
+    function renderDualPad() {
+      document.getElementById('pad-p1-title').textContent = state.callsign + ' (Q · W · E · R)';
+      document.getElementById('pad-p2-title').textContent = state.p2Callsign + ' (U · I · O · P)';
+      document.getElementById('pad-p1-tag').textContent = 'Open';
+      document.getElementById('pad-p2-tag').textContent = 'Open';
+      const p1Keys = ['Q','W','E','R'], p2Keys = ['U','I','O','P'], lets = ['A','B','C','D'];
+      const c1 = document.getElementById('pad-p1-btns'), c2 = document.getElementById('pad-p2-btns');
+      c1.innerHTML = ''; c2.innerHTML = '';
+      lets.forEach(function(L, idx) {
+        const b1 = document.createElement('button'); b1.type = 'button'; b1.className = 'btn btn-pink btn-sm'; b1.textContent = L + ' (' + p1Keys[idx] + ')'; b1.onclick = function() { submitLocalChoice(1, idx); }; c1.appendChild(b1);
+        const b2 = document.createElement('button'); b2.type = 'button'; b2.className = 'btn btn-cyan btn-sm'; b2.textContent = L + ' (' + p2Keys[idx] + ')'; b2.onclick = function() { submitLocalChoice(2, idx); }; c2.appendChild(b2);
+      });
+    }
+
+    function submitLocalChoice(pNum, idx) {
+      if (state.revealed || state.isPaused || state.mode !== 'local') return;
+      const elapsed = Date.now() - state.roundStartTs;
+      if (pNum === 1 && state.p1Choice === null) {
+        state.p1Choice = idx; state.p1LockMs = elapsed; playSfx('lock');
+        document.getElementById('pad-p1-tag').textContent = 'Locked ✓';
+        document.querySelectorAll('#pad-p1-btns button, .wager-btn[data-p="1"]').forEach(function(b){ b.disabled = true; });
+      } else if (pNum === 2 && state.p2Choice === null) {
+        state.p2Choice = idx; state.p2LockMs = elapsed; playSfx('lock');
+        document.getElementById('pad-p2-tag').textContent = 'Locked ✓';
+        document.querySelectorAll('#pad-p2-btns button, .wager-btn[data-p="2"]').forEach(function(b){ b.disabled = true; });
+      }
+      updateScoreboard();
+      if (state.p1Choice !== null && state.p2Choice !== null) revealRound(false);
+    }
+
+    function requestBuzz(pNum) {
+      if (state.revealed || state.isPaused || state.ruleset !== 'buzzer' || state.buzzerHolder !== null) return;
+      if (state.mode === 'online-client') { sendNet({ type: 'BUZZ_REQ', roundIdx: state.roundIdx }); return; }
+      const winner = (state.mode === 'online-host') ? 1 : pNum;
+      grantBuzzerFloor(winner);
+      if (state.mode === 'online-host') sendNet({ type: 'BUZZ_GRANT', roundIdx: state.roundIdx, holder: winner });
+    }
+
+    function grantBuzzerFloor(holderNum) {
+      state.buzzerHolder = holderNum; playSfx('buzz');
+      document.getElementById('buzzer-box').classList.add('hidden');
+      const name = holderNum === 1 ? (state.mode === 'online-client' ? state.opponentName : state.callsign) : (state.mode === 'online-client' ? state.callsign : (state.mode === 'local' ? state.p2Callsign : state.opponentName));
+      document.getElementById('arena-status-pill').textContent = (state.buzzerSteal ? 'STEAL: ' : 'FLOOR: ') + name;
+      const canClick = state.mode === 'solo' || state.mode === 'drill' || state.mode === 'seed' || state.mode === 'local' || (state.mode === 'online-host' && holderNum === 1) || (state.mode === 'online-client' && holderNum === 2);
+      document.querySelectorAll('#options-grid .opt-btn').forEach(function(b) { if (!b.classList.contains('is-wrong') && !b.classList.contains('is-eliminated')) b.disabled = !canClick; });
+    }
+
+    function submitBuzzerChoice(idx) {
+      if (state.revealed || state.isPaused || state.buzzerHolder === null) return;
+      const p = state.buzzerHolder;
+      if ((state.mode === 'online-host' && p !== 1) || (state.mode === 'online-client' && p !== 2)) return;
+      if (state.mode === 'online-host' || state.mode === 'online-client') sendNet({ type: 'BUZZ_ANS', roundIdx: state.roundIdx, player: p, choice: idx });
+      handleBuzzerAnswer(p, idx);
+    }
+
+    function handleBuzzerAnswer(p, idx) {
+      const qObj = state.deck[state.roundIdx], isRight = (idx === qObj.correctIdx);
+      const is2P = (state.mode === 'local' || state.mode === 'online-host' || state.mode === 'online-client');
+      if (p === 1) state.p1Choice = idx; else state.p2Choice = idx;
+
+      if (isRight) {
+        const mult = state.doubleArmed ? 2 : 1;
+        const pts = (state.buzzerSteal ? 125 : 150) * mult;
+        if (p === 1) { state.p1Score += pts; state.p1Hits++; state.p1Streak++; spawnScoreFloat('p1-card', '+' + pts, 'var(--green)'); }
+        else { state.p2Score += pts; state.p2Hits++; state.p2Streak++; spawnScoreFloat('p2-card', '+' + pts, 'var(--cyan)'); }
+        revealRound(true);
+      } else {
+        if (p === 1) { state.p1Score = Math.max(0, state.p1Score - 75); state.p1Streak = 0; spawnScoreFloat('p1-card', '-75', 'var(--red)'); }
+        else { state.p2Score = Math.max(0, state.p2Score - 75); state.p2Streak = 0; spawnScoreFloat('p2-card', '-75', 'var(--red)'); }
+        playSfx('wrong');
+        const btns = document.querySelectorAll('#options-grid .opt-btn');
+        if (idx >= 0 && btns[idx]) { btns[idx].classList.add('is-wrong'); btns[idx].disabled = true; }
+        if (is2P && !state.buzzerSteal) { state.buzzerSteal = true; updateScoreboard(); grantBuzzerFloor(p === 1 ? 2 : 1); }
+        else revealRound(true);
+      }
+    }
+
+    function submitStandardChoice(idx) {
+      if (state.revealed || state.isPaused) return;
+      const elapsed = Date.now() - state.roundStartTs;
+      if (state.mode === 'solo' || state.mode === 'drill' || state.mode === 'seed') { state.p1Choice = idx; state.p1LockMs = elapsed; revealRound(false); return; }
+      if (state.mode === 'online-host') { if (state.p1Choice !== null) return; state.p1Choice = idx; state.p1LockMs = elapsed; }
+      else if (state.mode === 'online-client') { if (state.p2Choice !== null) return; state.p2Choice = idx; state.p2LockMs = elapsed; }
+
+      playSfx('lock');
+      document.querySelectorAll('.wager-btn').forEach(function(b){ b.disabled = true; });
+      document.querySelectorAll('#options-grid .opt-btn').forEach(function(b, i) { b.disabled = true; if (i === idx) b.classList.add('is-locked'); });
+      document.getElementById('arena-status-pill').textContent = 'Waiting for Opponent...';
+      updateScoreboard();
+
+      sendNet({ type: 'LOCK_IN', roundIdx: state.roundIdx, choice: idx, elapsedMs: elapsed, wager: state.mode === 'online-client' ? state.p2Wager : state.p1Wager });
+      if (state.p1Choice !== null && state.p2Choice !== null && state.mode === 'online-host') {
+        sendNet({ type: 'ROUND_REVEAL', roundIdx: state.roundIdx, p1Choice: state.p1Choice, p2Choice: state.p2Choice, p1LockMs: state.p1LockMs, p2LockMs: state.p2LockMs, p1Wager: state.p1Wager, p2Wager: state.p2Wager });
+        revealRound(false);
+      }
+    }
+
+    function calcStandardPoints(lockMs, streak) {
+      let pts = 100;
+      const secs = state.ruleset === 'sniper' ? 20 : state.roundSeconds;
+      if (secs > 0 && typeof lockMs === 'number') pts += Math.round(Math.max(0, Math.min(1, 1 - (lockMs / (secs * 1000)))) * 50);
+      else pts += 25;
+      return pts + Math.min(3, streak) * 25;
+    }
+
+    function flashScreen(kind) {
+      const el = document.getElementById('screen-flash');
+      el.className = ''; void el.offsetWidth;
+      el.classList.add(kind === 'miss' ? 'is-miss' : 'is-hit');
+      setTimeout(function() { el.className = ''; }, 300);
+    }
+
+    function toggleBookmarkCurrent() {
+      const qObj = state.deck[state.roundIdx];
+      if (!qObj) return;
+      playSfx('click');
+      const idx = state.missedIds.indexOf(qObj.qid);
+      const btn = document.getElementById('btn-bookmark');
+      if (idx === -1) {
+        state.missedIds.push(qObj.qid);
+        btn.textContent = '★ Saved in Drill';
+        btn.classList.add('btn-yellow');
+      } else {
+        state.missedIds.splice(idx, 1);
+        btn.textContent = '☆ Save to Drill';
+        btn.classList.remove('btn-yellow');
+      }
+      savePrefs();
+    }
+
+    function revealRound(skipScoring) {
+      if (state.revealed) return;
+      state.revealed = true; clearTimers();
+
+      const qObj = state.deck[state.roundIdx], cIdx = qObj.correctIdx;
+      const p1Right = (state.p1Choice === cIdx), p2Right = (state.p2Choice === cIdx);
+      const is2P = (state.mode === 'local' || state.mode === 'online-host' || state.mode === 'online-client');
+      const mult = state.doubleArmed ? 2 : 1;
+
+      if (!skipScoring) {
+        if (state.ruleset === 'wager') {
+          if (p1Right) { const g = state.p1Wager * mult; state.p1Hits++; state.p1Streak++; state.p1Score += g; spawnScoreFloat('p1-card', '+' + g, 'var(--green)'); }
+          else { state.p1Streak = 0; state.p1Score = Math.max(0, state.p1Score - state.p1Wager); spawnScoreFloat('p1-card', '-' + state.p1Wager, 'var(--red)'); }
+          if (is2P) {
+            if (p2Right) { state.p2Hits++; state.p2Streak++; state.p2Score += state.p2Wager; spawnScoreFloat('p2-card', '+' + state.p2Wager, 'var(--cyan)'); }
+            else { state.p2Streak = 0; state.p2Score = Math.max(0, state.p2Score - state.p2Wager); spawnScoreFloat('p2-card', '-' + state.p2Wager, 'var(--red)'); }
+          }
+        } else {
+          if (p1Right) {
+            state.p1Hits++; state.p1Streak++;
+            const g = calcStandardPoints(state.p1LockMs, state.p1Streak) * mult;
+            state.p1Score += g;
+            spawnScoreFloat('p1-card', '+' + g + (state.p1Streak >= 3 ? ' 🔥' : ''), 'var(--green)');
+          } else {
+            state.p1Streak = 0;
+            if (state.ruleset === 'survival') state.p1Lives = Math.max(0, state.p1Lives - 1);
+          }
+          if (is2P) {
+            if (p2Right) {
+              state.p2Hits++; state.p2Streak++;
+              const g2 = calcStandardPoints(state.p2LockMs, state.p2Streak);
+              state.p2Score += g2;
+              spawnScoreFloat('p2-card', '+' + g2, 'var(--cyan)');
+            } else {
+              state.p2Streak = 0;
+              if (state.ruleset === 'survival') state.p2Lives = Math.max(0, state.p2Lives - 1);
+            }
+          }
+        }
+      }
+
+      const localRight = (state.mode === 'online-client') ? p2Right : p1Right;
+      if (localRight) { state.totalXp += 50; state.matchXpEarned += 50; updateRankHud(); }
+      else {
+        const qCard = document.getElementById('question-card');
+        qCard.classList.remove('shake'); void qCard.offsetWidth; qCard.classList.add('shake');
+      }
+
+      if (state.seenIds.indexOf(qObj.qid) === -1) state.seenIds.push(qObj.qid);
+      if (localRight) state.missedIds = state.missedIds.filter(function(x){ return x !== qObj.qid; });
+      else if (state.missedIds.indexOf(qObj.qid) === -1) state.missedIds.push(qObj.qid);
+      savePrefs();
+
+      const bmBtn = document.getElementById('btn-bookmark');
+      const isSaved = state.missedIds.indexOf(qObj.qid) !== -1;
+      bmBtn.textContent = isSaved ? '★ Saved in Drill' : '☆ Save to Drill';
+      bmBtn.classList.toggle('btn-yellow', isSaved);
+
+      document.querySelectorAll('#options-grid .opt-btn').forEach(function(b, i) {
+        b.disabled = true; b.classList.remove('is-locked');
+        if (i === cIdx) b.classList.add('is-correct');
+        else if (i === state.p1Choice || i === state.p2Choice) b.classList.add('is-wrong');
+      });
+
+      const lets = ['A','B','C','D'];
+      let verdict = '';
+      if (state.ruleset === 'sniper') {
+        if (p1Right) { verdict = '💥 Sniper missed! (' + lets[cIdx] + ': ' + qObj.choices[cIdx] + ')'; flashScreen('miss'); playSfx('win'); }
+        else { verdict = '🩸 Sniper hit! Game Over — Answer: ' + lets[cIdx] + ': ' + qObj.choices[cIdx]; flashScreen('hit'); playSfx('wrong'); }
+      } else if (!is2P) {
+        verdict = localRight ? ('✓ Correct! (' + lets[cIdx] + ': ' + qObj.choices[cIdx] + ')') : ('✗ Incorrect — Answer: ' + lets[cIdx] + ': ' + qObj.choices[cIdx]);
+        playSfx(localRight ? 'win' : 'wrong');
+      } else {
+        const pick1 = (state.p1Choice != null && state.p1Choice >= 0) ? lets[state.p1Choice] : '—';
+        const pick2 = (state.p2Choice != null && state.p2Choice >= 0) ? lets[state.p2Choice] : '—';
+        verdict = 'Answer: ' + lets[cIdx] + ' · P1: ' + pick1 + (p1Right ? ' ✓' : ' ✗') + ' · P2: ' + pick2 + (p2Right ? ' ✓' : ' ✗');
+        playSfx(localRight ? 'win' : 'wrong');
+      }
+
+      state.history.push({ round: state.roundIdx + 1, q: qObj.q, ans: qObj.choices[cIdx], hit: localRight });
+      renderPips();
+      renderLifelineButtons();
+
+      document.getElementById('arena-status-pill').textContent = 'Revealed';
+      document.getElementById('reveal-verdict').textContent = verdict;
+      document.getElementById('reveal-fact').textContent = qObj.f;
+      document.getElementById('reveal-box').classList.remove('hidden');
+
+      const ko = (state.ruleset === 'survival' && (state.p1Lives <= 0 || (is2P && state.p2Lives <= 0))) || (state.ruleset === 'sniper' && !p1Right);
+      const isLast = (state.roundIdx + 1 >= state.deck.length) || ko;
+      const nextBtn = document.getElementById('btn-next');
+
+      if (state.mode === 'online-client') {
+        nextBtn.disabled = true; nextBtn.textContent = isLast ? 'Finishing...' : 'Waiting for Host...';
+        if (isLast) finishMatch();
+      } else {
+        nextBtn.disabled = false;
+        nextBtn.textContent = isLast ? 'View Final Results (Enter) →' : 'Next Question (Enter / Space) →';
+        if (state.autoNext && !isLast) state.autoNextId = setTimeout(function() { if (state.revealed) advanceRound(); }, 3000);
+      }
+      updateScoreboard();
+    }
+
+    function updateScoreboard() {
+      document.getElementById('p1-score-disp').textContent = String(state.p1Score);
+      document.getElementById('p2-score-disp').textContent = String(state.p2Score);
+      const l1 = state.ruleset === 'survival' ? (' · ' + ('♥'.repeat(state.p1Lives) || 'KO')) : '';
+      const l2 = state.ruleset === 'survival' ? (' · ' + ('♥'.repeat(state.p2Lives) || 'KO')) : '';
+      document.getElementById('p1-sub-disp').textContent = state.p1Hits + ' hits · ' + state.p1Streak + 'x' + l1;
+      document.getElementById('p2-sub-disp').textContent = state.p2Hits + ' hits · ' + state.p2Streak + 'x' + l2;
+      document.getElementById('p1-state-disp').textContent = state.revealed ? 'Revealed' : (state.p1Choice !== null ? 'Locked ✓' : 'Thinking...');
+      document.getElementById('p2-state-disp').textContent = state.revealed ? 'Revealed' : (state.p2Choice !== null ? 'Locked ✓' : 'Thinking...');
+
+      const totalPts = state.p1Score + state.p2Score;
+      const p1Share = totalPts > 0 ? Math.max(8, Math.min(92, Math.round((state.p1Score / totalPts) * 100))) : 50;
+      document.getElementById('tug-p1-fill').style.width = p1Share + '%';
+    }
+
+    function advanceRound() {
+      clearTimeout(state.autoNextId); playSfx('click');
+      const is2P = (state.mode === 'local' || state.mode === 'online-host' || state.mode === 'online-client');
+      const ko = (state.ruleset === 'survival' && (state.p1Lives <= 0 || (is2P && state.p2Lives <= 0))) || (state.ruleset === 'sniper' && state.p1Streak === 0);
+      if (state.roundIdx + 1 >= state.deck.length || ko) {
+        if (state.mode === 'online-host') sendNet({ type: 'FINISH_MATCH' });
+        finishMatch();
+        return;
+      }
+      state.roundIdx++;
+      if (state.mode === 'online-host') sendNet({ type: 'NEXT_ROUND', roundIdx: state.roundIdx });
+      renderRound();
+    }
+
+    function finishMatch() {
+      clearTimers();
+      document.getElementById('btn-pause').classList.add('hidden');
+      document.getElementById('question-card').classList.add('hidden');
+      document.getElementById('match-over-panel').classList.remove('hidden');
+
+      const is2P = (state.mode === 'local' || state.mode === 'online-host' || state.mode === 'online-client');
+      const played = state.history.length || 1;
+      let title = '', sub = '', tied = false, celebrate = false;
+
+      if (!is2P) {
+        const isNewBest = state.p1Score > state.soloBest && state.p1Score > 0;
+        if (isNewBest) { state.soloBest = state.p1Score; celebrate = true; }
+        const pct = Math.round((state.p1Hits / played) * 100);
+        if (pct >= 80) celebrate = true;
+        title = state.callsign + ': ' + state.p1Score + ' pts (' + state.p1Hits + '/' + played + ' · ' + pct + '%)' + (isNewBest ? ' 🏆 NEW BEST!' : '');
+        sub = 'Personal Best: ' + state.soloBest + ' pts.';
+      } else {
+        const p1Name = state.mode === 'online-client' ? state.opponentName : state.callsign;
+        const p2Name = state.mode === 'online-client' ? state.callsign : (state.mode === 'local' ? state.p2Callsign : state.opponentName);
+        if (state.ruleset === 'survival' && state.p1Lives !== state.p2Lives && (state.p1Lives === 0 || state.p2Lives === 0)) {
+          title = '🏆 ' + (state.p1Lives > state.p2Lives ? p1Name : p2Name) + ' Survives & Wins!';
+          celebrate = true;
+          if ((state.mode === 'online-host' && state.p1Lives > state.p2Lives) || (state.mode === 'online-client' && state.p2Lives > state.p1Lives)) state.totalWins++;
+        } else if (state.p1Score > state.p2Score) {
+          title = '🏆 ' + p1Name + ' Wins!'; celebrate = true;
+          if (state.mode === 'online-host' || state.mode === 'local') state.totalWins++;
+        } else if (state.p2Score > state.p1Score) {
+          title = '🏆 ' + p2Name + ' Wins!'; celebrate = true;
+          if (state.mode === 'online-client') state.totalWins++;
+        } else { title = '🤝 Deadlocked Tie!'; tied = true; }
+        sub = p1Name + ': ' + state.p1Score + ' pts (' + state.p1Hits + ' hits) — ' + p2Name + ': ' + state.p2Score + ' pts (' + state.p2Hits + ' hits)';
+      }
+
+      if (celebrate) { state.totalXp += 100; state.matchXpEarned += 100; updateRankHud(); launchConfetti(); }
+      document.getElementById('xp-earned-pill').textContent = '+' + state.matchXpEarned + ' XP Earned';
+      document.getElementById('final-title').textContent = title;
+      document.getElementById('final-sub').textContent = sub;
+
+      const stampEl = document.getElementById('seed-verify-stamp');
+      if (state.mode === 'seed') {
+        const checkHash = seedToUint32(state.seedCode + ':' + state.p1Score + ':' + state.p1Hits + ':' + played).toString(36).toUpperCase().slice(0, 5);
+        stampEl.classList.remove('hidden');
+        stampEl.textContent = '🛡️ Office Sync Verification — Seed: ' + state.seedCode + ' | Player: ' + state.callsign + ' | Score: ' + state.p1Score + ' (' + state.p1Hits + '/' + played + ') | CheckCode: #' + checkHash;
+      } else stampEl.classList.add('hidden');
+
+      document.getElementById('btn-overtime').classList.toggle('hidden', !(tied && state.mode !== 'online-client'));
+      const remBtn = document.getElementById('btn-rematch');
+      remBtn.disabled = (state.mode === 'online-client');
+      remBtn.textContent = (state.mode === 'online-client') ? 'Waiting for Host Rematch...' : '▶ Play Again';
+
+      const list = document.getElementById('aar-list');
+      list.innerHTML = '';
+      state.history.forEach(function(h) {
+        const row = document.createElement('div'); row.className = 'aar-row' + (h.hit ? '' : ' miss');
+        const strong = document.createElement('strong'); strong.textContent = 'R' + h.round + (h.hit ? ' ✓ ' : ' ✗ ') + h.q;
+        const ansSpan = document.createElement('span'); ansSpan.style.color = 'var(--cyan)'; ansSpan.textContent = 'Answer: ' + h.ans;
+        row.appendChild(strong); row.appendChild(document.createElement('br')); row.appendChild(ansSpan);
+        list.appendChild(row);
+      });
+
+      const localHits = (state.mode === 'online-client') ? state.p2Hits : state.p1Hits;
+      if (state.category === 'army' && played >= 10 && localHits === played) {
+        document.getElementById('rc-modal-sub').textContent = state.callsign + ' achieved a flawless ' + played + '/' + played + ' in the ARMY RC CHALLENGE!';
+        document.getElementById('rc-overlay').classList.add('show');
+      }
+      savePrefs();
+    }
+
+    function triggerSuddenDeath() {
+      if (state.mode === 'online-client') return;
+      const extra = buildDeck(state.category, 1, {});
+      if (!extra.length) return;
+      state.deck.push(extra[0]); state.roundIdx = state.deck.length - 1; state.isSuddenDeath = true;
+      document.getElementById('match-over-panel').classList.add('hidden');
+      document.getElementById('question-card').classList.remove('hidden');
+      if (state.mode === 'online-host') sendNet({ type: 'SUDDEN_DEATH', question: extra[0], roundIdx: state.roundIdx });
+      renderRound();
+    }
+    function requestRematch() { if (state.mode === 'seed') rollNewSeed(); if (state.mode === 'drill') startWeakSpotDrill(); else launchSelectedMode(); }
+    function copyMatchSummary() {
+      const played = state.history.length;
+      const lines = ['DuoGames Arena — ' + state.callsign + ': ' + state.p1Score + ' pts (' + state.p1Hits + '/' + played + ')' + (state.mode === 'seed' ? (' [Seed ' + state.seedCode + ']') : '')];
+      state.history.forEach(function(h) { lines.push('R' + h.round + ' ' + (h.hit ? '✓' : '✗') + ' ' + h.q + ' -> ' + h.ans); });
+      if (navigator.clipboard) navigator.clipboard.writeText(lines.join('\n'));
+    }
+    function hostResyncState() {
+      if (state.mode !== 'online-host' || !net.peerConnected) return;
+      sendNet({ type: 'RESYNC', ruleset: state.ruleset, category: state.category, roundIdx: state.roundIdx, p1Score: state.p1Score, p2Score: state.p2Score, p1Hits: state.p1Hits, p2Hits: state.p2Hits, p1Lives: state.p1Lives, p2Lives: state.p2Lives, deck: state.deck });
+    }
+    function returnToMenu(btn) {
+      if (btn && state.mode !== 'menu' && !state.revealed && document.getElementById('match-over-panel').classList.contains('hidden') && btn.dataset.confirm !== '1') {
+        btn.dataset.confirm = '1'; btn.textContent = 'Confirm?';
+        setTimeout(function() { if (btn) { btn.dataset.confirm = '0'; btn.textContent = '← Menu'; } }, 2500);
+        return;
+      }
+      if (btn) { btn.dataset.confirm = '0'; btn.textContent = '← Menu'; }
+      clearTimers(); teardownNet(); state.mode = 'menu'; state.isPaused = false;
+      document.getElementById('view-arena').classList.add('hidden');
+      document.getElementById('btn-leave').classList.add('hidden');
+      document.getElementById('btn-pause').classList.add('hidden');
+      document.getElementById('view-menu').classList.remove('hidden');
+      renderAllMenu();
+    }
+
+    function onNetMessage(msg) {
+      if (!msg || !msg.type) return;
+      if (msg.type === 'HELLO') { state.opponentName = String(msg.name || 'Challenger').slice(0, 16); onPeerReady('WebRTC'); }
+      else if (msg.type === 'SYNC_START') { state.mode = 'online-client'; state.ruleset = msg.ruleset || 'standard'; state.category = msg.category || 'lidl'; state.roundSeconds = typeof msg.roundSeconds === 'number' ? msg.roundSeconds : 25; state.opponentName = String(msg.hostName || 'Host').slice(0, 16); resetMatch(msg.deck || []); openArena(); }
+      else if (msg.type === 'BUZZ_REQ' && state.mode === 'online-host' && msg.roundIdx === state.roundIdx) { if (state.buzzerHolder === null) { grantBuzzerFloor(2); sendNet({ type: 'BUZZ_GRANT', roundIdx: state.roundIdx, holder: 2 }); } }
+      else if (msg.type === 'BUZZ_GRANT' && msg.roundIdx === state.roundIdx) grantBuzzerFloor(msg.holder);
+      else if (msg.type === 'BUZZ_ANS' && msg.roundIdx === state.roundIdx) handleBuzzerAnswer(msg.player, msg.choice);
+      else if (msg.type === 'LOCK_IN' && msg.roundIdx === state.roundIdx) {
+        if (state.mode === 'online-host') { state.p2Choice = msg.choice; state.p2LockMs = msg.elapsedMs; if (typeof msg.wager === 'number') state.p2Wager = msg.wager; }
+        else { state.p1Choice = msg.choice; state.p1LockMs = msg.elapsedMs; if (typeof msg.wager === 'number') state.p1Wager = msg.wager; }
+        updateScoreboard();
+        if (state.p1Choice !== null && state.p2Choice !== null && state.mode === 'online-host') { sendNet({ type: 'ROUND_REVEAL', roundIdx: state.roundIdx, p1Choice: state.p1Choice, p2Choice: state.p2Choice, p1LockMs: state.p1LockMs, p2LockMs: state.p2LockMs, p1Wager: state.p1Wager, p2Wager: state.p2Wager }); revealRound(false); }
+      } else if (msg.type === 'ROUND_REVEAL' && msg.roundIdx === state.roundIdx) {
+        state.p1Choice = msg.p1Choice; state.p2Choice = msg.p2Choice; state.p1LockMs = msg.p1LockMs; state.p2LockMs = msg.p2LockMs;
+        if (typeof msg.p1Wager === 'number') state.p1Wager = msg.p1Wager;
+        if (typeof msg.p2Wager === 'number') state.p2Wager = msg.p2Wager;
+        revealRound(false);
+      } else if (msg.type === 'NEXT_ROUND') { state.roundIdx = msg.roundIdx; renderRound(); }
+      else if (msg.type === 'SUDDEN_DEATH') { state.deck.push(msg.question); state.roundIdx = msg.roundIdx; state.isSuddenDeath = true; document.getElementById('match-over-panel').classList.add('hidden'); document.getElementById('question-card').classList.remove('hidden'); renderRound(); }
+      else if (msg.type === 'RESYNC') { state.ruleset = msg.ruleset; state.category = msg.category; state.deck = msg.deck; state.roundIdx = msg.roundIdx; state.p1Score = msg.p1Score; state.p2Score = msg.p2Score; state.p1Hits = msg.p1Hits; state.p2Hits = msg.p2Hits; state.p1Lives = msg.p1Lives; state.p2Lives = msg.p2Lives; document.getElementById('match-over-panel').classList.add('hidden'); document.getElementById('question-card').classList.remove('hidden'); renderRound(); }
+      else if (msg.type === 'FINISH_MATCH') finishMatch();
+    }
+
+    document.addEventListener('keydown', function(ev) {
+      const tag = (ev.target && ev.target.tagName) ? ev.target.tagName.toUpperCase() : '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      const k = ev.key.toUpperCase();
+
+      if (k === 'M') { toggleMute(); return; }
+      if (state.mode === 'menu') return;
+      if (k === 'P' && state.mode !== 'local' && state.ruleset !== 'buzzer') { togglePause(); return; }
+      if (state.isPaused) return;
+
+      if (state.revealed) {
+        if ((ev.key === 'Enter' || ev.code === 'Space') && state.mode !== 'online-client') {
+          const nextBtn = document.getElementById('btn-next');
+          if (nextBtn && !nextBtn.disabled && !document.getElementById('question-card').classList.contains('hidden')) { ev.preventDefault(); advanceRound(); }
+        }
+        return;
+      }
+
+      if (state.mode === 'solo' || state.mode === 'drill') {
+        if (k === 'F') { useLifeline('5050'); return; }
+        if (k === 'T') { useLifeline('time'); return; }
+        if (k === 'X') { useLifeline('2x'); return; }
+      }
+
+      if (state.ruleset === 'buzzer') {
+        if (state.buzzerHolder === null) {
+          if (ev.code === 'Space' || k === 'Q') { ev.preventDefault(); requestBuzz(1); }
+          else if (state.mode === 'local' && (ev.key === 'Enter' || k === 'P')) { ev.preventDefault(); requestBuzz(2); }
+        } else if (state.mode === 'local') {
+          const p1Map = { Q: 0, W: 1, E: 2, R: 3, '1': 0, '2': 1, '3': 2, '4': 3 };
+          const p2Map = { U: 0, I: 1, O: 2, P: 3, '7': 0, '8': 1, '9': 2, '0': 3 };
+          if (state.buzzerHolder === 1 && p1Map[k] !== undefined) submitBuzzerChoice(p1Map[k]);
+          else if (state.buzzerHolder === 2 && p2Map[k] !== undefined) submitBuzzerChoice(p2Map[k]);
+        } else {
+          const map = { '1': 0, '2': 1, '3': 2, '4': 3, A: 0, B: 1, C: 2, D: 3 };
+          if (map[k] !== undefined) submitBuzzerChoice(map[k]);
+        }
+        return;
+      }
+
+      if (state.mode === 'local') {
+        const p1Map = { Q: 0, W: 1, E: 2, R: 3 }, p2Map = { U: 0, I: 1, O: 2, P: 3 };
+        if (p1Map[k] !== undefined) submitLocalChoice(1, p1Map[k]);
+        else if (p2Map[k] !== undefined) submitLocalChoice(2, p2Map[k]);
+      } else {
+        const map = { '1': 0, '2': 1, '3': 2, '4': 3, A: 0, B: 1, C: 2, D: 3 };
+        if (map[k] !== undefined) submitStandardChoice(map[k]);
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', function() {
+      INITIAL_HTML_SNAPSHOT = '<!DOCTYPE html>\n<html lang="en-GB">\n' + document.documentElement.innerHTML + '\n</html>';
+      loadPrefs();
+      renderAllMenu();
+      logDiag('DuoGames Arena v16.0 ready (' + getTotalQuestionCount() + ' questions loaded).');
+    });
+  </script>
+</body>
+</html>
