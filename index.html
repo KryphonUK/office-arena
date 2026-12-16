@@ -483,7 +483,7 @@
       </div>
 
       <div class="top-actions">
-        <button type="button" id="btn-arcade-top" class="btn btn-green btn-sm" onclick="openArcadeView()">🕹️ Mini-Games (4)</button>
+        <button type="button" id="btn-arcade-top" class="btn btn-green btn-sm" onclick="openArcadeView()">🕹️ Mini-Games (5)</button>
         <button type="button" id="btn-merger-open" class="btn btn-yellow btn-sm" onclick="toggleMerger()">⚡ Import 1,100+ Bank</button>
         <button type="button" class="btn btn-cyan btn-sm" onclick="toggleStudio()">+ Custom Qs</button>
         <button type="button" id="btn-auto-next" class="btn btn-sm" onclick="toggleAutoNext()">Auto-Next: OFF</button>
@@ -499,7 +499,7 @@
         <div class="section-head">
           <div>
             <span class="pill pill-yellow">1-Click Upgrader &amp; Sanitizer</span>
-            <h2 style="margin-top:4px;">Embed Your Full 1,100+ Question Bank (Keeps New Squaddie Banter Deck!)</h2>
+            <h2 style="margin-top:4px;">Embed Your Full 1,100+ Question Bank (Keeps Sharpe 200-Q &amp; Squaddie Banter Decks!)</h2>
           </div>
           <button type="button" class="btn btn-sm" onclick="toggleMerger()">✕ Close</button>
         </div>
@@ -537,6 +537,7 @@
                 <label for="cust-cat">Category</label>
                 <select id="cust-cat" class="select">
                   <option value="custom">Custom Deck</option>
+                  <option value="sharpe">Sharpe's Rifles (Cornwell Novels)</option>
                   <option value="banter">Squaddie Banter &amp; Jokes</option>
                   <option value="lidl">LIDL RDC 360 Wednesbury</option>
                   <option value="army">ARMY RC CHALLENGE</option>
@@ -585,12 +586,13 @@
     <main id="view-menu">
       <div class="preset-strip">
         <span style="font-family:var(--font-mono); font-size:0.68rem; font-weight:700; color:var(--yellow); text-transform:uppercase;">⚡ 1-Click Launch:</span>
+        <button type="button" class="preset-chip is-gold" onclick="quickPreset('solo','standard','sharpe',10,25)">🦅 Sharpe's 95th Rifles (200 Qs)</button>
         <button type="button" class="preset-chip is-gold" onclick="quickPreset('solo','standard','banter',10,25)">😂 Squaddie Banter &amp; Wind-Ups</button>
         <button type="button" class="preset-chip" onclick="quickPreset('solo','standard','lidl',10,25)">🏭 RDC 360 Shift Run</button>
         <button type="button" class="preset-chip" onclick="quickPreset('solo','standard','army',10,25)">🎖️ Army RC 10-Q</button>
         <button type="button" class="preset-chip" onclick="quickPreset('solo','sniper','mixed',25,20)">🎯 Dodge the Sniper</button>
         <button type="button" class="preset-chip" onclick="quickPreset('local','buzzer','banter',10,20)">🔔 1v1 Banter Buzzer</button>
-        <button type="button" class="preset-chip is-gold" onclick="openArcadeView()">🕹️ 4 Squaddie Mini-Games</button>
+        <button type="button" class="preset-chip is-gold" onclick="openArcadeView()">🕹️ 5 Tactical Mini-Games</button>
       </div>
 
       <div class="cockpit-grid">
@@ -739,6 +741,10 @@
         <button type="button" id="arc-tab-tug" class="arc-card" onclick="selectArcadeGame('tug')">
           <div style="font-family:var(--font-head); font-weight:700; font-size:0.86rem; color:var(--pink);">🚜 4. Track-Bash Tug-of-War</div>
           <div style="font-size:0.73rem; color:var(--muted); margin-top:2px;">1v1 Keyboard Mash (Q vs P) or Solo vs the RSM's Land Rover!</div>
+        </button>
+        <button type="button" id="arc-tab-rifle" class="arc-card" onclick="selectArcadeGame('rifle')">
+          <div style="font-family:var(--font-head); font-weight:700; font-size:0.86rem; color:#fde047;">🦅 5. Sharpe's 3 Rounds / Min</div>
+          <div style="font-size:0.73rem; color:var(--muted); margin-top:2px;">Bite, Prime, Ram, Cock &amp; Fire 3 flintlock volleys in 60s before French Cuirassiers hit your line!</div>
         </button>
         <button type="button" class="btn" style="margin-top:auto;" onclick="returnToMenu()">← Back to Trivia Arena</button>
       </aside>
@@ -3097,6 +3103,2208 @@ window.DUOGAMES_BANKS = {
       ],
       "f": "By 12:30 on a Friday, tool shadow-boards are checked, hangars are swept, and Poet's Day is in full effect."
     }
+  ],
+  "sharpe": [
+    {
+      "s": "Origins · St Giles",
+      "q": "In which notorious London slum rookery was Richard Sharpe born and raised?",
+      "a": "St Giles",
+      "d": [
+        "Whitechapel",
+        "Wapping",
+        "Bermondsey"
+      ],
+      "f": "Orphaned when his French mother was killed during the Gordon Riots, Sharpe survived as a foundling and thief in St Giles."
+    },
+    {
+      "s": "Origins · First Murder",
+      "q": "Who was the London tavern owner and protector whom 15-year-old Sharpe defended by killing a gang leader, forcing him to flee north?",
+      "a": "Maggie Joyce",
+      "d": [
+        "Nell Gwynn",
+        "Molly Spindrift",
+        "Sarah Fry"
+      ],
+      "f": "After killing a rival gang boss to protect Maggie Joyce, Sharpe fled London for Yorkshire."
+    },
+    {
+      "s": "Origins · Enlistment",
+      "q": "Into which British line regiment did Sharpe originally enlist as a private soldier in 1793 after killing a Sheffield tavern landlord?",
+      "a": "33rd Regiment of Foot",
+      "d": [
+        "95th Rifles",
+        "60th Royal Americans",
+        "88th Connaught Rangers"
+      ],
+      "f": "The 33rd Foot ('The Havercake Lads') recruited in Yorkshire and was commanded by Lt-Col Arthur Wellesley."
+    },
+    {
+      "s": "Origins · First Battle",
+      "q": "At which 1794 engagement during the Duke of York's Flanders Campaign did Private Sharpe experience his baptism of fire?",
+      "a": "Battle of Boxtel",
+      "d": [
+        "Siege of Toulon",
+        "Battle of Valmy",
+        "Battle of Fleurus"
+      ],
+      "f": "Boxtel (September 1794) was also Arthur Wellesley's first battlefield action commanding the 33rd Foot."
+    },
+    {
+      "s": "Origins · Literacy",
+      "q": "How does illiterate Private Richard Sharpe learn to read and write during the India trilogy?",
+      "a": "Lieutenant William Lawford teaches him using a torn page of the Bible while chained together in Tippoo Sultan's dungeon",
+      "d": [
+        "A Methodist missionary teaches him aboard the troopship to Madras",
+        "Colonel McCandless tutors him using East India Company ledgers",
+        "Mary Bickerstaff teaches him in French and English after Seringapatam"
+      ],
+      "f": "Sharing a dark cell in Seringapatam for months with a single Bible scrap forged Sharpe and Lawford's lifelong friendship."
+    },
+    {
+      "s": "Series Lore · First Published",
+      "q": "Which 1981 book was the VERY FIRST Sharpe novel Bernard Cornwell ever wrote and published?",
+      "a": "Sharpe's Eagle",
+      "d": [
+        "Sharpe's Tiger",
+        "Sharpe's Rifles",
+        "Sharpe's Company"
+      ],
+      "f": "Cornwell debuted in 1981 with Sharpe's Eagle (set in 1809) before later returning to write the India prequels in the late 1990s."
+    },
+    {
+      "s": "Series Lore · Inspiration",
+      "q": "Which classic naval historical fiction series inspired Bernard Cornwell to write a land-based Napoleonic counterpart?",
+      "a": "C. S. Forester's Horatio Hornblower novels",
+      "d": [
+        "Patrick O'Brian's Aubrey–Maturin series",
+        "Alexander Kent's Bolitho novels",
+        "Dudley Pope's Ramage series"
+      ],
+      "f": "Cornwell loved Forester's Hornblower tales and wanted to follow an army rifleman fighting Napoleon on dry land."
+    },
+    {
+      "s": "Series Lore · Complete Canon",
+      "q": "Including 2023's Sharpe's Command and 2025's Sharpe's Storm, how many full-length Sharpe novels and short stories make up Bernard Cornwell's canon?",
+      "a": "24 novels and 3 short stories (27 works total)",
+      "d": [
+        "18 novels and 5 short stories",
+        "21 novels and 2 short stories",
+        "30 novels and 1 novella"
+      ],
+      "f": "The 24 novels span chronologically from Sharpe's Tiger (1799) to Sharpe's Devil (1820–21), plus Skirmish, Christmas, and Ransom."
+    },
+    {
+      "s": "Series Lore · Signature Ending",
+      "q": "What playful stylistic tradition did Bernard Cornwell begin on the final page of Sharpe's Eagle and continue in nearly every novel?",
+      "a": "Working the exact book title into the closing lines of dialogue or narration",
+      "d": [
+        "Ending every novel with Sharpe cleaning his Baker rifle by candlelight",
+        "Closing with an excerpt from the London Gazette casualty roll",
+        "Having Patrick Harper sing an Irish ballad in the final paragraph"
+      ],
+      "f": "In Sharpe's Eagle, Sir Arthur Wellesley raises his glass at dinner to toast 'Sharpe's Eagle'."
+    },
+    {
+      "s": "Novels vs TV · Appearance",
+      "q": "How does Richard Sharpe's physical appearance in Cornwell's early novels differ from Sean Bean's iconic ITV portrayal?",
+      "a": "Book Sharpe is tall with thick black hair and a deep sabre scar across his cheek, whereas Sean Bean is fair/blond",
+      "d": [
+        "Book Sharpe wears spectacles and has red hair",
+        "Book Sharpe is short, stocky, and missing his left ear",
+        "Book Sharpe has a shaved head and a full black beard"
+      ],
+      "f": "Cornwell was so impressed by Sean Bean's performance that he dedicated Sharpe's Battle to him and stopped emphasising Sharpe's dark hair in later books!"
+    },
+    {
+      "s": "Novels vs TV · The Regiment",
+      "q": "What is Sharpe's fictional British battalion called in ALL of Cornwell's novels—before ITV renamed it 'The Prince of Wales's Own Volunteers' on TV?",
+      "a": "The South Essex Regiment",
+      "d": [
+        "The North Sussex Fusiliers",
+        "The West Kent Light Infantry",
+        "The Royal Wessex Volunteers"
+      ],
+      "f": "TV producers feared viewers in Essex might be offended by the regiment's early cowardice at Valdelacasa, so they renamed it for television."
+    },
+    {
+      "s": "Novels vs TV · Harper's Wife",
+      "q": "In the novels, what is the name of Patrick Harper's Spanish wife (who was renamed 'Ramona' in the ITV television series)?",
+      "a": "Isabella",
+      "d": [
+        "Catalina",
+        "Miranda",
+        "Juana"
+      ],
+      "f": "Harper meets and marries Isabella in Badajoz during Sharpe's Company."
+    },
+    {
+      "s": "Weapons · The Baker Rifle",
+      "q": "What calibre and barrel rifling specification defined Ezekiel Baker's Pattern 1800 Infantry Rifle carried by the 95th Rifles?",
+      "a": ".625-inch (20-bore) barrel with seven spiral grooves",
+      "d": [
+        ".75-inch (11-bore) smoothbore barrel",
+        ".45-inch hexagonal Whitworth bore",
+        ".577-inch three-groove Minié barrel"
+      ],
+      "f": "Whitechapel gunsmith Ezekiel Baker won the 1800 Board of Ordnance trials at Woolwich with his tough, reliable seven-groove flintlock."
+    },
+    {
+      "s": "Weapons · Sharpe's Sword",
+      "q": "Which British cavalry sword—despised by fencing purists for its clumsy hatchet blade—is Richard Sharpe's signature close-combat weapon?",
+      "a": "1796 Pattern Heavy Cavalry Sword",
+      "d": [
+        "1796 Pattern Light Cavalry Curved Sabre",
+        "1803 Pattern Flank Officer's Sabre",
+        "Scottish Basket-Hilted Broadsword"
+      ],
+      "f": "Sharpe grinds down the flared hatchet tip into a spear-point, wielding the 35-inch straight blade like a medieval broadsword."
+    },
+    {
+      "s": "Weapons · Harper's Gun",
+      "q": "Who manufactured the devastating seven-barrelled .50-calibre flintlock volley gun carried by Sergeant Patrick Harper from Sharpe's Company onward?",
+      "a": "Henry Nock (originally built for the Royal Navy)",
+      "d": [
+        "Joseph Manton (built for coach guards)",
+        "Durs Egg (built for Horse Artillery)",
+        "Robert Wilkinson (built for siege pioneers)"
+      ],
+      "f": "Fired all seven barrels simultaneously; the Royal Navy abandoned it because recoil broke sailors' collarbones and set rigging on fire."
+    },
+    {
+      "s": "Weapons · Brown Bess",
+      "q": "What was the standard British smoothbore flintlock musket carried by line infantrymen of the South Essex—and Sharpe's benchmark firing rate for a trained redcoat?",
+      "a": "The India Pattern 'Brown Bess' (.75 calibre) fired at three rounds a minute in any weather",
+      "d": [
+        "The Charleville 1777 (.69 calibre) fired at five rounds a minute",
+        "The Ferguson Rifle fired at six rounds a minute",
+        "The Sea Service Musket fired at one round a minute"
+      ],
+      "f": "'Three rounds a minute in any weather' is the iron discipline that gives British two-deep lines deadly volley superiority."
+    },
+    {
+      "s": "Weapons · Sword-Bayonet",
+      "q": "Why was the Baker Rifle issued with a massive 23-inch brass-hilted sword-bayonet instead of a standard 17-inch socket bayonet?",
+      "a": "To compensate for the Baker Rifle's shorter 30-inch barrel so a Rifleman could still reach a cavalryman or French infantryman",
+      "d": [
+        "So Riflemen could dig siege trenches with the blade",
+        "Because socket rings blocked the flintlock flash-pan",
+        "To balance the heavy butt-box when swimming rivers"
+      ],
+      "f": "Clipped onto a side-bar lug along the muzzle, the 23-inch sword-bayonet gave the compact Baker Rifle equal reach to a musket."
+    },
+    {
+      "s": "Uniforms · Looted Kit",
+      "q": "In the early Peninsular novels, why does Sharpe famously wear dark-blue French cavalry overalls reinforced with leather down the inside leg?",
+      "a": "He stripped them (and fine riding boots) off a dead French Chasseur colonel in Galicia because British issue trousers rotted apart",
+      "d": [
+        "He won them in a dice game from a captured Polish lancer",
+        "They were a gift from Major Hogan's tailor in Lisbon",
+        "He wore them as an undercover disguise in Madrid"
+      ],
+      "f": "Pragmatic to the core, Sharpe habitually loots well-made French officer boots whenever he kills a colonel with the right shoe size."
+    },
+    {
+      "s": "Uniforms · Chosen Men",
+      "q": "In the 95th Rifles, what mark of distinction was worn on the sleeve of a 'Chosen Man' (an elite marksman and section leader below corporal)?",
+      "a": "A single white worsted cloth band around the right upper arm",
+      "d": [
+        "Two gold bullion chevrons on both cuffs",
+        "A silver crossed-rifles badge above the elbow",
+        "A scarlet silk sash tied over the left shoulder"
+      ],
+      "f": "Chosen Men acted as senior skirmisher leads and assistant NCOs within rifle companies."
+    },
+    {
+      "s": "Tactics · Skirmish Pairs",
+      "q": "Why did 95th Riflemen always advance and fight in pairs ('battle buddies') on the skirmish line?",
+      "a": "So one Rifleman always held a loaded rifle watching for cavalry or counter-fire while his partner reloaded",
+      "d": [
+        "Because it took two men to lift and aim a Baker Rifle",
+        "So one man could carry the powder keg while the other carried bullets",
+        "Because standing orders forbade enlisted men from speaking to officers alone"
+      ],
+      "f": "Never firing both rifles empty at once ensured a skirmish pair was never defenceless during the 20–30 second rifled reload."
+    },
+    {
+      "s": "Tactics · Line vs Column",
+      "q": "Why did Wellington habitually deploy his infantry battalions on the 'reverse slope' of ridges like Bussaco, Salamanca, and Waterloo?",
+      "a": "To shelter his two-deep lines from French artillery and hide their position until breathless French columns crested the ridge at point-blank range",
+      "d": [
+        "Because British muskets shot more accurately uphill than downhill",
+        "To keep his soldiers from seeing the size of Napoleon's army and deserting",
+        "So cavalry horses could graze out of the wind"
+      ],
+      "f": "French columns climbing into blind reverse-slope ambushes were hit by 600-musket British volleys at 50 yards followed by a bayonet charge."
+    },
+    {
+      "s": "Tactics · Infantry Square",
+      "q": "Which formation was the ONLY reliable way for Napoleonic infantry in the open to survive a French heavy cavalry charge?",
+      "a": "Forming a hollow four-sided infantry square bristling with a hedge of fixed bayonets",
+      "d": [
+        "Lying flat on their stomachs in two extended ranks",
+        "Sprinting backward into loose skirmish pairs",
+        "Forming a single narrow file four hundred yards long"
+      ],
+      "f": "Horses naturally refuse to impale themselves on a steady, unbroken wall of bayonets—unless artillery blasts a gap in the square first."
+    },
+    {
+      "s": "Tactics · Forlorn Hope",
+      "q": "In siege warfare (such as Gawilghur, Ciudad Rodrigo, and Badajoz), what was the 'Forlorn Hope'—and why did young officers volunteer to lead it?",
+      "a": "The first storming party into a breached fortress wall; any surviving officer was virtually guaranteed immediate promotion without purchase",
+      "d": [
+        "The rearguard left behind to burn baggage wagons; paid triple prize money",
+        "A night patrol sent to poison moat water; rewarded with six months' leave",
+        "An artillery crew firing red-hot shot; exempted from mess bills"
+      ],
+      "f": "From the Dutch 'verloren hoop' (lost troop); for a poor officer like Sharpe without money to buy ranks, leading a Forlorn Hope was the bloody ladder up."
+    },
+    {
+      "s": "British Army · Purchase System",
+      "q": "Why does Richard Sharpe struggle for years to advance past Captain and Major despite repeated battlefield heroics?",
+      "a": "Under the Horse Guards Purchase System, peacetime/regimental promotions normally had to be bought for thousands of pounds unless a superior died in battle",
+      "d": [
+        "Officers born outside wedlock were legally barred from holding field rank",
+        "Wellington personally disliked anyone who wore a green jacket",
+        "Sharpe refused to sit the Latin written exam at Sandhurst"
+      ],
+      "f": "Without family wealth or Horse Guards patronage, Sharpe relies on battlefield vacancies, brevet ranks, and Wellington's rare interventions."
+    },
+    {
+      "s": "Weapons · Congreve Rockets",
+      "q": "Which wild, erratic British terror weapon—commanded by Captain Gilliland in Sharpe's Enemy—helps rout the French attack on Adrados?",
+      "a": "William Congreve's iron-cased black-powder rockets",
+      "d": [
+        "Shrapnel's steam-powered grape cannon",
+        "Puckle's flintlock revolving gun",
+        "Fulton's clockwork land torpedoes"
+      ],
+      "f": "Inspired by the Mysorean iron rockets Sharpe saw at Seringapatam, Congreve rockets screeched unpredictably and terrified enemy horses."
+    },
+    {
+      "s": "Weapons · Spherical Case",
+      "q": "Which devastating British artillery munition—invented by a Royal Artillery officer—exploded mid-air to shower French columns with musket balls?",
+      "a": "Henry Shrapnel's spherical case shot",
+      "d": [
+        "Congreve's carcass incendiary shell",
+        "Carronade canister shot",
+        "chain-linked bar shot"
+      ],
+      "f": "Hollow cannonballs filled with musket balls and a timed powder fuse gave British gunners lethal anti-personnel reach beyond canister range."
+    },
+    {
+      "s": "Sharpe's Tiger · 1799",
+      "q": "How many lashes is Private Sharpe sentenced to suffer in Sharpe's Tiger after Obadiah Hakeswill baits him into striking an NCO?",
+      "a": "2,000 lashes",
+      "d": [
+        "500 lashes",
+        "300 lashes",
+        "1,200 lashes"
+      ],
+      "f": "Halted mid-flogging by Major-General Harris and Wellesley, Sharpe's scarred back remains a lifelong badge of his ranker origins."
+    },
+    {
+      "s": "Sharpe's Tiger · 1799",
+      "q": "Which real-life mechanical musical curiosity of Tippoo Sultan features in Sharpe's Tiger and still sits in London's V&A Museum today?",
+      "a": "Tippoo's Tiger (a wooden tiger mauling a European soldier with a pipe organ inside)",
+      "d": [
+        "A solid-gold mechanical elephant clock",
+        "A silver singing peacock automaton",
+        "A clockwork brass cobra throne"
+      ],
+      "f": "Tippoo Sultan loathed the British and commissioned the hand-cranked organ to mimic the groans of a dying Company soldier."
+    },
+    {
+      "s": "Sharpe's Tiger · 1799",
+      "q": "How does Sharpe save the British storming column during the final assault on Seringapatam on 4 May 1799?",
+      "a": "He prematurely detonates Tippoo's massive underground powder mine beneath the breach before British troops march over it",
+      "d": [
+        "He opens the river postern gate single-handedly with a crowbar",
+        "He spikes all twenty French 24-pounder cannons on the cavalier",
+        "He shoots the French artillery commander from the minaret"
+      ],
+      "f": "Blowing the counter-mine early blasts open the breach rather than annihilating General Baird's storming party."
+    },
+    {
+      "s": "Sharpe's Tiger · 1799",
+      "q": "What secret fortune does Sharpe loot in the chaotic fall of Seringapatam at the climax of Sharpe's Tiger?",
+      "a": "Rubies, emeralds, and gold jewels stripped straight off Tippoo Sultan's corpse after Sharpe shoots him in the Water Gate",
+      "d": [
+        "Four chests of French gold napoleons from Colonel Gudin's quarters",
+        "The diamond-encrusted hilt of the Nizam's ceremonial tulwar",
+        "East India Company opium promissory notes"
+      ],
+      "f": "Those Mysore jewels fund Sharpe for years—until he loses his fortune later in the series!"
+    },
+    {
+      "s": "Sharpe's Triumph · 1803",
+      "q": "Which renegade former East India Company officer slaughters a British garrison at beginning of Sharpe's Triumph and commands a Maratha brigade at Assaye?",
+      "a": "William Dodd",
+      "d": [
+        "Anthony Pohlmann",
+        "John Lavisser",
+        "Major Christopher"
+      ],
+      "f": "Sharpe hunts Dodd across Maharashtra and duels him amidst the chaos of the Battle of Assaye."
+    },
+    {
+      "s": "Sharpe's Triumph · 1803",
+      "q": "Which real-life Hanoverian ex-sergeant commands Daulat Rao Scindia's regular Maratha infantry and artillery at the Battle of Assaye (September 1803)?",
+      "a": "Colonel Anthony Pohlmann",
+      "d": [
+        "Colonel Jean Gudin",
+        "General Jean-Baptiste Calvet",
+        "Colonel Leroux"
+      ],
+      "f": "Pohlmann commanded dozens of disciplined Maratha battalions and over 100 cannon facing Wellesley's tiny force of 4,500 men."
+    },
+    {
+      "s": "Sharpe's Triumph · 1803",
+      "q": "What turning-point act at the Battle of Assaye earns Sergeant Sharpe a battlefield commission to Ensign?",
+      "a": "Fighting off Maratha attackers to save an unhorsed Major-General Arthur Wellesley",
+      "d": [
+        "Capturing Daulat Rao Scindia's personal silver palanquin",
+        "Swimming the Kaitna River under cannon fire to mark a hidden ford",
+        "Rallying the 19th Light Dragoons after their colonel falls"
+      ],
+      "f": "Wellesley actually had two horses killed under him at Assaye; Cornwell places Sergeant Sharpe right beside him in the melee."
+    },
+    {
+      "s": "Sharpe's Triumph · 1803",
+      "q": "How does Sharpe attempt to dispose of Sergeant Obadiah Hakeswill at the end of Sharpe's Triumph?",
+      "a": "Leaving Hakeswill trapped beneath an Indian execution elephant (which Hakeswill escapes by stabbing its trunk/foot)",
+      "d": [
+        "Throwing him off the walls of Ahmednagar into a dry moat",
+        "Locking him inside a burning ammunition wagon",
+        "Trading him to Maratha horsemen as a hostage"
+      ],
+      "f": "In the three India novels, Sharpe throws Hakeswill to tigers, an execution elephant, and a cobra pit—yet the twitching monster survives all three!"
+    },
+    {
+      "s": "Sharpe's Fortress · 1803",
+      "q": "Into which Highland regiment is newly commissioned Ensign Sharpe briefly posted before being frozen out by snobbish fellow officers in Sharpe's Fortress?",
+      "a": "74th Regiment of Foot (Highlanders)",
+      "d": [
+        "42nd Black Watch",
+        "79th Cameron Highlanders",
+        "93rd Sutherland Highlanders"
+      ],
+      "f": "With almost every officer of the 74th killed or wounded at Assaye, Sharpe briefly serves there before transferring to the 95th Rifles."
+    },
+    {
+      "s": "Sharpe's Fortress · 1803",
+      "q": "Who is the corrupt British officer at Ahmednagar stealing army grain and selling stores whom Sharpe exposes before the Siege of Gawilghur?",
+      "a": "Major John Stokes (aided by Hakeswill)",
+      "d": [
+        "Captain Morris",
+        "Major Dunnett",
+        "Colonel Simmerson"
+      ],
+      "f": "Sharpe blackmails corrupt rice-thief Stokes to pay clear his gambling debts and re-equip himself."
+    },
+    {
+      "s": "Sharpe's Fortress · 1803",
+      "q": "Which real Scottish officer—later famous for the 'Thin Red Line' at Balaclava—befriends Ensign Sharpe and leads the light company at Gawilghur?",
+      "a": "Lieutenant Colin Campbell",
+      "d": [
+        "Major-General David Baird",
+        "Colonel Hector McCandless",
+        "Captain Thomas Graham"
+      ],
+      "f": "Young Colin Campbell fights shoulder-to-shoulder with Sharpe up the rocky walls of Gawilghur."
+    },
+    {
+      "s": "Sharpe's Trafalgar · 1805",
+      "q": "During the voyage home from India in Sharpe's Trafalgar, who actually kills the treacherous diplomat Lord William Hale during the boarding fight at Trafalgar?",
+      "a": "His own wife, Lady Grace Hale, in self-defence after he discovers her affair with Sharpe",
+      "d": [
+        "Admiral Nelson's flagship sharpshooters from HMS Victory",
+        "French agent Major Dalton with a boarding pike",
+        "Captain Joel Chase with a brass sea-service pistol"
+      ],
+      "f": "When Lord Hale tries to murder Lady Grace in her cabin amid the thunder of Trafalgar, she shoots/stabs him in self-defence."
+    },
+    {
+      "s": "Sharpe's Trafalgar · 1805",
+      "q": "Which French warship—sent to the Indian Ocean on a commerce-raiding mission—captures Sharpe's merchantman Calliope before fleeing back into the Battle of Trafalgar?",
+      "a": "The Revenant (captained by Louis Montmorin)",
+      "d": [
+        "The Redoutable",
+        "The Bucentaure",
+        "The Achille"
+      ],
+      "f": "HMS Pucelle hunts the 74-gun Revenant all the way back to join Nelson's fleet off Cape Trafalgar on 21 October 1805."
+    },
+    {
+      "s": "Sharpe's Trafalgar · 1805",
+      "q": "Which bold, charismatic Royal Navy post-captain commands the 74-gun HMS Pucelle at Trafalgar and returns to aid Sharpe in Sharpe's Prey and Sharpe's Siege?",
+      "a": "Captain Joel Chase",
+      "d": [
+        "Lord Thomas Cochrane",
+        "Captain Bampfylde",
+        "Commodore Horatio Popham"
+      ],
+      "f": "Captain Joel Chase is Cornwell's recurring tribute to Patrick O'Brian and C.S. Forester's fighting Royal Navy captains."
+    },
+    {
+      "s": "Sharpe's Prey · 1807",
+      "q": "After Lady Grace Hale dies in childbirth in London, who steals Sharpe's fortune from Mysore jewels, leaving him penniless at the start of Sharpe's Prey?",
+      "a": "Lady Grace's unscrupulous lawyers and family estate executors",
+      "d": [
+        "Sergeant Obadiah Hakeswill in Portsmouth",
+        "A crooked Faro card-sharp in Whitehall",
+        "French privateers in the English Channel"
+      ],
+      "f": "Because Sharpe and Lady Grace were unmarried, her aristocratic relatives use lawyers to strip Sharpe of her money and his Mysore fortune, leaving him destitute in London."
+    },
+    {
+      "s": "Sharpe's Prey · 1807",
+      "q": "To survive penniless in London before the Copenhagen expedition in Sharpe's Prey, what grim job is Sharpe about to accept until Major Dunnett/General Baird intervenes?",
+      "a": "Selling his hard-won officer's commission or working as a dockside crimper/guard—before being recruited by Lord Pumphrey's mission",
+      "d": [
+        "Teaching fencing to Eton schoolboys",
+        "Working as a stagecoach highwayman on Hounslow Heath",
+        "Joining the Bow Street Runners"
+      ],
+      "f": "General David Baird rescues Sharpe's career by attaching him as bodyguard to envoy John Lavisser bound for Denmark."
+    },
+    {
+      "s": "Sharpe's Prey · 1807",
+      "q": "Who is the blind Danish nobleman—a staunch patriot in burning Copenhagen—whose daughter Astrid falls in love with Sharpe in Sharpe's Prey?",
+      "a": "Ole Skovgaard",
+      "d": [
+        "Count Bernstorff",
+        "General Peymann",
+        "Baron Rosenkrantz"
+      ],
+      "f": "Sharpe protects blind merchant-patriot Ole Skovgaard and his daughter Countess Astrid from the double-agent Lavisser during the British rocket bombardment of Copenhagen."
+    },
+    {
+      "s": "Sharpe's Prey · 1807",
+      "q": "Which British officer in the 95th Rifles constantly belittles Quartermaster Sharpe's low birth throughout Sharpe's Prey and early Sharpe's Rifles?",
+      "a": "Major Peter Dunnett (and Captain Murray/lieutenants)",
+      "d": [
+        "Captain William Frederickson",
+        "Captain Robert Knowles",
+        "Colonel William Lawford"
+      ],
+      "f": "Major Dunnett sneers at Quartermaster Sharpe until Dunnett's detachment is ambushed by French cavalry in Galicia."
+    },
+    {
+      "s": "Sharpe's Rifles · 1809",
+      "q": "In Sharpe's Rifles, what happens to Major Dunnett's rifle company at Villafranca that unexpectedly thrusts Quartermaster-Lieutenant Sharpe into combat command?",
+      "a": "French dragoons ambush them in the open before they can form shelter, slaughtering or capturing almost everyone except Sharpe's small group",
+      "d": [
+        "Cholera incapacitates all senior captains in Lugo",
+        "A collapsing stone bridge drops the command wagon into a gorge",
+        "Sir John Moore promotes Sharpe over the heads of four captains"
+      ],
+      "f": "Only the handful of Riflemen down by the stream with Sharpe and Harper survive Colonel de l'Eclin's sudden cavalry slash."
+    },
+    {
+      "s": "Sharpe's Rifles · 1809",
+      "q": "What contents are actually hidden inside Major Blas Vivar's mysterious, heavily guarded wooden chest in Sharpe's Rifles?",
+      "a": "The sacred medieval banner of Saint James (Santiago Matamoros) meant to spark a Galician holy uprising",
+      "d": [
+        "Half a million gold doubloons from the Bank of Madrid",
+        "Secret peace treaties signed by King Ferdinand VII",
+        "Captured cipher books belonging to Marshal Soult"
+      ],
+      "f": "Sharpe's Riflemen assume the heavy box is packed with Spanish gold, only to discover it holds the holy banner of St James."
+    },
+    {
+      "s": "Sharpe's Rifles · 1809",
+      "q": "With what improvised projectile does Patrick Harper famously kill a charging French dragoon at point-blank range in Sharpe's Rifles?",
+      "a": "His iron ramrod fired straight out of his Baker Rifle barrel because he had no time to withdraw it",
+      "d": [
+        "A silver crucifix jammed down a pistol barrel",
+        "A handful of pebbles and uniform buttons",
+        "A broken bayonet blade fired from a blunderbuss"
+      ],
+      "f": "Caught mid-reload by a charging horseman, Harper pulls the trigger with his heavy steel ramrod still down the bore, skewering the dragoon."
+    },
+    {
+      "s": "Sharpe's Havoc · 1809",
+      "q": "Who is the suave, cold-blooded American-born British turncoat officer operating for French intelligence in Oporto during Sharpe's Havoc?",
+      "a": "Major Christopher",
+      "d": [
+        "Cornelius Killick",
+        "William Dodd",
+        "John Lavisser"
+      ],
+      "f": "Major Christopher pretends to aid English civilians in Oporto while secretly working with the French to trap Wellesley's army."
+    },
+    {
+      "s": "Sharpe's Havoc · 1809",
+      "q": "Which honourable, English-admiring Portuguese artillery/infantry officer becomes Sharpe's steadfast friend in Sharpe's Havoc and Sharpe's Escape?",
+      "a": "Captain (later Major) Jorge Vicente",
+      "d": [
+        "Major Ferreira",
+        "Colonel Machado",
+        "General Beresford"
+      ],
+      "f": "Portuguese lawyer-turned-soldier Jorge Vicente fights loyally beside Sharpe during the liberation of Oporto and the retreat from Coimbra."
+    },
+    {
+      "s": "Sharpe's Eagle · 1809",
+      "q": "Why is Captain Hogan blowing up the ancient Roman bridge at Valdelacasa at the beginning of Sharpe's Eagle?",
+      "a": "To guard the flank of Wellesley's Anglo-Spanish army advancing toward Talavera",
+      "d": [
+        "To trap Marshal Masséna inside Lisbon",
+        "To stop Spanish smugglers selling British gunpowder",
+        "To flood the valley around Badajoz"
+      ],
+      "f": "Simmerson arrogantly marches the South Essex across the bridge onto the far bank, triggering the French cavalry rout that loses the King's Colour."
+    },
+    {
+      "s": "Sharpe's Eagle · 1809",
+      "q": "Which scarred, veteran American Loyalist captain in the South Essex befriends Sharpe during the Talavera campaign before being killed in action?",
+      "a": "Captain Gideon Leroy",
+      "d": [
+        "Captain Cornelius Killick",
+        "Captain Robert Knowles",
+        "Captain Jack Bullen"
+      ],
+      "f": "Born in Virginia, Loyalist exile Gideon Leroy welcomes Sharpe into the South Essex officers' mess when Simmerson's cliques shun him."
+    },
+    {
+      "s": "Sharpe's Eagle · 1809",
+      "q": "Who is the mistreated Portuguese/Spanish countess rescued from Lieutenant Gibbons and Berry whom Sharpe falls for in Sharpe's Eagle (only for her to fleece him in Lisbon)?",
+      "a": "Josefina Lacosta",
+      "d": [
+        "Teresa Moreno",
+        "Caterina Veronica Blazquez",
+        "Helene Leroux"
+      ],
+      "f": "Josefina enjoys Sharpe's protection during the Talavera campaign, then spends his money wildly in Lisbon and ditches him for a wealthy cavalry lord before Sharpe's Gold."
+    },
+    {
+      "s": "Sharpe's Eagle · 1809",
+      "q": "Which jovial, deceptively sharp Irish Major of Engineers serves as Wellington's Chief of Intelligence and Sharpe's patron from Sharpe's Eagle until his death in 1812?",
+      "a": "Major Michael Hogan",
+      "d": [
+        "Colonel Colquhoun Grant",
+        "Major Nairn",
+        "Major Kearsey"
+      ],
+      "f": "Disarmingly friendly with a pocket full of notebooks, Major Michael Hogan sends Sharpe on Wellington's most dangerous irregular missions."
+    },
+    {
+      "s": "Sharpe's Gold · 1810",
+      "q": "Why does Wellington desperately need Sharpe to recover the hidden Spanish gold cache behind French lines in Sharpe's Gold?",
+      "a": "Wellington's army is broke and needs the gold to pay thousands of Portuguese labourers building the secret Lines of Torres Vedras",
+      "d": [
+        "To ransom General Baird out of a French prison fortress",
+        "To bribe Marshal Masséna's chief of staff to surrender",
+        "To purchase ten thousand Baker rifles from Prussia"
+      ],
+      "f": "Without hard gold coin to pay the workers digging the massive triple defensive lines north of Lisbon, Wellington's strategy to save Portugal would collapse."
+    },
+    {
+      "s": "Sharpe's Gold · 1810",
+      "q": "Where does Sergeant Patrick Harper cleverly discover that the guerrilla warlord El Católico hid the 64 bags of Spanish gold in Sharpe's Gold?",
+      "a": "Buried deep underneath a steaming village manure / dung heap",
+      "d": [
+        "Inside the hollow altar statue of the village church",
+        "Sunk at the bottom of a stone olive-oil press",
+        "Bricked inside an abandoned monastery wine cellar"
+      ],
+      "f": "While El Católico forces Sharpe's men to dig up a grave containing only a corpse, Harper notices a partisan poke his sword into a dungheap!"
+    },
+    {
+      "s": "Sharpe's Gold · 1810",
+      "q": "Which fierce, knife-wielding Spanish guerrilla fighter—who becomes Sharpe's first true wife and mother of his daughter Antonia—debuts in Sharpe's Gold?",
+      "a": "Teresa Moreno ('La Aguja' — The Needle)",
+      "d": [
+        "Doña Juanita",
+        "Caterina Blazquez",
+        "Ramona"
+      ],
+      "f": "Named 'La Aguja' (The Needle) for her deadly skill with a stiletto knife, Teresa Moreno begins as Sharpe's hostage and becomes his fiercely loyal wife."
+    },
+    {
+      "s": "Sharpe's Gold · 1810",
+      "q": "Which real-life August 1810 catastrophe—one of the largest non-nuclear gunpowder explosions of the 19th century—does Sharpe trigger at the climax of Sharpe's Gold?",
+      "a": "The massive magazine explosion that levelled the star-fortress of Almeida",
+      "d": [
+        "The blowing of the bridge of Alcántara",
+        "The burning of the grand arsenal at Burgos",
+        "The detonation of Fort Concepcion"
+      ],
+      "f": "Historically, a single French mortar shell ignited a leaky powder trail into Almeida's main cathedral magazine, killing 500+ defenders; Cornwell puts Sharpe right at the fuse!"
+    },
+    {
+      "s": "Sharpe's Gold · 1810",
+      "q": "Note for eagle-eyed fans: how does the 1995 ITV film of Sharpe's Gold relate to Bernard Cornwell's 1981 novel Sharpe's Gold?",
+      "a": "It shares ONLY the title—the TV film invented a completely unrelated Aztec-idol / El Casco plot and omitted Almeida and Teresa's introduction",
+      "d": [
+        "It is a scene-for-scene adaptation of the Almeida siege",
+        "It adapted Sharpe's Escape under a different name",
+        "It was written personally by Bernard Cornwell as a prequel"
+      ],
+      "f": "Even Bernard Cornwell remarked with amusement that the Sharpe's Gold TV episode bore zero resemblance to his novel!"
+    },
+    {
+      "s": "Sharpe's Escape · 1810",
+      "q": "At which towering September 1810 ridge battle in Portugal does Sharpe rescue the South Essex Light Company from his incompetent replacement, Captain Cornelius Slingsby?",
+      "a": "Battle of Bussaco",
+      "d": [
+        "Battle of Vimeiro",
+        "Battle of Fuentes de Oñoro",
+        "Battle of Albuera"
+      ],
+      "f": "Drunken, pompous Captain Slingsby—foisted on the regiment via Colonel Lawford's family connections—nearly gets the Light Company wiped out on Bussaco ridge."
+    },
+    {
+      "s": "Sharpe's Escape · 1810",
+      "q": "Who are the two corrupt Portuguese brothers—one a rogue intelligence major, the other a hulking crime boss—selling hoarded food to Masséna's starving French army in Coimbra in Sharpe's Escape?",
+      "a": "Major Ferreira and his giant brother 'Ferragus'",
+      "d": [
+        "El Católico and Donaju",
+        "Colonel Machado and Captain Vicente",
+        "General Montbrun and Major Ducos"
+      ],
+      "f": "Ferragus traps Sharpe, Harper, Vicente, and governess Sarah Fry in a stone warehouse cellar in Coimbra as French troops overrun the city."
+    },
+    {
+      "s": "Sharpe's Escape · 1810",
+      "q": "How do Sharpe and Harper escape Ferragus's ' inescapable' locked stone warehouse cellar in Coimbra while the French sack the city above?",
+      "a": "Prying up the heavy stone flagstones to break down into an ancient flooded sewer beneath the street",
+      "d": [
+        "Blowing the iron door hinges with Patrick Harper's Nock gun",
+        "Climbing out through an overhead grain hoist chimney",
+        "Bribing a drunken French voltigeur sentry through the grating"
+      ],
+      "f": "After crawling out through the subterranean sewer, Sharpe torches Ferragus's giant food stockpile so Marshal Masséna's army will starve before Torres Vedras."
+    },
+    {
+      "s": "Sharpe's Escape · 1810",
+      "q": "What gigantic, top-secret engineering defence halts Marshal Masséna's invasion of Portugal cold at the end of Sharpe's Escape?",
+      "a": "The Lines of Torres Vedras (152 redoubts stretching from the Tagus River to the Atlantic coast)",
+      "d": [
+        "Hadrian's Portuguese Rampart along the Douro",
+        "A flooded 30-mile canal dug around Setúbal",
+        "The fortified sea-wall of Peniche"
+      ],
+      "f": "Built in total secrecy by Portuguese labourers and Royal Engineers, the Lines of Torres Vedras starved Masséna's 65,000-man army into retreat."
+    },
+    {
+      "s": "Sharpe's Fury · 1811",
+      "q": "Which besieged Spanish island-port city—seat of the surviving Spanish Cortes parliament—serves as the political snake-pit of Sharpe's Fury?",
+      "a": "Cádiz",
+      "d": [
+        "Cartagena",
+        "Tarragona",
+        "Valencia"
+      ],
+      "f": "Surrounded by French siege batteries across the bay, Cádiz teems with spies, blackmailers, and rival Spanish political factions."
+    },
+    {
+      "s": "Sharpe's Fury · 1811",
+      "q": "What sensitive documents are Sharpe and stiff-necked Envoy Henry Wellesley trying to recover from blackmailers in Cádiz during Sharpe's Fury?",
+      "a": "Compromising love letters written by Ambassador Henry Wellesley (Arthur Wellesley's brother) to a young Spanish courtesan",
+      "d": [
+        "Secret British plans to abandon Lisbon",
+        "A signed alliance between King George III and Marshal Soult",
+        "Maps of the Gibraltar subterranean galleries"
+      ],
+      "f": "Pro-French plotters ('afrancesados') plan to publish Henry Wellesley's indiscreet letters to Caterina Blazquez to shatter the Anglo-Spanish alliance."
+    },
+    {
+      "s": "Sharpe's Fury · 1811",
+      "q": "At which fierce March 1811 coastal battle outside Cádiz—commanded by fiery 62-year-old Scottish General Thomas Graham—do Sharpe and his men capture another French Eagle?",
+      "a": "Battle of Barrosa (Cerro del Puerco)",
+      "d": [
+        "Battle of Albuera",
+        "Battle of Tarifa",
+        "Battle of Bailén"
+      ],
+      "f": "After Spanish General La Peña left the British exposed, Thomas Graham turned around and stormed Barrosa Ridge—where the real 87th Royal Irish Fusiliers captured the first French Eagle of the Peninsular War!"
+    },
+    {
+      "s": "Sharpe's Battle · 1811",
+      "q": "In the novel Sharpe's Battle, which real May 1811 street-by-street village battle on the Spanish-Portuguese border forms the bloody climax?",
+      "a": "Battle of Fuentes de Oñoro",
+      "d": [
+        "Battle of Roncesvalles",
+        "Battle of Sabugal",
+        "Battle of Sorauren"
+      ],
+      "f": "Note: the TV movie moved Sharpe's Battle to 1813 in the Pyrenees, whereas Cornwell's novel is set in May 1811 right in the savage street-fighting of Fuentes de Oñoro!"
+    },
+    {
+      "s": "Sharpe's Battle · 1811",
+      "q": "What ceremonial, green-coated palace unit of King Joseph/Ferdinand is foisted on Wellington and placed under Sharpe's training in Sharpe's Battle?",
+      "a": "The Real Compañía Irlandesa (Royal Irish Company) commanded by Lord Kiely",
+      "d": [
+        "The Hibernian Dragoon Guards",
+        "The St Patrick's Volunteer Rifles",
+        "The Wild Geese Pioneers"
+      ],
+      "f": "Untrained parade-ground soldiers riven with French-planted agitators, the Royal Irish Company is knocked into fighting shape by Sharpe and Harper."
+    },
+    {
+      "s": "Sharpe's Battle · 1811",
+      "q": "Which ruthless French Brigadier-General—whose grey-clad 'Wolf Brigade' carries wolf-tail standards and terrorises villages—hunts Sharpe in Sharpe's Battle?",
+      "a": "Brigadier-General Guy Loup",
+      "d": [
+        "General Jean-Baptiste Calvet",
+        "Colonel Philippe Leroux",
+        "Colonel Dubreton"
+      ],
+      "f": "Sharpe earns Loup's blood feud after executing two of Loup's troopers caught committing atrocities against village women and children."
+    },
+    {
+      "s": "Sharpe's Battle · 1811",
+      "q": "Who is the seductive, ruthless Spanish double-agent posing as a partisan leader and Lord Kiely's mistress in Sharpe's Battle?",
+      "a": "Doña Juanita",
+      "d": [
+        "Doña Elvira",
+        "Marquesa de Casares",
+        "Helene Leroux"
+      ],
+      "f": "Doña Juanita manipulates Lord Kiely while secretly feeding intelligence directly to Marshal Masséna and Brigadier Loup."
+    },
+    {
+      "s": "Sharpe's Company · 1812",
+      "q": "Which horrific April 1812 night siege assault—whose blood-soaked breaches made Wellington weep at the sight of British dead—anchors Sharpe's Company?",
+      "a": "The Siege and Storming of Badajoz",
+      "d": [
+        "The Siege of Burgos",
+        "The Siege of San Sebastián",
+        "The Siege of Pamplona"
+      ],
+      "f": "Nearly 5,000 Allied soldiers fell storming the mined, blade-choked breaches of Badajoz on the night of 6 April 1812."
+    },
+    {
+      "s": "Sharpe's Company · 1812",
+      "q": "Why has Richard Sharpe been demoted back down to Lieutenant—losing his captaincy of the Light Company—at the start of Sharpe's Company?",
+      "a": "His unconfirmed battlefield promotion from Talavera is rejected by Horse Guards bureaucracy, and wealthy Captain Robert Rymer buys the Light Company over his head",
+      "d": [
+        "He was court-martialled for duelling Sir Henry Simmerson",
+        "He went absent without leave for six months to visit Teresa",
+        "He struck a Military Provost in Lisbon"
+      ],
+      "f": "Watching pompous, useless Captain Rymer buy command of his beloved Light Company forces Sharpe to volunteer for the suicidal Forlorn Hope at Badajoz to win a permanent captaincy."
+    },
+    {
+      "s": "Sharpe's Company · 1812",
+      "q": "Which loathsome nemesis from Sharpe's Tiger, Triumph, and Fortress resurfaces in the South Essex Regiment in Sharpe's Company—trying to murder Sharpe and rape Teresa in Badajoz?",
+      "a": "Sergeant Obadiah Hakeswill",
+      "d": [
+        "William Dodd",
+        "John Lavisser",
+        "Captain Jackidi"
+      ],
+      "f": "Hakeswill shows up in a draft of replacements from England, discovers Sharpe's baby daughter Antonia in Badajoz, and resumes their deadly feud."
+    },
+    {
+      "s": "Sharpe's Company · 1812",
+      "q": "Which gallant, music-loving South Essex captain—who deeply respects Sharpe—is cold-bloodedly shot in the back by Obadiah Hakeswill in the breaches of Badajoz?",
+      "a": "Captain Robert Knowles",
+      "d": [
+        "Captain Harry Price",
+        "Captain Peter d'Alembord",
+        "Captain Gideon Leroy"
+      ],
+      "f": "Hakeswill murders Captain Knowles amid the smoke of Badajoz—ironically creating the exact captain's vacancy that restores Sharpe to Captain of the Light Company."
+    },
+    {
+      "s": "Sharpe's Company · 1812",
+      "q": "At which earlier January 1812 frontier siege (opening Sharpe's Company) does Sharpe's old friend Colonel William Lawford lose an arm, ending his active command of the South Essex?",
+      "a": "The Storming of Ciudad Rodrigo",
+      "d": [
+        "The Siege of Almeida",
+        "The Raid on Almaraz",
+        "The Battle of El Bodón"
+      ],
+      "f": "Lawford loses his arm in the breach at Ciudad Rodrigo and returns to England, leaving Sharpe without his protective commanding officer."
+    },
+    {
+      "s": "Sharpe's Command · 2023 (Set May 1812)",
+      "q": "Which real-life May 1812 commando-style raid led by General Rowland 'Daddy' Hill against French pontoon bridges across the River Tagus is depicted in 2023's Sharpe's Command?",
+      "a": "The Raid / Battle of Almaraz (storming Forts Napoléon and Ragusa)",
+      "d": [
+        "The Destruction of the Bridge of Alcántara",
+        "The Crossing of the Bidassoa",
+        "The Capture of Retiro Palace in Madrid"
+      ],
+      "f": "Published in 2023, Sharpe's Command slots between Sharpe's Company (April 1812) and Sharpe's Sword (June–July 1812) as Hill's force severs Marmont's bridge over the Tagus."
+    },
+    {
+      "s": "Sharpe's Command · 2023 (Set May 1812)",
+      "q": "In Sharpe's Command, how does Teresa Moreno exact lethal vengeance on the corrupt, cowardly Spanish guerrilla impostor 'El Héroe' after he is found hiding in a bread oven?",
+      "a": "She goads him into a knife/sword duel, toys with him with non-fatal cuts, and stabs him fatally in the groin",
+      "d": [
+        "She locks him inside Fort Napoléon's powder magazine",
+        "She pushes him off the broken pontoon bridge into the Tagus",
+        "She hands him over to Patrick Harper's Nock gun"
+      ],
+      "f": "Teresa avenges the Spanish villagers betrayed by 'El Héroe' with clinical, terrifying blade craft."
+    },
+    {
+      "s": "Sharpe's Sword · 1812",
+      "q": "Which ruthless French Imperial Guard Chasseur/intelligence colonel—wielding a superb Klingenthal heavy blade—is sent by Napoleon to hunt down British master-spy 'El Mirador' in Sharpe's Sword?",
+      "a": "Colonel Philippe Leroux",
+      "d": [
+        "Colonel de l'Eclin",
+        "Brigadier Guy Loup",
+        "Major Pierre Ducos"
+      ],
+      "f": "Leroux murders prisoners without hesitation and matches Sharpe stroke-for-stroke with a French Klingenthal sword until their final duel at Salamanca."
+    },
+    {
+      "s": "Sharpe's Sword · 1812",
+      "q": "In Sharpe's Sword, who is secretly 'El Mirador'—Britain's most valuable spy network controller inside French-occupied Salamanca?",
+      "a": "Father Curtis (an Irish Catholic priest teaching at the Irish College in Salamanca)",
+      "d": [
+        "Lord Kiely",
+        "Marquesa Helene Leroux",
+        "Major Michael Hogan in disguise"
+      ],
+      "f": "Behind the quiet robes of the Irish College in Salamanca, Father Curtis runs Wellington's 'El Mirador' intelligence web—and saves Sharpe's life when Sharpe is gut-shot and given the Last Rites!"
+    },
+    {
+      "s": "Sharpe's Sword · 1812",
+      "q": "Which decisive July 1812 battle—where Wellington famously 'defeated 40,000 men in 40 minutes'—provides the thunderous climax of Sharpe's Sword?",
+      "a": "Battle of Salamanca (the Arapiles)",
+      "d": [
+        "Battle of Vitoria",
+        "Battle of Talavera",
+        "Battle of Orthez"
+      ],
+      "f": "During Le Marchant's devastating heavy cavalry charge at Salamanca, Sharpe corners Colonel Leroux and kills him after catching Leroux's blade in his wounded body/hand."
+    },
+    {
+      "s": "Sharpe's Sword · 1812",
+      "q": "Which eccentric, fiercely loyal one-eyed officer of the 60th Royal Americans—who removes his eyepatch, wooden teeth, and wig before combat to terrify the French—debuts in Sharpe's Sword?",
+      "a": "Captain William Frederickson ('Sweet William')",
+      "d": [
+        "Captain Peter d'Alembord",
+        "Captain Harry Price",
+        "Major Kearsey"
+      ],
+      "f": "Mutilated as a prisoner earlier in the war, 'Sweet William' Frederickson becomes Sharpe's closest officer friend from Salamanca through Waterloo."
+    },
+    {
+      "s": "Sharpe's Sword · 1812",
+      "q": "What deeply tragic personal loss strikes Wellington's headquarters in Sharpe's Sword right before the Salamanca campaign?",
+      "a": "Major Michael Hogan dies of malaria / fever, leaving Sharpe without his beloved Irish mentor",
+      "d": [
+        "Captain Jorge Vicente is killed by French lancers",
+        "Patrick Harper loses his left hand to grapeshot",
+        "Rifleman Daniel Hagman dies of typhus"
+      ],
+      "f": "Major Hogan dies of fever in the novel Sharpe's Sword (whereas on TV he lived longer or was replaced by Major Nairn/Ross after actor Brian Cox left)."
+    },
+    {
+      "s": "Sharpe's Skirmish · 1812",
+      "q": "In the short story Sharpe's Skirmish (August 1812), what seemingly sleepy riverside structure is Sharpe left guarding with discarded muskets before a surprise French raid strikes?",
+      "a": "An isolated Spanish fort/bridgehead on the River Tormes guarding wine and commissary musket crates",
+      "d": [
+        "A lighthouse off Cape Finisterre",
+        "A mountain monastery library in León",
+        "A silver mine in Asturias"
+      ],
+      "f": "Sharpe turns crates of spare Brown Bess muskets into a pre-loaded battery so his tiny detachment can pour continuous rapid fire into an attacking French battalion."
+    },
+    {
+      "s": "Sharpe's Enemy · Christmas 1812",
+      "q": "What multi-national band of renegades seizes the isolated Portuguese border village of Adrados at Christmas 1812 in Sharpe's Enemy?",
+      "a": "An army of British, French, Spanish, and German deserters led by Marshal Pot-au-Feu and Sergeant Obadiah Hakeswill",
+      "d": [
+        "Stranded Bavarian hussars waiting for Napoleon",
+        "American privateers shipwrecked off Oporto",
+        "Catalan smugglers working for El Católico"
+      ],
+      "f": "Based on real gangs of multi-national deserters who haunted the Spanish-Portuguese mountains, the renegades kidnap noblewomen for ransom at Christmas 1812."
+    },
+    {
+      "s": "Sharpe's Enemy · Christmas 1812",
+      "q": "Whose kidnapped wives do Major Richard Sharpe and French Colonel Philippe Dubreton team up under truce to rescue from the deserters at Adrados in Sharpe's Enemy?",
+      "a": "Lady Sarah Farthingdale (wife of inept Sir Augustus Farthingdale) and Helene Dubreton (Colonel Dubreton's wife)",
+      "d": [
+        "Jane Gibbons and Lucille Castineau",
+        "Lady Kiely and Countess Astrid",
+        "Josefina Lacosta and Doña Juanita"
+      ],
+      "f": "Honourable French Colonel Dubreton and Sharpe respect each other as soldiers while working against both the deserters and scheming French spymaster Major Pierre Ducos."
+    },
+    {
+      "s": "Sharpe's Enemy · Christmas 1812",
+      "q": "Which devastating personal tragedy shatters Richard Sharpe in Sharpe's Enemy—driving him to show zero mercy to Obadiah Hakeswill?",
+      "a": "Obadiah Hakeswill murders Sharpe's Spanish wife, Teresa Moreno",
+      "d": [
+        "Hakeswill burns Sharpe's daughter Antonia's orphanage",
+        "Hakeswill shoots Patrick Harper in the spine",
+        "Hakeswill blinds Captain William Frederickson"
+      ],
+      "f": "Heartbroken over Teresa's murder by Hakeswill, Sharpe captures Hakeswill and ensures he finally faces a British firing squad."
+    },
+    {
+      "s": "Sharpe's Enemy · Christmas 1812",
+      "q": "What defiant last words fail Obadiah Hakeswill when he is tied to the post before a firing squad at the end of Sharpe's Enemy?",
+      "a": "He screams that he cannot die because he survived hanging—until Sharpe orders the rifles aimed at his heart instead of his neck, killing him for good",
+      "d": [
+        "He begs Patrick Harper for a Catholic priest",
+        "He tries to bribe Major Ducos with stolen rubies",
+        "He swallows poison hidden inside his shako"
+      ],
+      "f": "After cheating tigers, elephants, and cobras in India, Obadiah Hakeswill finally meets seven Baker rifle balls at Adrados."
+    },
+    {
+      "s": "Sharpe's Enemy · Christmas 1812",
+      "q": "Which short-sighted, bespectacled French intelligence major—Napoleon's spymaster and Sharpe's arch-schemer for the rest of the war—makes his debut in Sharpe's Enemy?",
+      "a": "Major Pierre Ducos",
+      "d": [
+        "Colonel Leroux",
+        "General Calvet",
+        "Comte de Maquerre"
+      ],
+      "f": "Unlike honourable French combat officers like Dubreton or Calvet, Major Pierre Ducos fights with frame-ups, assassins, stolen gold, and political intrigue."
+    },
+    {
+      "s": "Sharpe's Honour · 1813",
+      "q": "How does French spymaster Major Pierre Ducos scheme to break the Anglo-Spanish alliance before the 1813 Vitoria campaign in Sharpe's Honour?",
+      "a": "He tricks Spanish Major Marques de Casares into duelling Sharpe, then murders the Marques and frames Sharpe for killing a Spanish grandee",
+      "d": [
+        "He forges letters claiming Wellington plans to crown himself King of Spain",
+        "He kidnaps the Archbishop of Toledo and leaves South Essex buttons behind",
+        "He poisons the wells outside Burgos"
+      ],
+      "f": "Convicted by a politically pressured court-martial to appease Spanish outrage, Sharpe is sentenced to hang—until Major Nairn secretly hangs another condemned criminal in Sharpe's place!"
+    },
+    {
+      "s": "Sharpe's Honour · 1813",
+      "q": "At which monumental June 1813 battle—where King Joseph Bonaparte's fleeing baggage train of priceless art and treasure was looted across the plain—does Sharpe clear his name in Sharpe's Honour?",
+      "a": "Battle of Vitoria",
+      "d": [
+        "Battle of Salamanca",
+        "Battle of Toulouse",
+        "Battle of Sorauren"
+      ],
+      "f": "Vitoria broke French rule in Spain; British and Allied soldiers famously looted millions in gold, paintings, and Marshal Jourdan's baton from Joseph Bonaparte's jammed wagons."
+    },
+    {
+      "s": "Sharpe's Honour · 1813",
+      "q": "Which ruthless Spanish Inquisitor—working alongside his partisan guerrilla brother 'El Matarife' (The Slaughterman)—is manipulated by Major Ducos in Sharpe's Honour?",
+      "a": "Father Hacha",
+      "d": [
+        "Father Curtis",
+        "Major Blas Vivar",
+        "Colonel El Católico"
+      ],
+      "f": "Inquisitor Father Hacha and his brutal brother El Matarife are manipulated into hunting Sharpe before learning Ducos framed him."
+    },
+    {
+      "s": "Sharpe's Regiment · 1813",
+      "q": "Why do Major Sharpe and Sergeant-Major Harper sail back to England in 1813 in Sharpe's Regiment?",
+      "a": "The South Essex is starving for replacements despite having a full 2nd Battalion on paper, and someone in Whitehall is secretly selling off its recruits",
+      "d": [
+        "Sharpe is summoned to Windsor Castle to be knighted by the Prince Regent",
+        "They are escorting 500 captured French Imperial Guardsmen to Dartmoor Prison",
+        "Sharpe has been appointed Chief Musketry Instructor at Hythe"
+      ],
+      "f": "When the 1st Battalion faces disbandment for lack of men, Sharpe goes home to find out why zero drafts are arriving from the 2nd Battalion."
+    },
+    {
+      "s": "Sharpe's Regiment · 1813",
+      "q": "How do Sharpe and Harper infiltrate the mysterious 2nd Battalion training depot in the Essex marshes in Sharpe's Regiment?",
+      "a": "They strip off their officer/NCO uniforms and enlist undercover as ordinary raw recruits ('Dickourke' / 'Private')",
+      "d": [
+        "They disguise themselves as Horse Guards medical inspectors",
+        "They pose as wealthy Dutch gin smugglers",
+        "They hide inside an ammunition barge moored off Foulness Island"
+      ],
+      "f": "Going undercover as raw recruits, they uncover a brutal 'crimping' and recruit-brokering racket run from Foulness Island by Colonel Girdwood and Lord Fenner!"
+    },
+    {
+      "s": "Sharpe's Regiment · 1813",
+      "q": "Who are the two high-ranking villains behind the illegal sale of trained South Essex recruits to other wealthy regimental colonels in Sharpe's Regiment?",
+      "a": "Sir Henry Simmerson and Secretary-at-War Lord Fenner (operating through Lt-Col Horace Girdwood)",
+      "d": [
+        "Lord Pumphrey and Sir Augustus Farthingdale",
+        "Colonel Bampfylde and Major Stokes",
+        "Lord William Hale and Captain Slingsby"
+      ],
+      "f": "Sharpe audaciously blackmails Lord Fenner (aided by Fenner's wife Lady Anne Camoynes!) and marches the entire 2nd Battalion—plus nervous Colonel Girdwood—back to Spain."
+    },
+    {
+      "s": "Sharpe's Regiment · 1813",
+      "q": "Who is Sir Henry Simmerson's young, sheltered ward in England whom Sharpe rescues from Simmerson's household and marries at the end of Sharpe's Regiment?",
+      "a": "Jane Gibbons",
+      "d": [
+        "Lucille Castineau",
+        "Lady Anne Camoynes",
+        "Sarah Fry"
+      ],
+      "f": "Enchanted by Jane Gibbons's beauty in England, Sharpe impulsively marries her—setting up his bitter heartbreak in Sharpe's Siege and Sharpe's Revenge."
+    },
+    {
+      "s": "Sharpe's Regiment · 1813",
+      "q": "What happens to cowardly Lt-Col Horace Girdwood when he finally experiences real French cannon fire at the Battle of the Nivelle near the end of Sharpe's Regiment?",
+      "a": "He freezes in sheer terror and suffers a complete mental breakdown, leaving Sharpe in command of the battalion",
+      "d": [
+        "He charges a French redoubt single-handedly and wins a medal",
+        "He defects across the river to Marshal Soult",
+        "He shoots himself in the foot inside his tent"
+      ],
+      "f": "Having mercilessly flogged and bullied recruits on Foulness Island, Girdwood goes catatonic the moment real French shells burst around him."
+    },
+    {
+      "s": "Sharpe's Storm · 2025 (Set Nov 1813)",
+      "q": "Which 2025 novel—the 24th full-length Sharpe book—follows Major Sharpe during Wellington's November 1813 winter push across the River Nive into southwestern France?",
+      "a": "Sharpe's Storm",
+      "d": [
+        "Sharpe's Command",
+        "Sharpe's Assassin",
+        "Sharpe's Siege"
+      ],
+      "f": "Published in late 2025, Sharpe's Storm bridges the chronological gap between Sharpe's Regiment and the short story 'Sharpe's Christmas'."
+    },
+    {
+      "s": "Sharpe's Storm · 2025 (Set Nov 1813)",
+      "q": "In Sharpe's Storm, which cowardly British battalion officer—based on a real historical officer cashiered after the Nive battles—tries to order a retreat before Sharpe countermands him and holds the line?",
+      "a": "Major/Colonel Peacock",
+      "d": [
+        "Captain Slingsby",
+        "Colonel Runciman",
+        "Sir Augustus Farthingdale"
+      ],
+      "f": "Cornwell notes in his historical afterword to Sharpe's Storm that Peacock was modelled on a real British officer cashiered in disgrace for cowardice during the 1813 invasion of France."
+    },
+    {
+      "s": "Sharpe's Storm · 2025 (Set Nov 1813)",
+      "q": "What sudden domestic shock hits Sharpe on the home front during Sharpe's Storm (November 1813)?",
+      "a": "His new wife Jane sails back to England without telling him or leaving a message",
+      "d": [
+        "Jane gives birth to twins in Lisbon",
+        "Sir Henry Simmerson burns down Sharpe's cottage in Dorset",
+        "Teresa's brother arrives demanding Sharpe's gold"
+      ],
+      "f": "Jane's abrupt departure by ship foreshadows her betrayal of Sharpe and embezzlement of his fortune back in London."
+    },
+    {
+      "s": "Sharpe's Storm · 2025 (Set Nov 1813)",
+      "q": "In Sharpe's Storm, how does Sharpe fool the French after his covert reconnaissance party is spotted near an enemy-held French farmhouse?",
+      "a": "He lets accompanying Spanish deserters loot the farmhouse and leaves Spanish dead behind while carrying out every British casualty, making it look like a Spanish bandit raid",
+      "d": [
+        "He dresses his Riflemen in captured Prussian uniforms",
+        "He sets loose fifty riderless French cavalry horses",
+        "He plants fake orders addressed to Marshal Bernadotte"
+      ],
+      "f": "Wellington commends Sharpe's ruse for masking British reconnaissance intentions along the Nive."
+    },
+    {
+      "s": "Sharpe's Christmas · Dec 1813",
+      "q": "In the short story 'Sharpe's Christmas' (December 1813), which old adversary from Sharpe's Tiger reappears holding a Pyrenean border fort—and is allowed by Sharpe to march home to France with the 75th's Eagle and garrison families?",
+      "a": "Colonel Jean Gudin",
+      "d": [
+        "General Jean-Baptiste Calvet",
+        "Colonel Michel Dubreton",
+        "Brigadier Guy Loup"
+      ],
+      "f": "In a rare moment of Christmas chivalry, Sharpe fends off Brigadier Picard's column and allows his old Seringapatam acquaintance Colonel Jean Gudin to escort the women, children, and Eagle safely out."
+    },
+    {
+      "s": "Sharpe's Siege · 1814",
+      "q": "In Sharpe's Siege (winter 1814), which arrogant, incompetent Royal Navy post-captain abandons Sharpe's small force ashore at the coastal fort of Teste de Buch near Bordeaux?",
+      "a": "Captain Horace Bampfylde",
+      "d": [
+        "Captain Joel Chase",
+        "Lord Thomas Cochrane",
+        "Captain Cornelius Killick"
+      ],
+      "f": "Despising army rankers and eager for easy prize glory, Captain Bampfylde sails HMS Vengeance away when General Calvet's French division counter-attacks."
+    },
+    {
+      "s": "Sharpe's Siege · 1814",
+      "q": "Which honourable, booming-voiced French infantry general—who carries spare boots on his saddle and treats war with bluff professionalism—commands the French forces besieging Sharpe at Teste de Buch?",
+      "a": "General Jean-Baptiste Calvet",
+      "d": [
+        "Brigadier Guy Loup",
+        "Marshal Soult",
+        "General Cambronne"
+      ],
+      "f": "General Calvet first battles Sharpe relentlessly at Teste de Buch in Sharpe's Siege, then teams up with Sharpe against Major Ducos in Sharpe's Revenge!"
+    },
+    {
+      "s": "Sharpe's Siege · 1814",
+      "q": "Which roguish American privateer captain—sailing the fast schooner Thuella / Amelie under French letters of marque during the War of 1812—helps rescue Sharpe in Sharpe's Siege?",
+      "a": "Captain Cornelius Killick",
+      "d": [
+        "Captain Gideon Leroy",
+        "Captain Joel Chase",
+        "Major Christopher"
+      ],
+      "f": "Even though Britain and the United States are at war in 1814, Marblehead privateer Cornelius Killick strikes a deal with Sharpe after Bampfylde betrays them both."
+    },
+    {
+      "s": "Sharpe's Siege · 1814",
+      "q": "Which detachment of disciplined sea-soldiers fights stoically alongside Sharpe's Riflemen inside the doomed salt-marsh fort of Teste de Buch in Sharpe's Siege?",
+      "a": "A company of Royal Marines (under Captain Palmer / Lieutenant)",
+      "d": [
+        "A troop of King's German Legion Hussars",
+        "A battery of Royal Horse Artillery",
+        "Highland pioneers of the 42nd"
+      ],
+      "f": "The Royal Marines stand fast with Sharpe, Frederickson, and Harper against General Calvet's overwhelming siege guns."
+    },
+    {
+      "s": "Sharpe's Revenge · 1814",
+      "q": "Which April 1814 battle—fought tragically days AFTER Napoleon had already abdicated in Paris because news hadn't arrived yet—opens Sharpe's Revenge?",
+      "a": "Battle of Toulouse",
+      "d": [
+        "Battle of Orthez",
+        "Battle of Bayonne",
+        "Battle of Arcis-sur-Aube"
+      ],
+      "f": "Thousands fell at Toulouse on 10 April 1814 before couriers arrived from Paris announcing Napoleon's abdication four days earlier."
+    },
+    {
+      "s": "Sharpe's Revenge · 1814",
+      "q": "For what audacious crime does Major Pierre Ducos frame Richard Sharpe at the end of the Peninsular War in Sharpe's Revenge?",
+      "a": "Stealing Napoleon's personal imperial treasury chest of gold and jewels",
+      "d": [
+        "Assassinating the Bourbon Mayor of Bordeaux",
+        "Selling captured British siege guns to American privateers",
+        "Forging the Duke of Wellington's signature on bank drafts"
+      ],
+      "f": "Facing ruin and court-martial, Sharpe and Harper break out of custody with Frederickson to hunt down Ducos across France and Italy."
+    },
+    {
+      "s": "Sharpe's Revenge · 1814",
+      "q": "How does Sharpe's unfaithful English wife Jane Gibbons betray him while he is fighting in France in Sharpe's Revenge?",
+      "a": "She steals Sharpe's entire £18,000 life savings in London and takes Sharpe's enemy Captain Horace Bampfylde as her lover",
+      "d": [
+        "She sells Sharpe's daughter Antonia to Spanish gypsies",
+        "She testifies at Horse Guards that Sharpe is a French spy",
+        "She burns Sharpe's commission papers and runs off with Lord Fenner"
+      ],
+      "f": "When Bampfylde challenges Sharpe to a pistol duel over Jane, Bampfylde misses in panic—and Sharpe humiliates him by shooting him non-fatally in the buttocks!"
+    },
+    {
+      "s": "Sharpe's Revenge · 1814",
+      "q": "How does Sharpe first meet French gentlewoman Lucille Castineau—who becomes his lifelong partner on her Normandy farm—in Sharpe's Revenge?",
+      "a": "Lucille shoots and nearly kills Sharpe with a heavy flintlock pistol at her Normandy château, mistaking him for the brigands who murdered her brother!",
+      "d": [
+        "Sharpe rescues her from a runaway carriage on the road to Calais",
+        "She is working as an opera singer in Toulouse",
+        "She hires Sharpe to teach fencing to her nephew"
+      ],
+      "f": "After realising Ducos's men murdered her brother Colonel Lassan, Lucille nurses the critically wounded Sharpe back to health—and steals Sweet William Frederickson's heart too, causing a painful rift between the two friends."
+    },
+    {
+      "s": "Sharpe's Revenge · 1814",
+      "q": "At what cliff-top Italian stronghold—and with whose unexpected help—does Sharpe finally capture and execute his arch-nemesis Major Pierre Ducos?",
+      "a": "At Ducos's fortified villa in Naples (Testa), fighting alongside French General Jean-Baptiste Calvet!",
+      "d": [
+        "In the catacombs of Rome, aided by Lord Pumphrey",
+        "Aboard a Venetian frigate, aided by Joel Chase",
+        "In an Alpine monastery pass, aided by Colonel Dubreton"
+      ],
+      "f": "Furious that Ducos stole the Emperor's treasure for himself instead of delivering it to Napoleon on Elba, General Calvet joins forces with Sharpe—and lets Sharpe execute Ducos by firing squad!"
+    },
+    {
+      "s": "Sharpe's Waterloo · 1815",
+      "q": "When Napoleon escapes from Elba in 1815 to begin the Hundred Days, in whose army does Lieutenant-Colonel Richard Sharpe initially hold a staff commission at the start of Sharpe's Waterloo?",
+      "a": "The Dutch-Belgian Army, serving on the staff of the young Prince of Orange (5th Belgian Light Dragoons)",
+      "d": [
+        "Field Marshal Blücher's Prussian Army",
+        "King Louis XVIII's Bourbon Royal Guard",
+        "The Hanoverian King's German Legion"
+      ],
+      "f": "Living peacefully with Lucille in Normandy when Napoleon returns, Sharpe rides north to Brussels and joins the 22-year-old Prince of Orange's staff as a Lieutenant-Colonel."
+    },
+    {
+      "s": "Sharpe's Waterloo · 1815",
+      "q": "Why does Sharpe clash furiously with his vain young commander, William, Prince of Orange ('Slender Billy'), during Quatre Bras and Waterloo?",
+      "a": "The inexperienced Prince repeatedly orders Allied infantry battalions out of square into line right in front of hidden French cavalry, getting whole units slaughtered",
+      "d": [
+        "The Prince refuses to allow British riflemen to carry sword-bayonets",
+        "The Prince tries to surrender La Haye Sainte before noon",
+        "The Prince orders all artillery sent back to Antwerp"
+      ],
+      "f": "Historically, the Prince of Orange ('Slender Billy') caused disastrous Allied casualties at Quatre Bras and Waterloo by ordering infantry into line while French cuirassiers lurked nearby—leading Sharpe to actually shoot the Prince wounding him in the shoulder!"
+    },
+    {
+      "s": "Sharpe's Waterloo · 1815",
+      "q": "Which beloved veteran Chosen Man—who marched with Sharpe all the way from Galicia in 1809—is killed in action at the Battle of Waterloo?",
+      "a": "Rifleman Daniel Hagman",
+      "d": [
+        "Patrick Harper",
+        "Rifleman Francis Cooper",
+        "Rifleman Harris"
+      ],
+      "f": "Old Cheshire poacher Dan Hagman's death on the ridge at Waterloo is one of the most poignant moments in the entire 24-book saga."
+    },
+    {
+      "s": "Sharpe's Waterloo · 1815",
+      "q": "Which fortified farmstead in the centre of Wellington's ridge—defended heroically by Major Baring's King's German Legion riflemen until their ammunition ran out—does Sharpe help defend in Sharpe's Waterloo?",
+      "a": "La Haye Sainte",
+      "d": [
+        "Hougoumont",
+        "Papelotte",
+        "Belle Alliance"
+      ],
+      "f": "Sharpe and Harper fight inside the blazing orchard and barn of La Haye Sainte until the KGL run completely out of rifle balls."
+    },
+    {
+      "s": "Sharpe's Waterloo · 1815",
+      "q": "At the climax of Waterloo on 18 June 1815, which elite French unit does Lieutenant-Colonel Sharpe lead his battered old regiment (the Prince of Wales's Own Volunteers / South Essex) forward to rout?",
+      "a": "Napoleon's Imperial Guard (Chasseurs/Grenadiers of the Middle/Old Guard)",
+      "d": [
+        "Polish Vistula Lancers",
+        "Kellermann's Heavy Carabiniers",
+        "D'Erlon's 1st Corps Pioneers"
+      ],
+      "f": "After Colonel Ford is killed and d'Alembord loses a leg, Wellington points to the regiment and tells Sharpe: 'That is your Battalion now! So take it forward!'"
+    },
+    {
+      "s": "Sharpe's Assassin · 2021 (Set July 1815)",
+      "q": "Immediately after Waterloo in Sharpe's Assassin (2021), why does the Duke of Wellington send newly confirmed Lt-Col Sharpe into defeated Paris?",
+      "a": "To rescue an abducted secret agent/art expert from a citadel and uncover a fanatical Bonapartist assassination cabal called 'La Fraternité'",
+      "d": [
+        "To escort King Louis XVIII's crown jewels from Ghent",
+        "To arrest Marshal Ney at the Swiss border",
+        "To blow up the bridges across the River Seine"
+      ],
+      "f": "Sharpe battles through French fortress dungeons and the subterranean tunnels of Paris to stop La Fraternité assassinating Allied leaders—saving Wellington twice before retiring on a Lt-Colonel's pension."
+    },
+    {
+      "s": "Sharpe's Ransom · Dec 1816",
+      "q": "In the peacetime short story 'Sharpe's Ransom' (Christmas 1816), what threat descends on Sharpe and Lucille's quiet Normandy farm?",
+      "a": "Vengeful French ex-soldiers led by Soupire take Lucille and baby Patrick-Henri hostage, demanding Napoleon's rumoured gold",
+      "d": [
+        "Jane Gibbons arrives with English bailiffs to seize Sharpe's horses",
+        "Corsican bandits kidnap Patrick Harper in Dublin",
+        "Sir Henry Simmerson's nephew challenges Sharpe to a Christmas duel"
+      ],
+      "f": "With unexpected holiday help arriving on his doorstep, Sharpe wipes out the hostage-takers to protect his Normandy family."
+    },
+    {
+      "s": "Sharpe's Devil · 1820–1821",
+      "q": "In the chronological finale Sharpe's Devil (1820–1821), which legendary, real-life Scottish naval hero commands the Chilean rebel fleet attacking Spanish forts at Valdivia?",
+      "a": "Lord Thomas Cochrane",
+      "d": [
+        "Captain Joel Chase",
+        "Admiral Sir Edward Pellew",
+        "Captain Frederick Marryat"
+      ],
+      "f": "Lord Thomas Cochrane—the real-life 'Sea Wolf' who inspired both Horatio Hornblower and Jack Aubrey—storms the Spanish fortresses of Valdivia alongside Sharpe and Harper!"
+    },
+    {
+      "s": "Sharpe's Devil · 1820–1821",
+      "q": "On which remote South Atlantic island do Richard Sharpe and Patrick Harper meet a dying, exiled Emperor Napoleon Bonaparte face-to-face during their voyage to Chile in Sharpe's Devil?",
+      "a": "Saint Helena",
+      "d": [
+        "Elba",
+        "Ascension Island",
+        "Falkland Islands"
+      ],
+      "f": "When their ship calls at St Helena in 1820, Napoleon charms his old battlefield foe Sharpe in person and gifts him a farewell souvenir."
+    },
+    {
+      "s": "Sharpe's Devil · 1820–1821",
+      "q": "Why do retired farmer Richard Sharpe and Dublin publican Patrick Harper come out of retirement in 1820 to sail all the way to South America in Sharpe's Devil?",
+      "a": "Sharpe's old friend Don Blas Vivar (now Captain-General of Chile) has mysteriously vanished, and his widow Dona Louisa hires Sharpe to find him",
+      "d": [
+        "The Duke of Wellington orders them to assassinate Simón Bolívar",
+        "Sharpe loses his Normandy farm in a French banking crash",
+        "Harper is fleeing British magistrates over an illegal whiskey still"
+      ],
+      "f": "Sharpe and a now cheerfully portly—but still immensely strong—publican Patrick Harper sail from France via St Helena to Valdivia and Rio de Janeiro in their final adventure."
+    },
+    {
+      "s": "The Riflemen · Patrick Harper",
+      "q": "In Bernard Cornwell's novels, what is Patrick Harper's middle name—and from which Ulster county does he hail?",
+      "a": "Patrick Augustine Harper (from County Donegal)",
+      "d": [
+        "Patrick Michael Harper (from County Cork)",
+        "Patrick Seamus Harper (from County Galway)",
+        "Patrick Liam Harper (from County Wicklow)"
+      ],
+      "f": "In the books his full name is Patrick Augustine Harper from Donegal (the TV series changed his middle name to Michael)."
+    },
+    {
+      "s": "The Riflemen · Patrick Harper",
+      "q": "What unexpected, gentle peacetime hobby does giant brawler Sergeant Patrick Harper passionately pursue throughout the novels?",
+      "a": "Birdwatching (and keeping tame/caged songbirds)",
+      "d": [
+        "Watercolour landscape painting",
+        "Pressing wild mountain orchids",
+        "Carving ivory chess pieces"
+      ],
+      "f": "Despite wielding a seven-barrelled Nock gun in battle, Harper has an encyclopaedic love of birds and songbirds."
+    },
+    {
+      "s": "The Riflemen · Rifleman Harris",
+      "q": "Which real-life historical Rifleman's famous memoirs (*Recollections of Rifleman Harris*) inspired Cornwell to include an educated, book-loving Rifleman Harris in Sharpe's squad?",
+      "a": "Benjamin Harris of the 95th Rifles",
+      "d": [
+        "Edward Costello of the 95th Rifles",
+        "John Kincaid of the 95th Rifles",
+        "William Surtees of the 95th Rifles"
+      ],
+      "f": "Cornwell borrowed the surname of real 95th memoirist Benjamin Harris to create Sharpe's scholarly, Voltaire-quoting Rifleman Harris."
+    },
+    {
+      "s": "The Riflemen · Francis Cooper",
+      "q": "What shady pre-army London trade makes Rifleman Francis Cooper invaluable to Sharpe whenever a locked chest or cellar door stands in their way?",
+      "a": "Master locksmith, pickpocket, and former London housebreaker",
+      "d": [
+        "apothecary's apprentice in Cheapside",
+        "Forger of Bank of England notes",
+        "Watchmaker in Clerkenwell"
+      ],
+      "f": "Former London thief Francis Cooper can pick almost any padlock in Europe within seconds."
+    },
+    {
+      "s": "The Riflemen · Isaiah Tongue",
+      "q": "Which pious, Bible-quoting former schoolmaster serves among Sharpe's original Galicia Riflemen from Sharpe's Rifles until his death in Sharpe's Gold?",
+      "a": "Rifleman Isaiah Tongue",
+      "d": [
+        "Rifleman Daniel Hagman",
+        "Rifleman Christopher Cresacre",
+        "Rifleman Jebediah Horrell"
+      ],
+      "f": "Learned and deeply religious (until drinking), Isaiah Tongue marches with Sharpe from Corunna to the Almeida campaign."
+    },
+    {
+      "s": "The Riflemen · Ben Perkins",
+      "q": "Who is the youngest red-haired Rifleman in Sharpe's original 1809 Galicia detachment—barely a teenager when he survives the retreat to Corunna?",
+      "a": "Rifleman Ben Perkins",
+      "d": [
+        "Rifleman Ned Tarrant",
+        "Rifleman Sean Donnelly",
+        "Rifleman Fergus Slattery"
+      ],
+      "f": "Note: While young Perkins dies early in the TV episode of Sharpe's Battle, in Cornwell's novels Ben Perkins survives all the way through Sharpe's Christmas (late 1813)!"
+    },
+    {
+      "s": "The Riflemen · Matthew Dodd",
+      "q": "Which dependable, unflappable 95th Rifles Corporal serves as Sharpe's senior NCO alongside Harper from Galicia (1809) until going missing in action during Sharpe's Escape (1810)?",
+      "a": "Corporal Matthew Dodd",
+      "d": [
+        "Corporal Fergus Slattery",
+        "Corporal Davies",
+        "Corporal Jackson"
+      ],
+      "f": "Steady Corporal Matthew Dodd is separated from Sharpe during the chaotic 1810 retreat to Torres Vedras."
+    },
+    {
+      "s": "South Essex · Peter d'Alembord",
+      "q": "Which genial, wine-connoisseur South Essex officer—descended from French Huguenots and nicknamed 'Dally'—rises from Captain to Major beside Sharpe before losing a leg at Waterloo?",
+      "a": "Peter d'Alembord",
+      "d": [
+        "Harry Price",
+        "Robert Knowles",
+        "Jack Bullen"
+      ],
+      "f": "Elegant, unflappable Peter d'Alembord stays loyal to Sharpe through thick and thin, surviving the loss of his leg at Waterloo."
+    },
+    {
+      "s": "South Essex · Harry Price",
+      "q": "Which veteran, dependable South Essex Captain (later Major) serves alongside Sharpe from Talavera right through to Waterloo?",
+      "a": "Harry Price",
+      "d": [
+        "Cornelius Slingsby",
+        "Robert Rymer",
+        "Michael Trumper-Jones"
+      ],
+      "f": "Solid, unpretentious Harry Price is one of the backbone company commanders of the South Essex."
+    },
+    {
+      "s": "South Essex · Ensign Curse",
+      "q": "Why did superstitious subalterns in the South Essex say 'Mister Sharpe is fatal for Ensigns'?",
+      "a": "Because young 16-to-18-year-old Ensigns posted to Sharpe's Light Company (like Denny, Iliffe, McDonald, and Nicholls) were killed in battle at a terrifying rate",
+      "d": [
+        "Because Sharpe challenged every new Ensign to a sword duel",
+        "Because Sharpe forced Ensigns to pay all his mess wine bills",
+        "Because Sharpe transferred every Ensign to the West Indies"
+      ],
+      "f": "As skirmishers at the sharp end of every battle and breach, Light Company ensigns suffered heartbreakingly short lifespans."
+    },
+    {
+      "s": "South Essex · Regimental Facings",
+      "q": "What colour were the distinctive coat lapels and cuffs ('facings') worn on the red coats of the South Essex Regiment—and what new title does the regiment earn in Sharpe's Regiment?",
+      "a": "Yellow facings — and it is renamed 'The Prince of Wales's Own Volunteers' after the Prince Regent inspects them",
+      "d": [
+        "Buff facings — renamed 'The Duke of York's Fusiliers'",
+        "Blue facings — renamed 'The King's Royal Essex'",
+        "Green facings — renamed 'The Queen's Own Light Infantry'"
+      ],
+      "f": "Cornwell cleverly had the Prince Regent rename the South Essex to 'The Prince of Wales's Own Volunteers' in Sharpe's Regiment (1886)—which later inspired the TV series' permanent regimental name!"
+    },
+    {
+      "s": "South Essex · Bartholomew Girdwood",
+      "q": "In Sharpe's Regiment, what is Lt-Col Girdwood's actual first name in the novel (where he runs the brutal Foulness Island depot)?",
+      "a": "Bartholomew Girdwood",
+      "d": [
+        "Horace Girdwood",
+        "Peregrine Girdwood",
+        "Algernon Girdwood"
+      ],
+      "f": "Lt-Col Bartholomew Girdwood drills recruits mercilessly on Foulness Island yet collapses mentally under his first real French artillery barrage at the Nivelle."
+    },
+    {
+      "s": "South Essex · Joseph Ford",
+      "q": "Which incompetent, glory-hunting Lieutenant-Colonel commands the Prince of Wales's Own Volunteers at Waterloo—until French cannon fire kills him right before Sharpe takes over?",
+      "a": "Lt-Col Joseph Ford",
+      "d": [
+        "Lt-Col Bartholomew Girdwood",
+        "Lt-Col Sir Henry Simmerson",
+        "Lt-Col Horace Bampfylde"
+      ],
+      "f": "Colonel Joseph Ford ignores Sharpe's warnings at Waterloo until his death opens the command for Wellington to hand the battalion to Sharpe."
+    },
+    {
+      "s": "Sharpe's Career · Rank Ladder",
+      "q": "Which exact sequence traces Richard Sharpe's rise through every military rank from 1793 to 1815 in the novels?",
+      "a": "Private → Sergeant → Ensign → Lieutenant → Captain → Major → Lieutenant-Colonel",
+      "d": [
+        "Private → Corporal → Sergeant-Major → Captain → Colonel → Brigadier",
+        "Rifleman → Chosen Man → Lieutenant → Major → General",
+        "Ensign → Captain → Brevet Colonel → Field Marshal"
+      ],
+      "f": "Sharpe climbs literally every single rung from Private in the 33rd Foot to confirmed Lieutenant-Colonel after Waterloo—skipping Corporal when promoted straight to Sergeant at Seringapatam."
+    },
+    {
+      "s": "Sharpe's Family · Patrick-Henri",
+      "q": "After which two best friends does Richard Sharpe name his son Patrick-Henri Lassan, born to Lucille Castineau in Normandy?",
+      "a": "Patrick Harper and Lucille's late brother Henri Lassan (or Henry)",
+      "d": [
+        "Major Michael Hogan and Sir Henry Simmerson",
+        "Patrick Harper and Envoy Henry Wellesley",
+        "General Patrick Ross and King Henry V"
+      ],
+      "f": "Patrick-Henri honours Sharpe's brother-in-arms Patrick Harper and Lucille's fallen dragoon brother Henri."
+    },
+    {
+      "s": "Sharpe's Loves · Lady Anne Camoynes",
+      "q": "Which witty, politically powerful English noblewoman—wife of corrupt Secretary-at-War Lord Fenner—has a cheerful affair with Sharpe in Sharpe's Regiment and helps him topple her husband's racket?",
+      "a": "Lady Anne Camoynes",
+      "d": [
+        "Lady Sarah Farthingdale",
+        "Lady Kiely",
+        "Lady Grace Hale"
+      ],
+      "f": "Fearless and sharp-tongued, Lady Anne Camoynes delights in helping Sharpe blackmail her pompous husband Lord Fenner."
+    },
+    {
+      "s": "Sharpe's Loves · Helene",
+      "q": "Which captivating woman—whom Sharpe rescues from Vitoria after previously meeting her at Adrados—sparks a brief infatuation in Sharpe's Honour?",
+      "a": "Helene Dubreton (wife of French Colonel Michel Dubreton)",
+      "d": [
+        "Lucille Castineau",
+        "Caterina Blazquez",
+        "Sarah Fry"
+      ],
+      "f": "Helene Dubreton plays dangerous spy games between Ducos and Sharpe during the Vitoria campaign."
+    },
+    {
+      "s": "Historical Figures · Wellington",
+      "q": "What affectionate nickname did British redcoats give Arthur Wellesley, Duke of Wellington—referring to his prominent hooked profile and crisp manner?",
+      "a": "'Nosey' (or 'Old Nosey' / 'The Peer')",
+      "d": [
+        "'Daddy'",
+        "'Black Bob'",
+        "'Uncle Arthur'"
+      ],
+      "f": "To his soldiers he was 'Nosey' or 'The Beau'; General Rowland Hill was 'Daddy Hill', and Light Division commander Robert Craufurd was 'Black Bob'."
+    },
+    {
+      "s": "Historical Figures · Black Bob",
+      "q": "Which fiery, strict real-life commander of the elite Light Division (95th Rifles, 43rd, and 52nd Foot) was nicknamed 'Black Bob' and fatally wounded storming Ciudad Rodrigo in January 1812?",
+      "a": "Major-General Robert Craufurd",
+      "d": [
+        "Major-General Thomas Picton",
+        "Major-General Rowland Hill",
+        "Major-General Sir John Moore"
+      ],
+      "f": "Volatile yet brilliant, 'Black Bob' Craufurd forged the Light Division into the finest skirmishing and marching force in Europe."
+    },
+    {
+      "s": "Historical Figures · Thomas Picton",
+      "q": "Which foul-mouthed, courageous Welsh division commander famously fought at Badajoz, Vitoria, Quatre Bras, and Waterloo wearing a civilian top hat and frock coat?",
+      "a": "Lieutenant-General Sir Thomas Picton",
+      "d": [
+        "General Sir David Baird",
+        "General Sir Thomas Graham",
+        "Marshal William Beresford"
+      ],
+      "f": "Killed leading his division's counter-attack at Waterloo, Sir Thomas Picton went into battle in a civilian beaver top hat and umbrella."
+    },
+    {
+      "s": "Historical Figures · Banastre Tarleton",
+      "q": "In Sharpe's Eagle, which infamous real-life former American Revolutionary War cavalry commander is named as Sir Henry Simmerson's influential cousin at Horse Guards?",
+      "a": "General Sir Banastre Tarleton",
+      "d": [
+        "General Lord Cornwallis",
+        "General Sir William Howe",
+        "General John Burgoyne"
+      ],
+      "f": "Cornwell links fictional coward Simmerson to real-life cavalryman-turned-MP Banastre Tarleton in London politics."
+    },
+    {
+      "s": "Historical Figures · Colquhoun Grant",
+      "q": "Which legendary real-life Scottish 'exploring officer' (intelligence scout)—who rode behind French lines in full red coat refusing to spy out of uniform—appears alongside Hogan's scouts?",
+      "a": "Major Colquhoun Grant",
+      "d": [
+        "Major Michael Hogan",
+        "Colonel Hector McCandless",
+        "Captain George Scovell"
+      ],
+      "f": "Wellington's real-life chief field scout Colquhoun Grant rode openly in scarlet uniform so he could claim POW status if caught—and famously escaped Paris itself!"
+    },
+    {
+      "s": "Historical Battles · Talavera Grass Fire",
+      "q": "What grim, real-life battlefield horror occurred in the parched valley between the armies during the Battle of Talavera (July 1809) in Sharpe's Eagle?",
+      "a": "Smouldering musket wadding ignited the dry summer grass, burning scores of helpless wounded soldiers alive between the lines",
+      "d": [
+        "A flash flood swept twenty cannon down the Tagus",
+        "A solar eclipse plunged the battlefield into darkness at noon",
+        "Locust swarms blinded the Spanish cavalry horses"
+      ],
+      "f": "Cornwell depicts the horrific Talavera grass fire directly from eyewitness British letters of July 1809."
+    },
+    {
+      "s": "Historical Battles · Valdelacasa",
+      "q": "Alongside the South Essex in Sharpe's Eagle, which proud Spanish regiment in white Bourbon-style uniforms is ridden down by French dragoons at the bridge of Valdelacasa, losing its colours too?",
+      "a": "The Regimiento de Santa Maria",
+      "d": [
+        "The Royal Irish Company",
+        "The Princessa Hussars",
+        "The Regiment of Toledo"
+      ],
+      "f": "Simmerson's reckless march across the bridge gets both the South Essex and the Spanish Regimiento de Santa Maria shattered by French cavalry."
+    },
+    {
+      "s": "Historical Battles · Assaye Crossing",
+      "q": "In Sharpe's Triumph, how did Major-General Arthur Wellesley deduce the location of a hidden, unmapped river ford across the Kaitna at Assaye despite guides claiming none existed?",
+      "a": "He spotted two villages facing each other directly on opposite banks—reasoning locals wouldn't build twin villages without a ford between them",
+      "d": [
+        "Sergeant Sharpe dived underwater to measure the silt depth",
+        "A captured Maratha elephant walked across chest-deep",
+        "Smoke signals from Colonel Stevenson marked the shallows"
+      ],
+      "f": "One of military history's sharpest deductions: Wellesley gambled his entire army on two facing river villages marking a submerged stone ford (Peepulgaon and Waroor)—and was right!"
+    },
+    {
+      "s": "Historical Battles · Badajoz Chevaux-de-Frise",
+      "q": "At the nightmare storming of the Great Breach at Badajoz in Sharpe's Company, what lethal obstacle did French Governor Philippon chain across the top of the rubble to impale British stormers?",
+      "a": "A massive wooden beam studded with razor-sharp sword blades (chevaux-de-frise) backed by buried explosive shells",
+      "d": [
+        "Boiling vats of pitch poured from iron cauldrons",
+        "Electrified copper wires attached to galvanic batteries",
+        "Floodgates releasing the Guadiana River through the breach"
+      ],
+      "f": "French engineers wedged heavy timber beams bristling with ground-down cavalry sabre blades across the crest of the breach while rolling lit powder barrels down onto packed redcoats."
+    },
+    {
+      "s": "Historical Battles · Salamanca 40 Minutes",
+      "q": "At the Battle of Salamanca (Sharpe's Sword, July 1812), what fatal mistake by French Marshal Marmont prompted Wellington to smash his riding crop down and launch his army?",
+      "a": "Marmont over-extended his left wing marching west, opening a mile-wide gap between his divisions right in front of Wellington's hidden troops",
+      "d": [
+        "Marmont ordered his artillery to unlimber inside a dry riverbed",
+        "Marmont sent all his cavalry ten miles away to forage",
+        "Marmont mistook dust from sheep flocks for King Joseph's army"
+      ],
+      "f": "Spotting Thomières's French division stringing out alone through his telescope, Wellington exclaimed 'By God, that will do!' and shattered Marmont's army."
+    },
+    {
+      "s": "Historical Battles · Almaraz Forts",
+      "q": "In Sharpe's Command (May 1812), what were the names of the two French bridgehead forts guarding opposite banks of the Tagus boat-bridge at Almaraz?",
+      "a": "Fort Napoléon and Fort Ragusa (plus the tower of Miravete)",
+      "d": [
+        "Fort Austerlitz and Fort Marengo",
+        "Fort Soult and Fort Masséna",
+        "Fort St Elmo and Fort Concepcion"
+      ],
+      "f": "General Hill's troops carried scaling ladders down mountain goat tracks by night to storm Fort Napoléon with cold steel."
+    },
+    {
+      "s": "Historical Battles · Copenhagen Rockets",
+      "q": "In Sharpe's Prey (1807), what controversial British siege weapon set much of Copenhagen ablaze during the night bombardment?",
+      "a": "Thousands of Congreve incendiary rockets fired into the city",
+      "d": [
+        "Steam-powered mortar barges",
+        "Hot-air balloon firebombs",
+        "Submarine clockwork mines"
+      ],
+      "f": "Over 300–400 buildings, including Copenhagen's cathedral spire, burned under Britain's massive Congreve rocket barrage, forcing the surrender of the Danish fleet."
+    },
+    {
+      "s": "Historical Battles · Valdivia 1820",
+      "q": "In Sharpe's Devil (1820), why was Lord Thomas Cochrane's real-life capture of the Spanish fortress system at Valdivia in Chile considered virtually impossible?",
+      "a": "Cochrane stormed nine interlocking stone coastal fortresses mounting 100+ cannon with barely 300 men landing in rowboats at night",
+      "d": [
+        "Cochrane sailed an ironclad steamship over a waterfall",
+        "Valdivia sat at 12,000 feet altitude in the Andes",
+        "The Spanish outnumbered him with fifty three-decker warships"
+      ],
+      "f": "Even Napoleon admired Cochrane ('Le Loup des Mers' — The Sea Wolf); taking Valdivia with ~310 men remains one of the most audacious amphibious raids ever pulled off."
+    },
+    {
+      "s": "Villains · Obadiah Hakeswill's Catchphrase",
+      "q": "What hypocritical, pious phrase does twitching murderer Sergeant Obadiah Hakeswill constantly mutter whenever justifying his crimes?",
+      "a": "'Says so in the Scriptures!'",
+      "d": [
+        "'God save the King and Horse Guards!'",
+        "'Cleanliness is next to godliness!'",
+        "'As the Duke himself commanded!'"
+      ],
+      "f": "Paired with 'Mother, dear Mother!' addressed to the locket hidden inside his shako, 'Says so in the Scriptures!' is Hakeswill's chilling calling card."
+    },
+    {
+      "s": "Villains · Sweet William's Trophies",
+      "q": "Why does one-eyed Captain William Frederickson ('Sweet William') deliberately take OUT his false wooden teeth, take OFF his wig, and remove his eyepatch right before leading his 60th Rifles into combat?",
+      "a": "To look like a terrifying, skull-faced demon at close quarters (and so he doesn't lose expensive false teeth in a melee!)",
+      "d": [
+        "Because French gunpowder smoke dissolves horsehair glue",
+        "On strict medical orders from the regimental surgeon",
+        "To disguise himself as a Spanish beggar"
+      ],
+      "f": "Bald, one-eyed, toothless, and screaming a war-cry with sabre drawn, Sweet William petrifies French skirmishers."
+    },
+    {
+      "s": "Villains · Major Ducos's End",
+      "q": "How does French General Jean-Baptiste Calvet scatter Neapolitan soldiers trying to rescue Major Ducos at the climax of Sharpe's Revenge?",
+      "a": "Loading bags of Napoleon's stolen gold coins straight into cannon/blunderbuss charges or flinging gold coins into the street so the Neapolitan troops scramble for loot instead of fighting!",
+      "d": [
+        "Firing live Congreve rockets off the villa roof",
+        "Threatening to blow up Mount Vesuvius",
+        "Releasing cages of wild bulls into the courtyard"
+      ],
+      "f": "Firing/scattering gold coins turns the advancing Neapolitan soldiers into a cheering mob scrambling in the dust, leaving Ducos alone to face Sharpe's firing squad!"
+    },
+    {
+      "s": "Deep Cut · Cornwell Cameo",
+      "q": "In which non-Sharpe Napoleonic history book by Bernard Cornwell (*Waterloo: The History of Four Days, Three Armies and Three Battles*) does Cornwell playfully sneak in a tiny cameo footnote/mention—or how did Cornwell connect Sharpe to his American Civil War Starbuck Chronicles?",
+      "a": "Captain William Frederickson's French-born/American son (or Richard Sharpe's son Patrick-Henri Lassan!) appears as a French cavalry observer in Cornwell's *Starbuck Chronicles*!",
+      "d": [
+        "Patrick Harper's grandson commands the 20th Maine at Gettysburg",
+        "Sir Henry Simmerson becomes Mayor of Boston",
+        "Sharpe himself fights at Bull Run aged 84"
+      ],
+      "f": "Easter-egg legend: Major Patrick-Henri Lassan—explicitly Richard Sharpe and Lucille's son, carrying his father's 1796 Heavy Cavalry sword!—rides into Bernard Cornwell's *The Starbuck Chronicles* during the American Civil War!"
+    },
+    {
+      "s": "Deep Cut · Starbuck Crossover",
+      "q": "Which prized heirloom weapon does Major Patrick-Henri Lassan (Richard Sharpe's son) carry as a French military observer in Virginia during Cornwell's 1860s *Starbuck Chronicles*?",
+      "a": "His father Richard Sharpe's scarred 1796 Pattern Heavy Cavalry Sword",
+      "d": [
+        "Patrick Harper's seven-barrelled Nock volley gun",
+        "Colonel Leroux's Klingenthal rapier",
+        "Tippoo Sultan's jewelled tiger-hilt tulwar"
+      ],
+      "f": "In *Copperhead* / *The Bloody Ground*, Major Lassan proudly wields his English father's battered 1796 Heavy Cavalry sword—confirming Sharpe lived a long, happy life in Normandy!"
+    },
+    {
+      "s": "Chronology · Publication Gap",
+      "q": "How many years elapsed between Bernard Cornwell publishing *Sharpe's Fury* (2006) and returning to write *Sharpe's Assassin* (2021)?",
+      "a": "15 years",
+      "d": [
+        "5 years",
+        "22 years",
+        "9 years"
+      ],
+      "f": "During that 15-year gap (2006–2021), Cornwell completed his 13-book *Saxon Stories / The Last Kingdom* (Uhtred of Bebbanburg) saga before returning to Sharpe!"
+    },
+    {
+      "s": "Deep Cut · Sharpe's Birth Year",
+      "q": "Based on Sharpe being ~22 at Seringapatam (1799) and fighting at Boxtel (1794), in approximately what year was Richard Sharpe born?",
+      "a": "1777",
+      "d": [
+        "1769 (same year as Wellington and Napoleon)",
+        "1785",
+        "1790"
+      ],
+      "f": "Born around June 1777 in London, Sharpe is eight years younger than both Arthur Wellesley and Napoleon Bonaparte (both born in 1769)."
+    },
+    {
+      "s": "Deep Cut · 60th Rifles",
+      "q": "What was the official regimental title of Captain William Frederickson's green-jacketed rifle corps—which actually wore green jackets in the British Army BEFORE the 95th Rifles was even formed?",
+      "a": "The 5th Battalion, 60th (Royal American) Regiment of Foot",
+      "d": [
+        "The 1st King's Own Staffordshire Rifles",
+        "The 99th Prince Regent's Sharpshooters",
+        "The 33rd West Riding Skirmishers"
+      ],
+      "f": "Raised originally in North America in 1755, the 5/60th Royal Americans (largely German and foreign riflemen) wore green coats with red cuffs and fought across almost every Peninsular battle."
+    },
+    {
+      "s": "Deep Cut · Almeida's Real Commander",
+      "q": "In Sharpe's Gold (1810), who was the real-life British Brigadier commanding the Portuguese garrison of Almeida when its main gunpowder magazine exploded?",
+      "a": "Brigadier William Cox",
+      "d": [
+        "Brigadier Robert Craufurd",
+        "Brigadier Rowland Hill",
+        "Brigadier Thomas Picton"
+      ],
+      "f": "Brigadier William Cox was forced to surrender the smoking crater of Almeida the morning after 150,000 lbs of gunpowder vaporised the castle and town centre."
+    },
+    {
+      "s": "Deep Cut · Waterloo's Real Battalion",
+      "q": "At the real Battle of Waterloo, which British regiment's repulse of Napoleon's Imperial Guard inspired Sharpe's climactic charge—prompting Cornwell to apologise in his Historical Note for borrowing their glory?",
+      "a": "The 1st Foot Guards (later renamed the Grenadier Guards) and Colborne's 52nd Light Infantry",
+      "d": [
+        "The 33rd Foot alone",
+        "The 88th Connaught Rangers",
+        "The Royal Scots Greys"
+      ],
+      "f": "In his frank Historical Note to *Sharpe's Waterloo*, Cornwell notes how Maitland's Guards and Sir John Colborne's 52nd Light Infantry wheeling into the Imperial Guard's flank broke Napoleon's last gamble."
+    },
+    {
+      "s": "Sharpe's Tiger · 1799",
+      "q": "Which fiery Scottish Major-General—who had personally endured nearly four years chained in Seringapatam's dungeons in the 1780s—commands the 1799 storming assault in Sharpe's Tiger?",
+      "a": "Major-General David Baird",
+      "d": [
+        "Major-General George Harris",
+        "Major-General Robert Craufurd",
+        "Major-General Rowland Hill"
+      ],
+      "f": "General David Baird volunteered to lead the storming of Seringapatam to avenge his own years of imprisonment there."
+    },
+    {
+      "s": "Sharpe's Tiger · 1799",
+      "q": "What execution spectacle does Tippoo Sultan stage in his palace courtyard to test Sharpe and Lawford's nerve in Sharpe's Tiger?",
+      "a": "Unleashing a captive tiger to maul Colonel McCandless unless Sharpe shoots the prisoner first",
+      "d": [
+        "Rolling boulders down the palace steps onto bound sepoys",
+        "Forcing prisoners to walk across glowing charcoal",
+        "Setting war elephants loose inside a bamboo arena"
+      ],
+      "f": "Colonel Gudin secretly loads Sharpe's musket without a ball to test whether Sharpe will pull the trigger on a British officer."
+    },
+    {
+      "s": "Sharpe's Triumph · 1803",
+      "q": "At the start of Sharpe's Triumph, which trusted Scottish intelligence mentor of Sharpe is badly wounded when traitor William Dodd massacres the garrison of a small Company fort?",
+      "a": "Colonel Hector McCandless",
+      "d": [
+        "Major Michael Hogan",
+        "Colonel William Lawford",
+        "Lieutenant Colin Campbell"
+      ],
+      "f": "Dodd leaves Colonel McCandless for dead, sparking Sergeant Sharpe's relentless pursuit across the Deccan."
+    },
+    {
+      "s": "Sharpe's Triumph · 1803",
+      "q": "Which British light cavalry regiment charges heroically alongside the 74th and 78th Highlanders at Assaye—losing its commanding officer Colonel Maxwell at the moment of victory?",
+      "a": "19th Light Dragoons",
+      "d": [
+        "11th Hussars",
+        "2nd Life Guards",
+        "16th Queen's Lancers"
+      ],
+      "f": "Lt-Col Patrick Maxwell led the 19th Light Dragoons and Madras Native Cavalry into Scindia's guns at Assaye."
+    },
+    {
+      "s": "Sharpe's Fortress · 1803",
+      "q": "Who is the Maratha fortress commander defending the twin strongholds of Gawilghur to the death against Wellesley in Sharpe's Fortress?",
+      "a": "Beni Singh",
+      "d": [
+        "Tippoo Sultan",
+        "Daulat Rao Scindia",
+        "Nana Sahib"
+      ],
+      "f": "Rajput killadar Beni Singh fought bravely to the last gate of Gawilghur in December 1803 while traitor William Dodd fought alongside him."
+    },
+    {
+      "s": "Sharpe's Trafalgar · 1805",
+      "q": "Which legendary Royal Navy flagship flies Admiral Lord Nelson's famous signal 'England expects that every man will do his duty' ahead of HMS Pucelle at Trafalgar?",
+      "a": "HMS Victory",
+      "d": [
+        "HMS Royal Sovereign",
+        "HMS Bellerophon",
+        "HMS Leviathan"
+      ],
+      "f": "Captain Joel Chase steers HMS Pucelle into the storm of fire behind Nelson's weather column led by HMS Victory."
+    },
+    {
+      "s": "Sharpe's Prey · 1807",
+      "q": "Which real-life young Major-General commands the British Reserve land division outside Copenhagen (including Sharpe's 95th Rifles) in 1807 before sailing to Portugal the following year?",
+      "a": "Sir Arthur Wellesley",
+      "d": [
+        "Sir John Moore",
+        "Sir Thomas Picton",
+        "Lord Uxbridge"
+      ],
+      "f": "Wellesley defeated the Danish militia at the Battle of Køge ('the Wooden Shoe Battle') during the 1807 Copenhagen expedition."
+    },
+    {
+      "s": "Sharpe's Rifles · 1809",
+      "q": "Which beloved British army commander dies heroically after defeating Marshal Soult at the Battle of Corunna in January 1809, while Sharpe's cut-off detachment fights inland in Galicia?",
+      "a": "Lieutenant-General Sir John Moore",
+      "d": [
+        "General Sir Ralph Abercromby",
+        "General Sir Hew Dalrymple",
+        "General Sir Harry Burrard"
+      ],
+      "f": "Sir John Moore had personally championed light-infantry and rifle training at Shorncliffe Camp, forging the tactics of the 95th Rifles."
+    },
+    {
+      "s": "Sharpe's Havoc · 1809",
+      "q": "During Marshal Soult's panicked retreat out of Oporto in May 1809, what terrible civilian disaster had occurred weeks earlier when Oporto fell to the French?",
+      "a": "The Ponte das Barcas (Bridge of Boats) across the Douro collapsed under thousands of fleeing civilians and French cavalry fire, drowning thousands",
+      "d": [
+        "An earthquake levelled the Oporto cathedral",
+        "A wine-warehouse explosion burned the entire river fleet",
+        "A tidal wave swept up the Douro estuary"
+      ],
+      "f": "Thousands of Portuguese civilians drowned when the pontoon boat-bridge gave way under the crush fleeing French troops."
+    },
+    {
+      "s": "Sharpe's Eagle · 1809",
+      "q": "Who is the ageing, stubbornly uncooperative Spanish commander-in-chief alongside Sir Arthur Wellesley during the frustrating 1809 Talavera campaign?",
+      "a": "General Gregorio de la Cuesta",
+      "d": [
+        "General Blake",
+        "General Castaños",
+        "General Palafox"
+      ],
+      "f": "Elderly General Cuesta rode into the field propped on cushions in a six-mule coach and repeatedly exasperated Wellesley before Talavera."
+    },
+    {
+      "s": "Sharpe's Gold · 1810",
+      "q": "Which veteran French Marshal—nicknamed the 'Dear Child of Victory' by Napoleon—leads the massive 1810 Army of Portugal against Almeida, Bussaco, and Torres Vedras?",
+      "a": "Marshal André Masséna",
+      "d": [
+        "Marshal Jean-de-Dieu Soult",
+        "Marshal Auguste de Marmont",
+        "Marshal Michel Ney"
+      ],
+      "f": "Wellington later admitted Marshal Masséna was the toughest, craftiest French commander he ever faced in the Peninsula."
+    },
+    {
+      "s": "Sharpe's Escape · 1810",
+      "q": "Who is the quiet, resourceful English governess trapped in Coimbra when Masséna's army invades in Sharpe's Escape, helping Sharpe survive Ferragus's trap?",
+      "a": "Sarah Fry",
+      "d": [
+        "Kate Savage",
+        "Jane Gibbons",
+        "Mary Bickerstaff"
+      ],
+      "f": "Stranded English governess Sarah Fry shows quiet grit alongside Sharpe and Harper during the sack of Coimbra."
+    },
+    {
+      "s": "Sharpe's Fury · 1811",
+      "q": "In Sharpe's Fury, which cowardly Spanish general leaves Thomas Graham's British division isolated to fight two French divisions alone at Barrosa?",
+      "a": "General Manuel Lapeña (La Peña)",
+      "d": [
+        "General Cuesta",
+        "General Ballesteros",
+        "General Alava"
+      ],
+      "f": "After General Graham's redcoats won Barrosa against the odds, Graham refused to serve under Lapeña again and transferred north to Wellington's main army."
+    },
+    {
+      "s": "Sharpe's Battle · 1811",
+      "q": "During the Battle of Fuentes de Oñoro in Sharpe's Battle, which crack British horse-artillery troop famously galloped straight THROUGH enveloping French cavalry, sabres drawn around their guns, to reach British lines?",
+      "a": "Captain Norman Ramsay's Troop of the Royal Horse Artillery",
+      "d": [
+        "Captain Gilliland's Rocket Troop",
+        "Major Ross's Chestnut Siege Battery",
+        "The King's German Legion Heavy Foot Artillery"
+      ],
+      "f": "Norman Ramsay's breakout through French cavalry with horses at full gallop and gunners slashing clear is one of the most celebrated moments of the Peninsular War."
+    },
+    {
+      "s": "Sharpe's Company · 1812",
+      "q": "How did General Thomas Picton's 3rd Division finally break into Badajoz on the night of 6 April 1812 while the main breaches were choked with dead and dying redcoats?",
+      "a": "Scaling the towering sheer stone walls of Badajoz Castle by tall ladders in a secondary diversionary attack that turned into the decisive breakthrough",
+      "d": [
+        "Swimming underwater through the Guadiana sluice gates",
+        "crashing a blazing powder wagon through the Trinidad Gate",
+        "Parachuting sappers from observation kites"
+      ],
+      "f": "While the Light and 4th Divisions bled on the impossible breaches, Picton's 3rd Division and Leith's 5th Division escalated the castle and San Vicente walls by ladder, taking the defenders from behind."
+    },
+    {
+      "s": "Sharpe's Company · 1812",
+      "q": "What shameful three-day breakdown of British discipline followed the horrific storming of Badajoz in April 1812—during which Sharpe fights to protect Teresa and their baby daughter?",
+      "a": "Drunken British soldiers ran riot sacking Badajoz, looting and attacking Spanish civilians until Wellington erected gallows in the main square",
+      "d": [
+        "Three divisions mutinied and marched back toward Lisbon",
+        "British soldiers burned their own artillery train in protest",
+        "The Light Division refused to hand over captured French flags"
+      ],
+      "f": "Traumatised and furious after losing thousands in the breaches, redcoats sacked the allied Spanish city for 72 hours before provosts and gallows restored order."
+    },
+    {
+      "s": "Sharpe's Sword · 1812",
+      "q": "Why is Sharpe's recovery from a deep abdominal musket wound in Salamanca during Sharpe's Sword considered almost miraculous for 1812 military medicine?",
+      "a": "Gut and belly wounds in the Napoleonic era almost universally caused fatal peritonitis/sepsis within days",
+      "d": [
+        "Lead musket balls exploded on contact with bone",
+        "Surgeons had not yet discovered tourniquets",
+        "All wounded soldiers were bled of four pints of blood daily"
+      ],
+      "f": "Even Father Curtis administers the Last Rites over Sharpe's bed before Sharpe stubbornly claws his way back to his feet in time for the Battle of Salamanca."
+    },
+    {
+      "s": "Sharpe's Enemy · 1812",
+      "q": "In Sharpe's Enemy, which pompous, timid English baronet colonel is given command of the relief force at Adrados—only to freeze in panic until Sharpe takes charge?",
+      "a": "Colonel Sir Augustus Farthingdale",
+      "d": [
+        "Colonel Sir Henry Simmerson",
+        "Colonel Bartholomew Girdwood",
+        "Colonel Joseph Ford"
+      ],
+      "f": "Sir Augustus Farthingdale owes his rank purely to wealth and political influence, caring more about saving face than rescuing his kidnapped wife."
+    },
+    {
+      "s": "Sharpe's Honour · 1813",
+      "q": "Which French puppet monarch—Napoleon's elder brother, mocked by Spaniards as 'Pepe Botella' (Joey Bottle)—flees Vitoria in panic abandoning his treasury and carriage in Sharpe's Honour?",
+      "a": "King Joseph Bonaparte",
+      "d": [
+        "King Jerome Bonaparte",
+        "King Louis Bonaparte",
+        "Joachim Murat"
+      ],
+      "f": "Joseph Bonaparte narrowly escaped capture by British hussars at Vitoria by jumping out of his royal carriage onto a horse, leaving his silver chamber-pot behind!"
+    },
+    {
+      "s": "Sharpe's Regiment · 1813",
+      "q": "Which eccentric, overweight Royal patron inspects the resurrected 2nd Battalion in England and renames the South Essex 'The Prince of Wales's Own Volunteers' in Sharpe's Regiment?",
+      "a": "George, Prince Regent ('Prinny' — the future King George IV)",
+      "d": [
+        "Frederick, Duke of York",
+        "William, Duke of Clarence",
+        "Ernest, Duke of Cumberland"
+      ],
+      "f": "Flattered by Sharpe and Lady Anne's staging, the Prince Regent bestows his royal title on the regiment, making it politically untouchable by Lord Fenner."
+    },
+    {
+      "s": "Sharpe's Siege · 1814",
+      "q": "Who is the fanatical French royalist nobleman—Count of Maquerre—who lures British intelligence into the disastrous Bordeaux uprising plot in Sharpe's Siege?",
+      "a": "The Comte de Maquerre (whose mother actually turns out to be orchestrating a trap / vengeance!)",
+      "d": [
+        "General Calvet",
+        "Colonel Dubreton",
+        "Major Blas Vivar"
+      ],
+      "f": "The supposed royalist rising around Bordeaux turns into a deadly trap at the salt-marsh fortress of Teste de Buch."
+    },
+    {
+      "s": "Sharpe's Revenge · 1814",
+      "q": "Why do longtime best friends Richard Sharpe and Captain William 'Sweet William' Frederickson suffer a bitter falling-out during Sharpe's Revenge?",
+      "a": "Frederickson falls deeply in love with Lucille Castineau while helping clear Sharpe's name, and feels heartbroken when Lucille chooses Sharpe instead",
+      "d": [
+        "Frederickson testifies against Sharpe at the Toulouse court-martial",
+        "Sharpe refuses to lend Frederickson money to buy a majority",
+        "Frederickson accidentally shoots Patrick Harper in Naples"
+      ],
+      "f": "Poor mutilated Sweet William believes he finally found love with Lucille, leaving a poignant ache when she falls for Sharpe."
+    },
+    {
+      "s": "Sharpe's Waterloo · 1815",
+      "q": "Which lavish society gathering in Brussels on the night of 15 June 1815—attended by Wellington and Sharpe in full dress uniform—is interrupted by urgent news that Napoleon has crossed the border at Charleroi?",
+      "a": "The Duchess of Richmond's Ball",
+      "d": [
+        "The Prince of Orange's Coronation Banquet",
+        "Lady Castlereagh's Opera Gala",
+        "The King of Prussia's Victory Supper"
+      ],
+      "f": "Wellington studied a map in the Duke of Richmond's study, famously muttering 'Napoleon has humbugged me, by God!' before officers rode straight from the ballroom to Quatre Bras in silk stockings."
+    },
+    {
+      "s": "Sharpe's Waterloo · 1815",
+      "q": "Which unfaithful wife appears shamelessly in Brussels before Waterloo on the arm of her rich new cavalry lover Lord Rossendale—wearing diamonds bought with Sharpe's stolen money?",
+      "a": "Jane Gibbons (Jane Sharpe)",
+      "d": [
+        "Josefina Lacosta",
+        "Helene Dubreton",
+        "Doña Juanita"
+      ],
+      "f": "Lord Rossendale actually turns out to be a brave, decent dragoon officer who dies gallantly charging French squares at Waterloo after promising to repay Sharpe's stolen money."
+    },
+    {
+      "s": "Sharpe's Devil · 1820",
+      "q": "At the end of Sharpe's Devil (chronologically the final chapter of Sharpe's life in the novels), to what peaceful life do Sharpe and Harper return in 1821?",
+      "a": "Sharpe returns to Lucille and their children on his Normandy farm, while Harper returns to Isabella and his thriving tavern/horse business in Dublin",
+      "d": [
+        "Sharpe becomes Governor of Gibraltar while Harper becomes RSM at Sandhurst",
+        "Both men settle permanently on a cattle ranch in Chile",
+        "Sharpe rejoins the 95th Rifles in India"
+      ],
+      "f": "After 27 years of battles from Boxtel to Valdivia, both old comrades sail home rich and alive to Normandy and Ireland."
+    },
+    {
+      "s": "Weapons · Rifle Loading",
+      "q": "Why did a 95th Rifleman wrap his lead ball in a greased leather or linen patch when ramming it down a Baker Rifle—unless rapid battle forced him to spit-load naked balls?",
+      "a": "The greased patch gripped the seven spiral rifling grooves tightly to impart accurate spin and seal powder gas",
+      "d": [
+        "To stop the lead ball melting from friction",
+        "To make the muzzle flash invisible at night",
+        "To clean rust out of the flintlock pan"
+      ],
+      "f": "For 200-yard sniping, Riflemen tapped a patched .615 ball home with a wooden mallet (later abandoned); in close-range firefights, they loaded smaller loose paper-cartridge balls like a musket for speed."
+    },
+    {
+      "s": "Weapons · Flintlock Misfires",
+      "q": "From which frustrating flintlock rifle malfunction—where priming powder burns in the pan with a hiss without igniting the main barrel charge—do we get a common modern English idiom?",
+      "a": "'A flash in the pan' (also 'going off half-cocked' and 'lock, stock, and barrel')",
+      "d": [
+        "'Biting the bullet'",
+        "'Spiking his guns'",
+        "'Crossing the Rubicon'"
+      ],
+      "f": "Fouled touch-holes caused flintlocks to produce a useless 'flash in the pan'—giving English three enduring firearm idioms!"
+    },
+    {
+      "s": "British Army · Flogging",
+      "q": "What dreaded multi-thonged whip was wielded by regimental drummers to inflict punishments like Sharpe's sentence at Seringapatam?",
+      "a": "The cat-o'-nine-tails",
+      "d": [
+        "The blackthorn rattan",
+        "The provost's stirrup-strap",
+        "The boatswain's starter"
+      ],
+      "f": "Nine knotted cords lashed to a wooden drumstick handle tore the flesh of a soldier's back tied to a triangle of sergeants' halberds."
+    },
+    {
+      "s": "British Army · King's Shilling",
+      "q": "In British recruiting lore of Sharpe's era, why did taverns sometimes use glass-bottomed pewter tankards?",
+      "a": "So a drinker could check a recruiting sergeant hadn't slipped 'the King's Shilling' into the bottom of his ale to claim he had enlisted!",
+      "d": [
+        "To check the landlord hadn't watered down the porter",
+        "So officers could watch dice rolls through their mugs",
+        "Because glass was cheaper than Cornish tin"
+      ],
+      "f": "Accepting the King's Shilling—even drunkenly—bound a man to military service for life (or seven/twenty-one years under later reforms)."
+    },
+    {
+      "s": "95th Rifles · Regimental Rename",
+      "q": "In 1816, immediately after their heroics in the Peninsula and Waterloo, what prestigious new title was bestowed upon the historic 95th Rifles?",
+      "a": "The Rifle Brigade",
+      "d": [
+        "The King's Royal Ranger Corps",
+        "The Imperial Green Jackets",
+        "The Queen's Sharpshooters"
+      ],
+      "f": "Taken out of the numbered line regiments in 1816 to become 'The Rifle Brigade', its lineage continued into the Royal Green Jackets and today's regiment, **The Rifles**!"
+    },
+    {
+      "s": "95th Rifles · Bugle Calls",
+      "q": "Unlike redcoat line infantry battalions that used drums to relay orders, what musical instrument did the 95th Rifles use to control scattered skirmishers across hills and woods?",
+      "a": "The copper/brass bugle-horn (which also became the famous cap-badge of the Rifles!)",
+      "d": [
+        "Scottish Highland bagpipes",
+        "The cavalry silver trumpet",
+        "The boatswain's whistle"
+      ],
+      "f": "Clear bugle notes cut farther across broken skirmish terrain than muffled drums—making the stringed bugle-horn the eternal symbol of British Riflemen."
+    },
+    {
+      "s": "Real History · Plunkett's Shot",
+      "q": "Which legendary real-life 95th Rifleman's 1809 feat—lying supine on his back in the snow to shoot French General Auguste Colbert dead at ~300–600 yards during the Corunna retreat—echoes throughout Cornwell's sharpshooting scenes?",
+      "a": "Rifleman Thomas Plunket (Plunkett)",
+      "d": [
+        "Rifleman Benjamin Harris",
+        "Rifleman Edward Costello",
+        "Sergeant-Major William Surtees"
+      ],
+      "f": "Irish Rifleman Tom Plunket hooked his Baker Rifle sling over his boot lying on his back at Cacabelos, dropped General Colbert from astonishing range, reloaded, and shot Colbert's aide-de-camp too!"
+    },
+    {
+      "s": "Novels vs TV · Theme Song",
+      "q": "Although written originally for the ITV series by John Tams (who played Dan Hagman!), which rousing 18th-century folk song became inextricably linked with Sharpe and the 95th Rifles?",
+      "a": "'Over the Hills and Far Away'",
+      "d": [
+        "'The British Grenadiers'",
+        "'The Girl I Left Behind Me'",
+        "'Heart of Oak'"
+      ],
+      "f": "'King George commands and we obey, Over the hills and far away!' dates back to Queen Anne's wars in 1706 and was reworked by folk musician John Tams."
+    },
+    {
+      "s": "Novels vs TV · Young 007",
+      "q": "Which future James Bond actor played Sharpe's treacherous, sneering South Essex rival Lieutenant Berry in 1993's *Sharpe's Eagle*?",
+      "a": "Daniel Craig",
+      "d": [
+        "Pierce Brosnan",
+        "Clive Owen",
+        "Henry Cavill"
+      ],
+      "f": "Long before becoming 007, a 25-year-old Daniel Craig played the villainous Lieutenant Berry opposite Sean Bean and Daragh O'Malley!"
+    },
+    {
+      "s": "Novels vs TV · Sheffield Pride",
+      "q": "Why did Bernard Cornwell gradually weave Yorkshire roots into Richard Sharpe's backstory in later novels even though Sharpe was born in London's St Giles?",
+      "a": "As a nod to Yorkshireman Sean Bean—having young Sharpe flee London to Yorkshire and enlist in the Yorkshire-recruited 33rd Foot to bridge book canon and Bean's Sheffield accent!",
+      "d": [
+        "Because Cornwell himself was born in Sheffield",
+        "Because the 95th Rifles depot was in York Minster",
+        "Because Wellington owned an estate in Barnsley"
+      ],
+      "f": "Cornwell brilliantly bridged London-born book Sharpe with Sean Bean's unmistakable Sheffield voice by sending teenaged Sharpe to Yorkshire before joining the 33rd!"
+    },
+    {
+      "s": "Sharpe's Trafalgar · Hidden Passenger",
+      "q": "Which old battlefield adversary from *Sharpe's Triumph* (Assaye) turns up unexpectedly in civilian disguise aboard the merchantman *Calliope* in *Sharpe's Trafalgar*?",
+      "a": "Baron Anthony Pohlmann",
+      "d": [
+        "Sergeant Obadiah Hakeswill",
+        "William Dodd",
+        "Colonel Jean Gudin"
+      ],
+      "f": "Former Maratha commander Anthony Pohlmann is sailing home from India with his fortune aboard the Calliope when the French warship Revenant intercepts them."
+    },
+    {
+      "s": "Sharpe's Fortress · 1803",
+      "q": "Which massive bronze siege gun—cast in India and hauled up rugged mountain tracks by bullocks and elephants—helps breach the walls of Gawilghur in Sharpe's Fortress?",
+      "a": "Wellesley's heavy 18-pounder and 12-pounder battering guns hauled up the seven-mile mountain road by the 74th and sepoys",
+      "d": [
+        "Tippoo's 64-pounder silver mortar",
+        "A captured French naval carronade",
+        "A Congreve 32-pounder rocket carriage"
+      ],
+      "f": "Hauling heavy brass and iron siege cannon by hand across miles of rocky Deccan ravines broke the Maratha belief that Gawilghur's north face could never be bombarded."
+    },
+    {
+      "s": "Sharpe's Rifles · 1809",
+      "q": "Which real-life Galician mountain pass and town sees Sir John Moore's treasury wagons of silver coin deliberately tipped down a precipice so the French cannot capture them during the 1809 retreat?",
+      "a": "Between Lugo and Betanzos / Nogales on the Corunna road",
+      "d": [
+        "The Pass of Roncesvalles",
+        "The Gorge of Pancorbo",
+        "The Pass of Somosierra"
+      ],
+      "f": "Exhausted bullocks could no longer haul the casks of Spanish silver dollars, so British dragoons smashed the barrels and hurled £25,000 of silver down the mountainside."
+    },
+    {
+      "s": "Sharpe's Eagle · 1809",
+      "q": "What grim threat does Sir Arthur Wellesley make to Major Hogan and Captain Sharpe in Sharpe's Eagle if Sharpe fails to keep his promise or disgraces his patronage?",
+      "a": "Wellesley warns gently that he supports men who succeed, 'and if you fail me, Richard, I shall hang you out to dry'",
+      "d": [
+        "Wellesley threatens to transfer Sharpe to a penal battalion in Botany Bay",
+        "Wellesley vows to strip Harper of his stripes",
+        "Wellesley threatens to sell Sharpe's Baker rifle"
+      ],
+      "f": "Wellesley's icy pragmatism defines their relationship throughout all 24 books: helpful while Sharpe delivers victories, unsentimental the moment a subordinate becomes a liability."
+    },
+    {
+      "s": "Sharpe's Company · 1812",
+      "q": "What distinctive piece of loot does Sergeant Patrick Harper carry safely inside his pack through the bloody storming of Badajoz to buy a respectable future with Isabella?",
+      "a": "Gold and silver plunder accumulated calmly while everyone else loses their heads in the sack",
+      "d": [
+        "A solid-silver French cavalry kettle-drum",
+        "Marshal Soult's diamond-studded field telescope",
+        "Twelve cases of vintage Oporto wine"
+      ],
+      "f": "While drunken redcoats waste their loot on brandy in Badajoz, canny Patrick Harper tucks away solid gold and jewels that eventually buy his Dublin tavern and horse trade."
+    },
+    {
+      "s": "Weapons · 95th Rifles Horn",
+      "q": "Where did a 95th Rifleman carry his fine-grain priming powder on his crossbelt—inspiring one of the corps' classic symbols?",
+      "a": "In a curved cow-horn powder flask slung from a green cord over his shoulder",
+      "d": [
+        "In a waterproof sealskin pouch strapped to his ankle",
+        "Inside the hollow brass pommel of his sword-bayonet",
+        "In a tin box clipped atop his shako"
+      ],
+      "f": "Riflemen carried both pre-wrapped paper cartridges for fast battle loading and a traditional powder horn + ball pouch for precision loose-loading on the skirmish line."
+    }
   ]
 };
 /*__BANK_END__*/
@@ -3105,8 +5313,8 @@ window.DUOGAMES_BANKS = {
   <script id="duogames-engine">
     let INITIAL_HTML_SNAPSHOT = '';
 
-    const NAAFI_DITS = ["NAAFI Dit: Telling the RAF to 'secure a building' means they take out a 25-year lease with an option to buy.", "Quartermaster's Wisdom: There is only ONE thief in the British Army—everyone else is just trying to get their kit back.", "Troop Sgt's Law: Never make eye contact with a Warrant Officer holding a clipboard at 14:30 on a Friday.", "Medical Centre Cure-All: Two 400mg 'Vitamin I' (ibuprofen), fresh socks, pint of water—crack on!", "Deadliest Weapon in NATO: A newly commissioned Second Lieutenant ('Rupert') armed with a map and a Silva compass.", "Salisbury Plain Physics: Every 10 paces across Wiltshire clag adds 4kg of chalk to your boots until you're 3 inches taller.", "Armoury Law: You could clean an SA80 in NASA's cleanroom and the armourer's pinkie finger will still find carbon on the gas plug.", "Sennybridge Weather Forecast: Horizontal sideways Welsh rain travelling uphill under your Gore-Tex collar.", "Cavalry Proverb: Why carry a 40kg bergen 20 miles when an 8-tonne Scimitar has a built-in tea urn (BV)?", "Field Exercise Rule #1: 'STAND TO!' is guaranteed to be shouted 14 seconds after you take your boots off and zip up your doss bag."];
-    const CODEBREAKER_WORDS = [{"w": "SCIMITAR", "h": "8-tonne tracked 30mm RARDEN reconnaissance vehicle"}, {"w": "SQUADDIE", "h": "Affectionate slang for a British Army private soldier"}, {"w": "BOILING", "h": "First half of the sacred 'BV' inside every British armoured wagon"}, {"w": "CRABFAT", "h": "Classic Army banter nickname for the Royal Air Force"}, {"w": "BOOTNECK", "h": "Universal British forces nickname for a Royal Marine"}, {"w": "SCALEYS", "h": "Universal nickname for Royal Signals soldiers"}, {"w": "GIMPY", "h": "Beloved 7.62mm belt-fed L7A2 General Purpose Machine Gun"}, {"w": "SANGAR", "h": "Fortified HESCO and sandbag sentry watchtower"}, {"w": "HELMAND", "h": "Southern Afghan province at the heart of Op HERRICK"}, {"w": "BASTION", "h": "Massive British desert air & logistics base in Afghanistan"}, {"w": "DHOBI", "h": "British military slang for laundry (and washing powder)"}, {"w": "BASHA", "h": "Improvised waterproof poncho shelter rigged with bungees"}, {"w": "RUPERT", "h": "Enlisted slang for a newly commissioned young Army officer"}, {"w": "CROWBAG", "h": "Brand-new recruit fresh out of Phase 1/2 training"}, {"w": "TYPHOON", "h": "Twin-EJ200 Mach 2 swing-role fighter ('Tiffie')"}, {"w": "RARDEN", "h": "30mm clip-fed cannon mounted in a CVR(T) turret"}, {"w": "BOWMAN", "h": "Secure tactical radio & ComBAT BISA network"}, {"w": "VALLON", "h": "Handheld metal detector swept by point men in Helmand"}, {"w": "TOURNIQUET", "h": "CAT life-saver applied high-and-tight for <C>ABCDE"}, {"w": "CHINOOK", "h": "Twin-rotor RAF heavy lift & MERT casualty evacuation helicopter"}, {"w": "WEDNESBURY", "h": "Home of LIDL RDC 360 in the West Midlands"}, {"w": "PERTEK", "h": "Hydraulic hose call-out specialist at RDC 360"}, {"w": "FLECKTARN", "h": "Five-colour German stippled woodland dot camouflage"}, {"w": "CATTERICK", "h": "Bracing North Yorkshire garrison nicknamed 'Catterickgrad'"}, {"w": "YORKIE", "h": "Ration pack chocolate bar printed 'It's not for civvies'"}, {"w": "SMEAC", "h": "Five-heading tactical Orders Group structure"}];
+    const NAAFI_DITS = ["95th Rifles Standard: Three rounds a minute in any weather\u2014and never fire both skirmish-pair rifles empty at once!", "Chosen Man's Rule: Sir Henry Simmerson lost the King's Colour; Captain Richard Sharpe took a French Imperial Eagle to pay the debt.", "Sergeant Patrick Harper's Cure: Seven .50-calibre barrels from Mr Henry Nock's volley gun settles most French cavalry arguments.", "NAAFI Dit: Telling the RAF to 'secure a building' means they take out a 25-year lease with an option to buy.", "Quartermaster's Wisdom: There is only ONE thief in the British Army—everyone else is just trying to get their kit back.", "Troop Sgt's Law: Never make eye contact with a Warrant Officer holding a clipboard at 14:30 on a Friday.", "Medical Centre Cure-All: Two 400mg 'Vitamin I' (ibuprofen), fresh socks, pint of water—crack on!", "Deadliest Weapon in NATO: A newly commissioned Second Lieutenant ('Rupert') armed with a map and a Silva compass.", "Salisbury Plain Physics: Every 10 paces across Wiltshire clag adds 4kg of chalk to your boots until you're 3 inches taller.", "Armoury Law: You could clean an SA80 in NASA's cleanroom and the armourer's pinkie finger will still find carbon on the gas plug.", "Sennybridge Weather Forecast: Horizontal sideways Welsh rain travelling uphill under your Gore-Tex collar.", "Cavalry Proverb: Why carry a 40kg bergen 20 miles when an 8-tonne Scimitar has a built-in tea urn (BV)?", "Field Exercise Rule #1: 'STAND TO!' is guaranteed to be shouted 14 seconds after you take your boots off and zip up your doss bag."];
+    const CODEBREAKER_WORDS = [{"w": "SHARPE", "h": "Rifleman risen from St Giles gutters to Lt-Col at Waterloo"}, {"w": "BAKER", "h": "Whitechapel gunsmith's .625-calibre seven-groove flintlock rifle"}, {"w": "ASSAYE", "h": "1803 Indian battle where Sgt Sharpe saved Wellesley & won his commission"}, {"w": "BADAJOZ", "h": "1812 fortress siege whose bloody breaches haunted the South Essex"}, {"w": "HAKESWILL", "h": "Twitching, snake-loving sergeant who mutters 'Says so in the Scriptures!'"}, {"w": "TALAVERA", "h": "1809 Spanish battle where Sharpe captured his gilded French Imperial Eagle"}, {"w": "SCIMITAR", "h": "8-tonne tracked 30mm RARDEN reconnaissance vehicle"}, {"w": "SQUADDIE", "h": "Affectionate slang for a British Army private soldier"}, {"w": "BOILING", "h": "First half of the sacred 'BV' inside every British armoured wagon"}, {"w": "CRABFAT", "h": "Classic Army banter nickname for the Royal Air Force"}, {"w": "BOOTNECK", "h": "Universal British forces nickname for a Royal Marine"}, {"w": "SCALEYS", "h": "Universal nickname for Royal Signals soldiers"}, {"w": "GIMPY", "h": "Beloved 7.62mm belt-fed L7A2 General Purpose Machine Gun"}, {"w": "SANGAR", "h": "Fortified HESCO and sandbag sentry watchtower"}, {"w": "HELMAND", "h": "Southern Afghan province at the heart of Op HERRICK"}, {"w": "BASTION", "h": "Massive British desert air & logistics base in Afghanistan"}, {"w": "DHOBI", "h": "British military slang for laundry (and washing powder)"}, {"w": "BASHA", "h": "Improvised waterproof poncho shelter rigged with bungees"}, {"w": "RUPERT", "h": "Enlisted slang for a newly commissioned young Army officer"}, {"w": "CROWBAG", "h": "Brand-new recruit fresh out of Phase 1/2 training"}, {"w": "TYPHOON", "h": "Twin-EJ200 Mach 2 swing-role fighter ('Tiffie')"}, {"w": "RARDEN", "h": "30mm clip-fed cannon mounted in a CVR(T) turret"}, {"w": "BOWMAN", "h": "Secure tactical radio & ComBAT BISA network"}, {"w": "VALLON", "h": "Handheld metal detector swept by point men in Helmand"}, {"w": "TOURNIQUET", "h": "CAT life-saver applied high-and-tight for <C>ABCDE"}, {"w": "CHINOOK", "h": "Twin-rotor RAF heavy lift & MERT casualty evacuation helicopter"}, {"w": "WEDNESBURY", "h": "Home of LIDL RDC 360 in the West Midlands"}, {"w": "PERTEK", "h": "Hydraulic hose call-out specialist at RDC 360"}, {"w": "FLECKTARN", "h": "Five-colour German stippled woodland dot camouflage"}, {"w": "CATTERICK", "h": "Bracing North Yorkshire garrison nicknamed 'Catterickgrad'"}, {"w": "YORKIE", "h": "Ration pack chocolate bar printed 'It's not for civvies'"}, {"w": "SMEAC", "h": "Five-heading tactical Orders Group structure"}];
     const RANK_LADDER = [{"service": "Army Enlisted", "order": 1, "name": "Private / Trooper", "insignia": "Plain Epaulette (No Chevrons)"}, {"service": "Army Enlisted", "order": 2, "name": "Lance Corporal ('Lance Jack')", "insignia": "1 Chevron"}, {"service": "Army Enlisted", "order": 3, "name": "Corporal ('Full Screw')", "insignia": "2 Chevrons"}, {"service": "Army Enlisted", "order": 4, "name": "Sergeant (or Corporal of Horse)", "insignia": "3 Chevrons"}, {"service": "Army Enlisted", "order": 5, "name": "Staff / Colour Sergeant", "insignia": "3 Chevrons + Crown"}, {"service": "Army Enlisted", "order": 6, "name": "WO2 (SSM / CSM)", "insignia": "Crown (or Crown in Wreath)"}, {"service": "Army Enlisted", "order": 7, "name": "WO1 (RSM)", "insignia": "Royal Coat of Arms"}, {"service": "Army Officers", "order": 8, "name": "Second Lieutenant ('Rupert')", "insignia": "1 Bath Star ('Pip')"}, {"service": "Army Officers", "order": 9, "name": "Lieutenant", "insignia": "2 Bath Stars ('Pips')"}, {"service": "Army Officers", "order": 10, "name": "Captain", "insignia": "3 Bath Stars ('Pips')"}, {"service": "Army Officers", "order": 11, "name": "Major", "insignia": "Crown"}, {"service": "Army Officers", "order": 12, "name": "Lieutenant Colonel (CO)", "insignia": "Crown + 1 Pip"}, {"service": "Army Officers", "order": 13, "name": "Colonel", "insignia": "Crown + 2 Pips"}, {"service": "Army Officers", "order": 14, "name": "Brigadier", "insignia": "Crown + 3 Pips (Triangle)"}];
 
     const GAME_MODES = [
@@ -3118,6 +5326,7 @@ window.DUOGAMES_BANKS = {
     ];
 
     const CATEGORIES = [
+      { id: 'sharpe', icon: '🦅', name: "Sharpe's Rifles (Cornwell Novels)", desc: 'All 24 novels & 3 stories: India, 95th Rifles, South Essex & Waterloo' },
       { id: 'banter', icon: '😂', name: 'Squaddie Banter & Wind-Ups', desc: 'QM wind-ups, NAAFI dits, Crab/Pongo jokes & slang' },
       { id: 'army', icon: '🎖️', name: 'ARMY RC CHALLENGE', desc: 'Armoured Recce, HERRICK, BATLS, DSAT & Typhoon' },
       { id: 'lidl', icon: '🏭', name: 'LIDL RDC 360 Wednesbury', desc: 'SOPs, Snow Load, PO Tracker & Maint Log' },
@@ -3162,7 +5371,7 @@ window.DUOGAMES_BANKS = {
       playStyle: 'solo',
       mode: 'menu',
       ruleset: 'standard',
-      category: 'banter',
+      category: 'sharpe',
       totalRounds: 10,
       roundSeconds: 25,
       lifelinesEnabled: true,
@@ -3431,8 +5640,11 @@ window.DUOGAMES_BANKS = {
       const statusEl = document.getElementById('merger-status');
       if (!srcText || srcText.length < 200) { statusEl.style.color = 'var(--red)'; statusEl.textContent = 'Paste or select your old index.html first.'; return; }
       const mapVars = { army: 'ARMY_QUESTIONS', lidl: 'LIDL_RDC_QUESTIONS', ghosts: 'GHOSTS_US_S1_QUESTIONS', bone: 'BONE_QUESTIONS', celeb: 'CELEB_QUESTIONS', british: 'BRITISH_QUESTIONS', weapon: 'WEAPON_QUESTIONS', camo: 'CAMO_PATTERNS', flags: 'FLAGS_QUESTIONS', tech: 'TECH_QUESTIONS' };
-      const extracted = { banter: window.DUOGAMES_BANKS.banter || [] };
-      let foundCount = 0, totalQs = extracted.banter.length;
+      const extracted = {
+        sharpe: window.DUOGAMES_BANKS.sharpe || [],
+        banter: window.DUOGAMES_BANKS.banter || []
+      };
+      let foundCount = 0, totalQs = extracted.sharpe.length + extracted.banter.length;
       Object.keys(mapVars).forEach(function(catKey) {
         const arr = extractJsonArrayByVarName(srcText, mapVars[catKey]);
         if (arr && arr.length > 0) { extracted[catKey] = sanitizeQuestionBank(catKey, arr); foundCount++; }
@@ -3476,7 +5688,7 @@ window.DUOGAMES_BANKS = {
       if (catId === 'custom') return customForCat;
       if (catId === 'mixed') {
         let all = [];
-        ['banter','army','lidl','british','weapon','camo','ghosts','bone','celeb','flags','tech'].forEach(function(k) {
+        ['sharpe','banter','army','lidl','british','weapon','camo','ghosts','bone','celeb','flags','tech'].forEach(function(k) {
           if (Array.isArray(banks[k])) all = all.concat(banks[k]);
         });
         return all.concat(state.customQuestions);
@@ -3518,12 +5730,14 @@ window.DUOGAMES_BANKS = {
 
     function loadPrefs() {
       const builtInBanter = window.DUOGAMES_BANKS.banter || [];
+      const builtInSharpe = window.DUOGAMES_BANKS.sharpe || [];
       try {
         const cachedBanks = localStorage.getItem(MERGED_BANK_STORAGE_KEY);
         if (cachedBanks && !window.DUOGAMES_MERGED) {
           const parsedB = JSON.parse(cachedBanks);
           if (parsedB && typeof parsedB === 'object') {
             if (!parsedB.banter || !parsedB.banter.length) parsedB.banter = builtInBanter;
+            if (!parsedB.sharpe || !parsedB.sharpe.length) parsedB.sharpe = builtInSharpe;
             window.DUOGAMES_BANKS = parsedB;
             window.DUOGAMES_MERGED = true;
           }
@@ -3722,7 +5936,7 @@ window.DUOGAMES_BANKS = {
       playSfx('click');
       stopArcadeTimers();
       state.arcadeGame = gId;
-      ['scramble','reflex','ranks','tug'].forEach(function(k) {
+      ['scramble','reflex','ranks','tug','rifle'].forEach(function(k) {
         const el = document.getElementById('arc-tab-' + k);
         if (el) el.classList.toggle('is-active', k === gId);
       });
@@ -3730,6 +5944,7 @@ window.DUOGAMES_BANKS = {
       else if (gId === 'reflex') initReflexGame();
       else if (gId === 'ranks') initRanksGame();
       else if (gId === 'tug') initTugGame();
+      else if (gId === 'rifle') initRifleDrill();
     }
 
     /* MINI-GAME 1: SIGNALS CODEBREAKER */
@@ -3940,6 +6155,82 @@ window.DUOGAMES_BANKS = {
         if (p1Won) { addXp(35); launchConfetti(); }
         document.getElementById('tug-verdict').innerHTML = (p1Won ? '🏆 PLAYER 1 HAULS IT OUT!' : '🏆 PLAYER 2 / RSM WINS!') +
           ' <button type="button" class="btn btn-yellow btn-sm" style="margin-left:10px;" onclick="initTugGame(false)">Rematch</button>';
+      }
+    }
+
+
+    /* MINI-GAME 5: SHARPE'S 3 ROUNDS A MINUTE FLINTLOCK DRILL */
+    const RIFLE_STEPS = [
+      { key: '1', label: '1. Bite Cartridge', desc: 'Tear paper with teeth!' },
+      { key: '2', label: '2. Prime Flash-Pan', desc: 'Pinch powder & shut frizzen!' },
+      { key: '3', label: '3. Pour & Patch Ball', desc: 'Charge down the 7-groove bore!' },
+      { key: '4', label: '4. Draw & Ram Home', desc: 'Seat ball firmly & return rod!' },
+      { key: '5', label: '5. Full-Cock & FIRE!', desc: 'Drop a French Voltigeur officer!' }
+    ];
+    function initRifleDrill() {
+      stopArcadeTimers();
+      arc.rifleVolleys = 0;
+      arc.rifleStep = 0;
+      arc.rifleOrder = shuffleArray([0, 1, 2, 3, 4]);
+      arc.rifleStart = performance.now();
+      arc.timeLeft = 30;
+      renderRifleDrillStage('Step 1 of 5: Follow the flintlock loading sequence in exact order (1 → 5)!');
+      arcTimer = setInterval(function() {
+        arc.timeLeft--;
+        const tEl = document.getElementById('arc-rifle-time');
+        if (tEl) tEl.textContent = arc.timeLeft + 's';
+        if (arc.timeLeft <= 0) {
+          stopArcadeTimers();
+          const rpm = (arc.rifleVolleys * 2).toFixed(1);
+          const passed = arc.rifleVolleys >= 3;
+          const st = document.getElementById('arcade-stage');
+          st.innerHTML = '<span class="pill ' + (passed ? 'pill-green' : 'pill-pink') + '">ENDEX — Chosen Man Musketry Trial</span>' +
+            '<h2 style="font-size:1.75rem; margin:0.6rem 0;">' + arc.rifleVolleys + ' Volleys Fired (' + rpm + ' Rounds / Min!)</h2>' +
+            '<p style="color:var(--muted); max-width:520px;">' + (passed ? '🦅 CHOSEN MAN! Major Richard Sharpe hands you a white arm-band—three rounds a minute in any weather!' : 'Sir Henry Simmerson wants you flogged! A South Essex redcoat must fire at least 3 volleys (6 RPM sprint) before the French column crests the ridge.') + '</p>' +
+            '<button type="button" class="btn btn-pink btn-lg" onclick="initRifleDrill()">▶ Reload &amp; Try Again</button>';
+          if (arc.rifleVolleys > 0) { addXp(arc.rifleVolleys * 25); if (passed) launchConfetti(); }
+        }
+      }, 1000);
+    }
+    function renderRifleDrillStage(statusMsg) {
+      const btnsHtml = arc.rifleOrder.map(function(stepIdx) {
+        const stObj = RIFLE_STEPS[stepIdx];
+        const done = stepIdx < arc.rifleStep;
+        return '<button type="button" class="opt-btn ' + (done ? 'is-correct' : '') + '" ' + (done ? 'disabled' : '') + ' onclick="hitRifleStep(' + stepIdx + ')">' +
+          '<span class="opt-key">' + (done ? '✓' : '🦅') + '</span>' +
+          '<div><strong>' + esc(stObj.label) + '</strong><br><span style="font-size:0.73rem; color:var(--muted);">' + esc(stObj.desc) + '</span></div>' +
+        '</button>';
+      }).join('');
+      const st = document.getElementById('arcade-stage');
+      st.innerHTML =
+        '<div style="display:flex; gap:0.75rem; align-items:center; flex-wrap:wrap; justify-content:center; margin-bottom:0.45rem;">' +
+          '<span class="pill pill-yellow">🦅 Sharpe\'s 3 Rounds / Min</span>' +
+          '<span class="pill pill-cyan">Cavalry Charge In: <strong id="arc-rifle-time">' + arc.timeLeft + 's</strong></span>' +
+          '<span class="pill pill-green">Volleys Fired: ' + arc.rifleVolleys + ' (Goal: 3+)</span>' +
+        '</div>' +
+        '<p style="margin:0.2rem 0 0.6rem 0; font-size:0.86rem; color:var(--muted);">Click (or press keys <strong>1 → 2 → 3 → 4 → 5</strong>) in strict flintlock drill order—scrambled positions each reload! Don\'t ram your rod out the barrel like Harper!</p>' +
+        '<div class="options-grid" style="width:min(700px,100%);">' + btnsHtml + '</div>' +
+        '<div id="rifle-msg" style="margin-top:0.75rem; font-family:var(--font-mono); font-size:0.8rem; color:var(--yellow);">' + esc(statusMsg) + '</div>';
+    }
+    function hitRifleStep(stepIdx) {
+      if (state.mode !== 'arcade' || state.arcadeGame !== 'rifle' || arc.timeLeft <= 0) return;
+      if (stepIdx === arc.rifleStep) {
+        arc.rifleStep++;
+        if (arc.rifleStep >= 5) {
+          playSfx('win');
+          arc.rifleVolleys++;
+          arc.rifleStep = 0;
+          arc.rifleOrder = shuffleArray([0, 1, 2, 3, 4]);
+          renderRifleDrillStage('💥 CRACK! French Voltigeur down! Reloading Volley #' + (arc.rifleVolleys + 1) + '...');
+        } else {
+          playSfx('lock');
+          renderRifleDrillStage('Good drill! Next: ' + RIFLE_STEPS[arc.rifleStep].label);
+        }
+      } else {
+        playSfx('wrong');
+        arc.rifleStep = 0;
+        arc.rifleOrder = shuffleArray([0, 1, 2, 3, 4]);
+        renderRifleDrillStage('💥 FLASH IN THE PAN! Fumbled reload under fire—back to Step 1 (Bite Cartridge)!');
       }
     }
 
@@ -4739,7 +7030,12 @@ window.DUOGAMES_BANKS = {
 
       const localHits = (state.mode === 'online-client') ? state.p2Hits : state.p1Hits;
       if (state.category === 'army' && played >= 10 && localHits === played) {
+        document.querySelector('#rc-overlay .rc-modal div').textContent = '🎖️ YOU ARE RICHARD COOPER';
         document.getElementById('rc-modal-sub').textContent = state.callsign + ' achieved a flawless ' + played + '/' + played + ' in the ARMY RC CHALLENGE!';
+        document.getElementById('rc-overlay').classList.add('show');
+      } else if (state.category === 'sharpe' && played >= 10 && localHits === played) {
+        document.querySelector('#rc-overlay .rc-modal div').textContent = '🦅 CHOSEN MAN OF THE 95TH!';
+        document.getElementById('rc-modal-sub').textContent = state.callsign + ' captured the French Imperial Eagle with a flawless ' + played + '/' + played + ' in SHARPE\'S RIFLES!';
         document.getElementById('rc-overlay').classList.add('show');
       }
       savePrefs();
@@ -4819,6 +7115,9 @@ window.DUOGAMES_BANKS = {
         } else if (state.arcadeGame === 'tug') {
           if (k === 'Q') tugPull(1);
           else if (k === 'P') tugPull(2);
+        } else if (state.arcadeGame === 'rifle') {
+          const rMap = { '1': 0, '2': 1, '3': 2, '4': 3, '5': 4 };
+          if (rMap[k] !== undefined) hitRifleStep(rMap[k]);
         }
         return;
       }
